@@ -113,6 +113,22 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
+              "name": "MLOps & AI Engineering",
+              "url": "https://futuresightanalytics.eu/services/mlops-ai-engineering-consulting.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Generative AI & LLM Consulting",
+              "url": "https://futuresightanalytics.eu/services/generative-ai-llm-consulting.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
               "name": "Predictive Analytics",
               "url": "https://futuresightanalytics.eu/services/predictive-analytics-ireland.html"
             }
@@ -413,7 +429,7 @@
           "name": "Which technologies do you specialise in?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Informatica IICS and PowerCenter, Snowflake, AWS Redshift, Azure Synapse and Fabric, Databricks, dbt, Apache Airflow, SQL Server, Teradata, Oracle, Tableau, Power BI, Grafana, and Python machine learning with scikit-learn, TensorFlow and PyTorch."
+            "text": "Informatica IICS and PowerCenter, Snowflake, AWS Redshift, Azure Synapse and Fabric, Databricks, dbt, Apache Airflow, SQL Server, Teradata, Oracle, Tableau, Power BI, Grafana, Python machine learning with scikit-learn, TensorFlow and PyTorch, and generative AI on Azure OpenAI, Amazon Bedrock and Snowflake Cortex."
           }
         },
         {
@@ -445,6 +461,17 @@
   ]
 }
     </script>
+    <style>
+        .tag-list { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+        .tag-list li { background: #E8EEF6; color: var(--primary-navy, #0A2540); margin: 0 !important; position: static !important; border-radius: 999px; padding: .2rem .7rem; font-size: .8rem; line-height: 1.5; }
+        .tag-list li:before { content: none !important; }
+        .service-card ul.tag-list li, .case-card ul.tag-list li { padding: .2rem .7rem; }
+        .project-group { text-align: center; margin: 3rem 0 0; font-size: 1.35rem; color: var(--primary-navy, #0A2540); }
+        .project-grid { margin-top: 1.5rem; }
+        .case-sector { text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; font-weight: 600; color: var(--accent-teal, #0e9f9a); margin-bottom: .4rem; }
+        .case-card .tag-list { margin: .5rem 0 1rem; }
+        .case-link { margin-top: 1.25rem; font-weight: 600; }
+    </style>
 </head>
 <body id="top">
     <!-- Scroll Progress Indicator -->
@@ -642,39 +669,36 @@
     <!-- Typical projects -->
     <section id="projects">
         <h2>Typical Projects</h2>
-        <p style="text-align: center; max-width: 820px; margin: 0 auto 3rem;">
-            These are the kinds of projects clients bring to us most often. Each one starts with a short call and ends with a written proposal and fixed quote.
-        </p>
-        <div class="services-grid">
-            <div class="service-card">
-                <h3>Data platform health check</h3>
-                <p>A short, fixed-scope review of your warehouse, pipelines and reporting. You get a written report covering what is fragile, what is costing too much, and a prioritised list of fixes.</p>
-            </div>
-            <div class="service-card">
-                <h3>Informatica PowerCenter to IICS migration</h3>
-                <p>Inventory of mappings and workflows, a migration plan in waves, conversion and testing, and parallel running until the numbers match.</p>
-            </div>
-            <div class="service-card">
-                <h3>Legacy warehouse to Snowflake</h3>
-                <p>Moving from Teradata, Oracle or SQL Server to Snowflake: data model review, pipeline rebuild, reconciliation testing and cutover planning.</p>
-            </div>
-            <div class="service-card">
-                <h3>Finance and regulatory reporting automation</h3>
-                <p>Replacing manual, spreadsheet-driven month-end and regulatory reports with tested pipelines and dashboards that reconcile back to source.</p>
-            </div>
-            <div class="service-card">
-                <h3>Power BI or Tableau rebuild</h3>
-                <p>Consolidating dozens of overlapping reports into a smaller set built on one semantic model, with agreed metric definitions.</p>
-            </div>
-            <div class="service-card">
-                <h3>Machine learning proof of concept</h3>
-                <p>A time-boxed prototype on your own data, with an honest assessment of accuracy, cost to run and what it would take to put into production.</p>
-            </div>
-            <div class="service-card">
-                <h3>Contract data engineer or BI developer</h3>
-                <p>A senior consultant joins your team for a few weeks or months, working in your tools and stand-ups, to add capacity on a specific programme.</p>
-            </div>
+        <p style="text-align: center; max-width: 820px; margin: 0 auto 1rem;">These are the projects clients bring to us most often, from modernising an existing platform to putting generative AI into production. Each one starts with a short call and ends with a written proposal and fixed quote.</p>
+        <h3 class="project-group">Modernise your data platform</h3>
+        <div class="services-grid project-grid">
+            <div class="service-card"><h3>Data platform health check</h3><p>A short, fixed-scope review of your warehouse, pipelines, reporting and cloud bill. You get a written report: what is fragile, what is costing too much, and a prioritised list of fixes with effort estimates.</p><ul class="tag-list"><li>Any stack</li><li>Cost review</li><li>Architecture review</li></ul></div>
+            <div class="service-card"><h3>Informatica PowerCenter to IICS migration</h3><p>Inventory of mappings and workflows, a migration plan in waves, conversion to Cloud Data Integration, regression testing and parallel running until the numbers match.</p><ul class="tag-list"><li>PowerCenter</li><li>IICS / CDI</li><li>CDC</li><li>Git</li></ul></div>
+            <div class="service-card"><h3>Legacy warehouse to Snowflake or a lakehouse</h3><p>Moving from Teradata, Oracle or SQL Server to Snowflake or a Databricks lakehouse: data model review, pipeline rebuild in dbt, reconciliation testing and cutover planning. Open table formats keep your data portable.</p><ul class="tag-list"><li>Snowflake</li><li>Databricks</li><li>dbt</li><li>Apache Iceberg</li><li>Delta Lake</li></ul></div>
+            <div class="service-card"><h3>Microsoft Fabric and Azure modernisation</h3><p>Consolidating Synapse, SSIS and Data Factory estates into Microsoft Fabric, with OneLake storage and Power BI Direct Lake reporting.</p><ul class="tag-list"><li>Microsoft Fabric</li><li>OneLake</li><li>Data Factory</li><li>Power BI</li></ul></div>
+            <div class="service-card"><h3>Real-time pipelines and change data capture</h3><p>Replacing overnight batches with streaming or micro-batch loads so dashboards and applications see data within minutes.</p><ul class="tag-list"><li>Kafka</li><li>Debezium</li><li>Snowpipe Streaming</li><li>Spark Structured Streaming</li></ul></div>
+            <div class="service-card"><h3>Data quality, observability and data contracts</h3><p>Automated tests on every load, freshness and volume alerts, lineage, and agreed contracts with source teams so upstream changes stop breaking reports.</p><ul class="tag-list"><li>dbt tests</li><li>Great Expectations</li><li>Elementary</li><li>OpenLineage</li></ul></div>
         </div>
+        <h3 class="project-group">Reporting and analytics</h3>
+        <div class="services-grid project-grid">
+            <div class="service-card"><h3>Finance and regulatory reporting automation</h3><p>Replacing manual, spreadsheet-driven month-end and regulatory reports with tested pipelines and dashboards that reconcile back to source.</p><ul class="tag-list"><li>Snowflake</li><li>SQL Server</li><li>Power BI</li><li>Tableau</li></ul></div>
+            <div class="service-card"><h3>Power BI or Tableau consolidation</h3><p>Consolidating dozens of overlapping reports into a smaller set built on one semantic model, with agreed metric definitions and row-level security.</p><ul class="tag-list"><li>Power BI semantic models</li><li>Tableau</li><li>dbt Semantic Layer</li></ul></div>
+            <div class="service-card"><h3>Snowflake and cloud cost optimisation</h3><p>Warehouse sizing, query tuning, clustering and scheduling changes that cut credit and compute spend without slowing anyone down.</p><ul class="tag-list"><li>Snowflake</li><li>Databricks</li><li>AWS</li><li>Azure</li></ul></div>
+        </div>
+        <h3 class="project-group">AI and machine learning</h3>
+        <div class="services-grid project-grid">
+            <div class="service-card"><h3>Generative AI assistant over your documents</h3><p>A retrieval-augmented generation (RAG) assistant that answers questions from your policies, contracts or knowledge base, cites its sources and respects existing access rights. Accuracy is measured against real questions before roll-out.</p><ul class="tag-list"><li>Azure OpenAI</li><li>Amazon Bedrock</li><li>Snowflake Cortex</li><li>Vector search</li><li>LangChain</li></ul></div>
+            <div class="service-card"><h3>LLM document processing and AI agents</h3><p>Extracting structured data from emails, invoices, contracts and PDFs, classifying and routing requests, and tool-calling agents that complete multi-step tasks with a person approving the important steps.</p><ul class="tag-list"><li>LLM APIs</li><li>Structured outputs</li><li>Model Context Protocol</li><li>Human review</li></ul></div>
+            <div class="service-card"><h3>Natural-language analytics</h3><p>Letting business users ask questions of governed data in plain English, built on a semantic layer so answers match your official reports.</p><ul class="tag-list"><li>Snowflake Cortex Analyst</li><li>Databricks Genie</li><li>Power BI Copilot</li></ul></div>
+            <div class="service-card"><h3>Machine learning from prototype to production</h3><p>A time-boxed proof of concept on your own data, then MLOps to run it reliably: versioned models, automated deployment and monitoring for drift.</p><ul class="tag-list"><li>Python</li><li>MLflow</li><li>Databricks</li><li>SageMaker</li><li>Azure ML</li></ul></div>
+            <div class="service-card"><h3>Forecasting and anomaly detection</h3><p>Demand, revenue and capacity forecasts, and anomaly detection for fraud, data quality and operations, with clear accuracy measures.</p><ul class="tag-list"><li>scikit-learn</li><li>Prophet</li><li>XGBoost</li><li>PyTorch</li></ul></div>
+            <div class="service-card"><h3>Audio, video and multimodal AI</h3><p>Models that use sound and images together to tag content, detect key moments and improve search and recommendations. This is the area of our PhD research.</p><ul class="tag-list"><li>PyTorch</li><li>Signal processing</li><li>Computer vision</li><li>Multimodal models</li></ul></div>
+        </div>
+        <h3 class="project-group">Extra capacity for your team</h3>
+        <div class="services-grid project-grid">
+            <div class="service-card"><h3>Contract data engineer, BI developer or ML engineer</h3><p>A senior consultant joins your team for a few weeks or months, working in your tools and stand-ups, to add capacity on a specific programme.</p><ul class="tag-list"><li>Contract</li><li>Day rate</li><li>Remote</li></ul></div>
+        </div>
+        <p style="text-align:center;margin-top:2.5rem;"><a href="#contact" class="btn btn-primary">Discuss a project</a></p>
     </section>
 
     <!-- How We Work Section -->
@@ -707,54 +731,49 @@
     <!-- Case Studies Section -->
     <section id="case-studies">
         <h2>Selected Client Work</h2>
-        <p style="text-align: center; max-width: 820px; margin: 0 auto 3rem;">Client names are withheld under confidentiality agreements. Details are available on request during a call.</p>
+        <p style="text-align: center; max-width: 820px; margin: 0 auto 3rem;">A few recent engagements. Client names are withheld under confidentiality agreements; we are happy to talk through the details on a call.</p>
         <div class="case-studies">
             <div class="case-card">
+                <p class="case-sector">Financial services</p>
                 <h3>Consolidated reporting for a European financial services firm</h3>
+                <ul class="tag-list"><li>Snowflake</li><li>ETL pipelines</li><li>Data quality checks</li><li>Tableau</li></ul>
                 <h4>The problem</h4>
                 <p>Each business unit reported from its own systems. Figures did not agree, and analysts spent weeks every quarter reconciling spreadsheets by hand.</p>
                 <h4>What we did</h4>
                 <p>We designed and built a Snowflake data warehouse fed from 12 source systems, with automated pipelines and data quality checks at each load, and a set of Tableau dashboards for executive and operational reporting.</p>
                 <div class="case-results">
                     <h5>Outcome</h5>
-                    <ul>
-                        <li>One agreed set of figures across business units</li>
-                        <li>Quarterly close cut from 15 days to 5</li>
-                        <li>Most manual consolidation work removed</li>
-                    </ul>
+                    <ul><li>One agreed set of figures across business units</li><li>Quarterly close cut from 15 days to 5</li><li>Most manual consolidation work removed</li></ul>
                 </div>
+                <p class="case-link"><a href="../services/data-warehousing-consulting-ireland.html">Related: Data warehousing consulting →</a></p>
             </div>
-
             <div class="case-card">
+                <p class="case-sector">Multinational enterprise</p>
                 <h3>ETL modernisation for a multinational</h3>
+                <ul class="tag-list"><li>Informatica IICS</li><li>PowerCenter</li><li>CDC</li><li>Monitoring</li></ul>
                 <h4>The problem</h4>
                 <p>Overnight batch jobs on on-premises ETL were slow, hard to maintain and could not support same-day reporting.</p>
                 <h4>What we did</h4>
                 <p>We migrated the critical workflows to Informatica IICS, replaced full reloads with change data capture and incremental loads, rewrote the slowest transformation logic and added monitoring and alerting.</p>
                 <div class="case-results">
                     <h5>Outcome</h5>
-                    <ul>
-                        <li>Core batch run cut from about 8 hours to 45 minutes</li>
-                        <li>Key dashboards refreshed during the business day</li>
-                        <li>Lower infrastructure cost after tuning</li>
-                    </ul>
+                    <ul><li>Core batch run cut from about 8 hours to 45 minutes</li><li>Key dashboards refreshed during the business day</li><li>Lower infrastructure cost after tuning</li></ul>
                 </div>
+                <p class="case-link"><a href="../solutions/informatica-iics-consulting-ireland.html">Related: Informatica IICS consulting →</a></p>
             </div>
-
             <div class="case-card">
+                <p class="case-sector">Media and entertainment</p>
                 <h3>Audio-visual content tagging for a media company</h3>
+                <ul class="tag-list"><li>Python</li><li>Deep learning</li><li>Audio and video models</li></ul>
                 <h4>The problem</h4>
                 <p>Content was tagged by hand, which was slow and inconsistent, and the poor metadata held back search and recommendations.</p>
                 <h4>What we did</h4>
                 <p>Drawing on our research in multimodal AI, we built models that use both the audio and the video of each piece of content to classify it, flag key moments and feed the recommendation engine.</p>
                 <div class="case-results">
                     <h5>Outcome</h5>
-                    <ul>
-                        <li>Most tagging automated, with people reviewing edge cases</li>
-                        <li>More consistent metadata across the catalogue</li>
-                        <li>Better inputs for search and recommendations</li>
-                    </ul>
+                    <ul><li>Most tagging automated, with people reviewing edge cases</li><li>More consistent metadata across the catalogue</li><li>Better inputs for search and recommendations</li></ul>
                 </div>
+                <p class="case-link"><a href="../services/machine-learning-ai-consulting-ireland.html">Related: Machine learning and AI consulting →</a></p>
             </div>
         </div>
     </section>
@@ -762,8 +781,8 @@
     <!-- Expertise hub: links to every service landing page -->
     <section id="expertise">
         <h2>Our Data &amp; AI Consulting Expertise</h2>
-        <p style="text-align:center;max-width:800px;margin:0 auto 3rem;">Explore each service in detail: what it includes, how engagements work, typical timelines and answers to common questions.</p>
-        <div class="services-grid"><div class="service-card"><h3>Services</h3><ul><li><a href="../services/data-strategy-consulting-ireland.html">Data Strategy Consulting</a></li><li><a href="../services/business-intelligence-consulting-ireland.html">Business Intelligence Consulting</a></li><li><a href="../services/data-warehousing-consulting-ireland.html">Data Warehousing Consulting</a></li><li><a href="../services/etl-elt-consulting-ireland.html">ETL / ELT Consulting</a></li><li><a href="../services/machine-learning-ai-consulting-ireland.html">Machine Learning &amp; AI Consulting</a></li><li><a href="../services/predictive-analytics-ireland.html">Predictive Analytics</a></li><li><a href="../services/cloud-data-migration-ireland.html">Cloud Data Migration</a></li><li><a href="../services/data-governance-ireland.html">Data Governance</a></li><li><a href="../services/real-time-analytics-ireland.html">Real-Time Analytics</a></li></ul></div><div class="service-card"><h3>Technology Platforms</h3><ul><li><a href="../solutions/snowflake-consulting-ireland.html">Snowflake Consulting</a></li><li><a href="../solutions/databricks-consulting-ireland.html">Databricks Consulting</a></li><li><a href="../solutions/power-bi-consulting-ireland.html">Power BI Consulting</a></li><li><a href="../solutions/tableau-consulting-ireland.html">Tableau Consulting</a></li><li><a href="../solutions/informatica-iics-consulting-ireland.html">Informatica IICS Consulting</a></li><li><a href="../solutions/dbt-data-transformation-ireland.html">dbt Consulting</a></li><li><a href="../solutions/apache-airflow-consulting-ireland.html">Apache Airflow Consulting</a></li><li><a href="../solutions/aws-redshift-consulting-ireland.html">AWS Redshift Consulting</a></li><li><a href="../solutions/azure-synapse-consulting-ireland.html">Azure Synapse &amp; Fabric Consulting</a></li><li><a href="../solutions/big-data-analytics-ireland.html">Big Data Analytics</a></li><li><a href="../solutions/data-science-consulting-ireland.html">Data Science Consulting</a></li><li><a href="../solutions/data-visualization-ireland.html">Data Visualisation</a></li></ul></div><div class="service-card"><h3>Industries</h3><ul><li><a href="../industries/financial-services-data-analytics-ireland.html">Financial Services Analytics</a></li><li><a href="../industries/healthcare-data-analytics-ireland.html">Healthcare &amp; Life Sciences Analytics</a></li><li><a href="../industries/retail-analytics-ireland.html">Retail &amp; E-commerce Analytics</a></li><li><a href="../industries/manufacturing-analytics-ireland.html">Manufacturing Analytics</a></li><li><a href="../industries/technology-saas-analytics-ireland.html">Technology &amp; SaaS Analytics</a></li></ul></div><div class="service-card"><h3>Locations</h3><ul><li><a href="../solutions/data-analytics-consulting-dublin.html">Data Analytics Consulting Dublin</a></li><li><a href="../locations/data-analytics-cork-ireland.html">Data Analytics Cork</a></li><li><a href="../locations/data-consultants-galway-ireland.html">Data Consultants Galway</a></li><li><a href="../locations/bi-consultants-limerick-ireland.html">BI Consultants Limerick</a></li><li><a href="../locations/remote-data-engineering-consultants.html">Remote Data Consultants Worldwide</a></li><li><a href="../locations/data-engineering-consultants-uk.html">Data Engineering Consultants UK</a></li><li><a href="../locations/data-analytics-consulting-europe.html">Data &amp; AI Consulting Europe</a></li><li><a href="../locations/data-engineering-consultants-usa.html">Data Engineering Consultants USA &amp; Canada</a></li></ul></div></div>
+        <p style="text-align:center;max-width:820px;margin:0 auto 1rem;">Each page below explains what the service covers, how engagements work and answers common questions. Our core is data engineering and analytics on Informatica, Snowflake, SQL Server, Power BI and Tableau. We also build with newer tools: Databricks and Microsoft Fabric lakehouses, streaming pipelines, and generative AI on Azure OpenAI, Amazon Bedrock and Snowflake Cortex.</p>
+        <div class="services-grid"><div class="service-card"><h3>Services</h3><p>End-to-end data engineering and analytics work.</p><ul><li><a href="../services/data-strategy-consulting-ireland.html">Data Strategy Consulting</a></li><li><a href="../services/business-intelligence-consulting-ireland.html">Business Intelligence Consulting</a></li><li><a href="../services/data-warehousing-consulting-ireland.html">Data Warehousing Consulting</a></li><li><a href="../services/etl-elt-consulting-ireland.html">ETL / ELT Consulting</a></li><li><a href="../services/cloud-data-migration-ireland.html">Cloud Data Migration</a></li><li><a href="../services/data-governance-ireland.html">Data Governance</a></li><li><a href="../services/real-time-analytics-ireland.html">Real-Time Analytics</a></li></ul></div><div class="service-card"><h3>AI &amp; Emerging Tech</h3><p>Generative AI, machine learning and getting models into production.</p><ul><li><a href="../services/machine-learning-ai-consulting-ireland.html">Machine Learning &amp; AI Consulting</a></li><li><a href="../services/predictive-analytics-ireland.html">Predictive Analytics</a></li><li><a href="../solutions/data-science-consulting-ireland.html">Data Science Consulting</a></li><li><a href="../services/generative-ai-llm-consulting.html">Generative AI &amp; LLM Consulting</a></li><li><a href="../services/mlops-ai-engineering-consulting.html">MLOps &amp; AI Engineering</a></li></ul></div><div class="service-card"><h3>Technology</h3><p>Platforms and tools we design, build and migrate.</p><ul><li><a href="../solutions/snowflake-consulting-ireland.html">Snowflake Consulting</a></li><li><a href="../solutions/databricks-consulting-ireland.html">Databricks Consulting</a></li><li><a href="../solutions/power-bi-consulting-ireland.html">Power BI Consulting</a></li><li><a href="../solutions/tableau-consulting-ireland.html">Tableau Consulting</a></li><li><a href="../solutions/informatica-iics-consulting-ireland.html">Informatica IICS Consulting</a></li><li><a href="../solutions/dbt-data-transformation-ireland.html">dbt Consulting</a></li><li><a href="../solutions/apache-airflow-consulting-ireland.html">Apache Airflow Consulting</a></li><li><a href="../solutions/aws-redshift-consulting-ireland.html">AWS Redshift Consulting</a></li><li><a href="../solutions/azure-synapse-consulting-ireland.html">Azure Synapse &amp; Fabric Consulting</a></li><li><a href="../solutions/big-data-analytics-ireland.html">Big Data Analytics</a></li><li><a href="../solutions/data-visualization-ireland.html">Data Visualisation</a></li></ul></div><div class="service-card"><h3>Industries</h3><p>Sectors where we have the most experience.</p><ul><li><a href="../industries/financial-services-data-analytics-ireland.html">Financial Services Analytics</a></li><li><a href="../industries/healthcare-data-analytics-ireland.html">Healthcare &amp; Life Sciences Analytics</a></li><li><a href="../industries/retail-analytics-ireland.html">Retail &amp; E-commerce Analytics</a></li><li><a href="../industries/manufacturing-analytics-ireland.html">Manufacturing Analytics</a></li><li><a href="../industries/technology-saas-analytics-ireland.html">Technology &amp; SaaS Analytics</a></li></ul></div><div class="service-card"><h3>Locations</h3><p>Where our clients are. Delivery is remote-first.</p><ul><li><a href="../solutions/data-analytics-consulting-dublin.html">Data Analytics Consulting Dublin</a></li><li><a href="../locations/data-analytics-cork-ireland.html">Data Analytics Cork</a></li><li><a href="../locations/data-consultants-galway-ireland.html">Data Consultants Galway</a></li><li><a href="../locations/bi-consultants-limerick-ireland.html">BI Consultants Limerick</a></li><li><a href="../locations/remote-data-engineering-consultants.html">Remote Data Consultants Worldwide</a></li><li><a href="../locations/data-engineering-consultants-uk.html">Data Engineering Consultants UK</a></li><li><a href="../locations/data-analytics-consulting-europe.html">Data &amp; AI Consulting Europe</a></li><li><a href="../locations/data-engineering-consultants-usa.html">Data Engineering Consultants USA &amp; Canada</a></li></ul></div></div>
     </section>
 
     <!-- International clients -->
@@ -781,52 +800,31 @@
     <!-- Tech Stack Section -->
     <section id="tech-stack">
         <h2>Tools We Work With</h2>
-        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
-            We work with the tools you already have where we can. These are the ones we have used in production.
-        </p>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">We work with the tools you already have where we can, and recommend newer ones only when they solve a real problem.</p>
         <div class="tech-grid">
             <div class="tech-category">
-                <h4>ETL & Integration</h4>
-                <ul class="tech-list">
-                    <li>Informatica IICS</li>
-                    <li>Informatica PowerCenter</li>
-                    <li>Apache Airflow</li>
-                    <li>AWS Glue</li>
-                    <li>dbt (data build tool)</li>
-                </ul>
+                <h4>Data integration</h4>
+                <ul class="tech-list"><li>Informatica IICS</li><li>Informatica PowerCenter</li><li>dbt</li><li>Apache Airflow</li><li>Azure Data Factory</li><li>AWS Glue</li><li>Fivetran</li><li>Kafka and Debezium</li></ul>
             </div>
-            
             <div class="tech-category">
-                <h4>Databases & Cloud Platforms</h4>
-                <ul class="tech-list">
-                    <li>Snowflake</li>
-                    <li>Amazon S3, Redshift</li>
-                    <li>Microsoft SQL Server</li>
-                    <li>Teradata</li>
-                    <li>Oracle Database</li>
-                    <li>PostgreSQL</li>
-                </ul>
+                <h4>Warehouses and lakehouses</h4>
+                <ul class="tech-list"><li>Snowflake</li><li>Databricks</li><li>Microsoft Fabric</li><li>Amazon Redshift</li><li>Azure Synapse</li><li>SQL Server</li><li>Teradata</li><li>Oracle</li><li>PostgreSQL</li><li>Apache Iceberg and Delta Lake</li></ul>
             </div>
-            
             <div class="tech-category">
-                <h4>Analytics & Visualisation</h4>
-                <ul class="tech-list">
-                    <li>Tableau</li>
-                    <li>Power BI</li>
-                    <li>Grafana</li>
-                    <li>Looker</li>
-                    <li>Jupyter Notebooks</li>
-                </ul>
+                <h4>BI and visualisation</h4>
+                <ul class="tech-list"><li>Power BI</li><li>Tableau</li><li>Looker</li><li>Grafana</li><li>dbt Semantic Layer</li></ul>
             </div>
-            
             <div class="tech-category">
-                <h4>Programming & ML</h4>
-                <ul class="tech-list">
-                    <li>Python (pandas, scikit-learn, TensorFlow, PyTorch)</li>
-                    <li>R (statistical computing)</li>
-                    <li>SQL (advanced query optimization)</li>
-                    <li>Git & version control</li>
-                </ul>
+                <h4>Machine learning and MLOps</h4>
+                <ul class="tech-list"><li>Python (pandas, scikit-learn, XGBoost)</li><li>PyTorch and TensorFlow</li><li>MLflow</li><li>Databricks ML</li><li>AWS SageMaker</li><li>Azure Machine Learning</li></ul>
+            </div>
+            <div class="tech-category">
+                <h4>Generative AI</h4>
+                <ul class="tech-list"><li>Azure OpenAI</li><li>Amazon Bedrock</li><li>Snowflake Cortex</li><li>Databricks Mosaic AI</li><li>LangChain and LlamaIndex</li><li>Vector search (pgvector and others)</li><li>Model Context Protocol</li></ul>
+            </div>
+            <div class="tech-category">
+                <h4>Engineering practice</h4>
+                <ul class="tech-list"><li>Git and CI/CD</li><li>Terraform</li><li>Docker</li><li>Data quality testing</li><li>Data lineage and observability</li></ul>
             </div>
         </div>
     </section>
@@ -834,7 +832,7 @@
     <!-- FAQ -->
     <section id="faq">
         <h2>Frequently Asked Questions</h2>
-        <div style="max-width:900px;margin:0 auto;"><div class="value-item" style="margin-bottom:1.5rem;"><h3 style="font-size:1.15rem;">When is Futuresight Analytics not the right fit?</h3><p>We are a small, senior team, so we are not the right choice for programmes that need 20 or more people for several years, or for strategy work that nobody intends to build. We are a good fit for defined data engineering, BI and machine learning work where you want experienced people doing the hands-on work.</p></div><div class="value-item" style="margin-bottom:1.5rem;"><h3 style="font-size:1.15rem;">What does Futuresight Analytics Consulting do?</h3><p>Futuresight Analytics Consulting designs and builds data platforms and analytics for organisations in Ireland, the UK, Europe and North America: data strategy, data warehousing, ETL/ELT pipelines, Power BI and Tableau reporting, data governance and machine learning. We deliver fixed-scope projects or embed senior consultants in your team.</p></div><div class="value-item" style="margin-bottom:1.5rem;"><h3 style="font-size:1.15rem;">Can we hire you on a contract or day-rate basis?</h3><p>Yes. Besides fixed-price projects, we provide senior data engineers, BI developers and ML specialists on a contract or day-rate basis, usually starting within one to three weeks. Our recruitment team can also source permanent hires.</p></div><div class="value-item" style="margin-bottom:1.5rem;"><h3 style="font-size:1.15rem;">How quickly can a project start?</h3><p>After a free 30-minute call we send a written proposal within a few working days. Most projects start within two to three weeks of agreement, and contract consultants can often start sooner.</p></div><div class="value-item" style="margin-bottom:1.5rem;"><h3 style="font-size:1.15rem;">Which technologies do you specialise in?</h3><p>Informatica IICS and PowerCenter, Snowflake, AWS Redshift, Azure Synapse and Fabric, Databricks, dbt, Apache Airflow, SQL Server, Teradata, Oracle, Tableau, Power BI, Grafana, and Python machine learning with scikit-learn, TensorFlow and PyTorch.</p></div><div class="value-item" style="margin-bottom:1.5rem;"><h3 style="font-size:1.15rem;">Where are your clients based?</h3><p>We are registered in Ireland and work with clients worldwide: Ireland, the UK, continental Europe, the United States and Canada, the Middle East and beyond. Delivery is mostly remote, with on-site workshops at key milestones when they add value.</p></div><div class="value-item" style="margin-bottom:1.5rem;"><h3 style="font-size:1.15rem;">Do you work with clients outside Europe, for example in the US?</h3><p>Yes. Our Irish working day overlaps with US East Coast mornings, which we use for stand-ups, reviews and workshops, and engineering continues while your team is offline. For Central, West Coast and Asia-Pacific teams we agree fixed overlap hours at the start of the engagement.</p></div><div class="value-item" style="margin-bottom:1.5rem;"><h3 style="font-size:1.15rem;">How do contracts and invoicing work for international clients?</h3><p>We contract as an Irish limited company and are happy to work under your master services agreement, statement of work and NDA. Payment terms and currency are agreed in the proposal, and EU business customers are normally invoiced under the VAT reverse-charge rules.</p></div></div>
+        <div style="max-width:900px;margin:0 auto;"><div class="value-item" style="margin-bottom:1.5rem;"><h3 style="font-size:1.15rem;">When is Futuresight Analytics not the right fit?</h3><p>We are a small, senior team, so we are not the right choice for programmes that need 20 or more people for several years, or for strategy work that nobody intends to build. We are a good fit for defined data engineering, BI and machine learning work where you want experienced people doing the hands-on work.</p></div><div class="value-item" style="margin-bottom:1.5rem;"><h3 style="font-size:1.15rem;">What does Futuresight Analytics Consulting do?</h3><p>Futuresight Analytics Consulting designs and builds data platforms and analytics for organisations in Ireland, the UK, Europe and North America: data strategy, data warehousing, ETL/ELT pipelines, Power BI and Tableau reporting, data governance and machine learning. We deliver fixed-scope projects or embed senior consultants in your team.</p></div><div class="value-item" style="margin-bottom:1.5rem;"><h3 style="font-size:1.15rem;">Can we hire you on a contract or day-rate basis?</h3><p>Yes. Besides fixed-price projects, we provide senior data engineers, BI developers and ML specialists on a contract or day-rate basis, usually starting within one to three weeks. Our recruitment team can also source permanent hires.</p></div><div class="value-item" style="margin-bottom:1.5rem;"><h3 style="font-size:1.15rem;">How quickly can a project start?</h3><p>After a free 30-minute call we send a written proposal within a few working days. Most projects start within two to three weeks of agreement, and contract consultants can often start sooner.</p></div><div class="value-item" style="margin-bottom:1.5rem;"><h3 style="font-size:1.15rem;">Which technologies do you specialise in?</h3><p>Informatica IICS and PowerCenter, Snowflake, AWS Redshift, Azure Synapse and Fabric, Databricks, dbt, Apache Airflow, SQL Server, Teradata, Oracle, Tableau, Power BI, Grafana, Python machine learning with scikit-learn, TensorFlow and PyTorch, and generative AI on Azure OpenAI, Amazon Bedrock and Snowflake Cortex.</p></div><div class="value-item" style="margin-bottom:1.5rem;"><h3 style="font-size:1.15rem;">Where are your clients based?</h3><p>We are registered in Ireland and work with clients worldwide: Ireland, the UK, continental Europe, the United States and Canada, the Middle East and beyond. Delivery is mostly remote, with on-site workshops at key milestones when they add value.</p></div><div class="value-item" style="margin-bottom:1.5rem;"><h3 style="font-size:1.15rem;">Do you work with clients outside Europe, for example in the US?</h3><p>Yes. Our Irish working day overlaps with US East Coast mornings, which we use for stand-ups, reviews and workshops, and engineering continues while your team is offline. For Central, West Coast and Asia-Pacific teams we agree fixed overlap hours at the start of the engagement.</p></div><div class="value-item" style="margin-bottom:1.5rem;"><h3 style="font-size:1.15rem;">How do contracts and invoicing work for international clients?</h3><p>We contract as an Irish limited company and are happy to work under your master services agreement, statement of work and NDA. Payment terms and currency are agreed in the proposal, and EU business customers are normally invoiced under the VAT reverse-charge rules.</p></div></div>
     </section>
 
     <!-- Contact Section -->

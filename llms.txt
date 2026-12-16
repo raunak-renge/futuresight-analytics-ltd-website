@@ -59,3 +59,8 @@
 - [Data Engineering Consultants UK](https://futuresightanalytics.eu/locations/data-engineering-consultants-uk.html): Data engineering, Power BI, Snowflake and AI consultants for UK companies in London, Manchester, Edinburgh and beyond. Projects or contract. Same time zone.
 - [Data & AI Consulting Europe](https://futuresightanalytics.eu/locations/data-analytics-consulting-europe.html): EU-based data and AI consultancy for companies in Germany, the Netherlands, the Nordics and across Europe. GDPR-aware data engineering, BI and ML. Remote.
 - [Data Engineering Consultants USA & Canada](https://futuresightanalytics.eu/locations/data-engineering-consultants-usa.html): Senior remote data engineers and AI consultants for US and Canadian companies. Snowflake, Informatica, Databricks, Power BI. Projects or contract.
+
+## AI & Emerging Tech
+
+- [Generative AI & LLM Consulting](https://futuresightanalytics.eu/services/generative-ai-llm-consulting.html): Generative AI consultants: RAG assistants over your documents, LLM agents, document extraction and text-to-SQL on Azure OpenAI, Bedrock and Snowflake.
+- [MLOps & AI Engineering](https://futuresightanalytics.eu/services/mlops-ai-engineering-consulting.html): MLOps consultants: take machine learning and LLM models from notebook to production with MLflow, Databricks, SageMaker or Azure ML, CI/CD and monitoring.

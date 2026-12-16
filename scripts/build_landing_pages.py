@@ -21,7 +21,7 @@ SITE = "https://futuresightanalytics.eu"
 ORG_ID = f"{SITE}/#organization"
 TODAY = date.today().isoformat()
 BY_PATH = {p["path"]: p for p in PAGES}
-GROUP_ORDER = ["Services", "Technology", "Industries", "Locations"]
+GROUP_ORDER = ["Services", "AI & Emerging Tech", "Technology", "Industries", "Locations"]
 
 AREA_SERVED = [
     {"@type": "Country", "name": "Ireland"},
@@ -61,7 +61,7 @@ def footer_links():
         items = "".join(
             f'<a href="../{p["path"]}">{e(p["name"])}</a>' for p in PAGES if p["group"] == g
         )
-        cols.append(f'<div class="footer-section"><h4>{g}</h4>{items}</div>')
+        cols.append(f'<div class="footer-section"><h4>{e(g)}</h4>{items}</div>')
     return "".join(cols)
 
 
