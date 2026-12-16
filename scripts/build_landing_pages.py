@@ -59,7 +59,7 @@ def footer_links():
     cols = []
     for g in GROUP_ORDER:
         items = "".join(
-            f'<a href="../{p["path"]}">{e(p["name"])}</a>' for p in PAGES if p["group"] == g
+            f'<a href="../{p["path"]}">{e(p.get("footer_name", p["name"]))}</a>' for p in PAGES if p["group"] == g
         )
         cols.append(f'<div class="footer-section"><h4>{e(g)}</h4>{items}</div>')
     return "".join(cols)

@@ -181,7 +181,7 @@ def subnav(label, links, cta=None):
 def footer(third=("Book a call", "/contact/#book", "calendar")):
     groups = []
     for g in GROUP_ORDER:
-        links = "".join(f'<li><a href="/{p["path"]}">{e(p["name"])}</a></li>' for p in PAGES if p["group"] == g)
+        links = "".join(f'<li><a href="/{p["path"]}">{e(p.get("footer_name", p["name"]))}</a></li>' for p in PAGES if p["group"] == g)
         groups.append(f'<div class="footer-col"><h4>{e(g)}</h4><ul>{links}</ul></div>')
     return f"""
     <footer class="site-footer">

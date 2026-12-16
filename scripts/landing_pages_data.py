@@ -635,6 +635,7 @@ PAGES = [
     # ----------------------------------------------------------------- locations
     {
         "path": "locations/data-ai-consulting-ireland.html",
+        "footer_name": "Ireland",
         "group": "Locations",
         "name": "Data & AI Consulting Ireland",
         "title": "Data & AI Consulting Ireland | Dublin, Cork, Galway, Limerick | Futuresight",
@@ -659,31 +660,8 @@ PAGES = [
         "related": ["industries/financial-services-data-analytics-ireland.html", "industries/manufacturing-analytics-ireland.html", "industries/technology-saas-analytics-ireland.html", "services/business-intelligence-consulting-ireland.html"],
     },
     {
-        "path": "locations/remote-data-engineering-consultants.html",
-        "group": "Locations",
-        "name": "Remote Data Consultants Worldwide",
-        "title": "Remote Data Engineering & AI Consultants | Futuresight",
-        "description": "Hire senior remote data engineers, BI developers and AI consultants for projects or contracts. Snowflake, Informatica, Power BI, Databricks. Worldwide.",
-        "h1": "Remote Data Engineering and AI Consultants, Worldwide",
-        "lead": "Senior data engineers, BI developers and machine learning specialists who join your project remotely, wherever your team is based, on a fixed-scope or contract basis.",
-        "what_q": "Can a remote data consultancy deliver a full data project?",
-        "what_a": "Yes. Data platforms, pipelines, warehouses and dashboards are built on cloud services, so almost all of the work can be done remotely. We agree goals, milestones and communication rhythms up front, work in your repositories and tools, and run regular demos, so you always see progress without needing anyone on site.",
-        "deliver": [
-            "Remote contract data engineers and BI developers",
-            "Fixed-scope data warehouse, pipeline and dashboard builds",
-            "Snowflake, Databricks, Informatica and dbt implementations",
-            "Machine learning and AI prototypes taken to production",
-            "Architecture reviews and cost optimisation",
-            "Documentation and handover to your in-house team",
-        ],
-        "faqs": [
-            ("Which time zones can you cover?", "We work on Irish time (GMT/IST), which overlaps a full day with the UK and Europe, mornings on the US East Coast, and afternoons in the Gulf and India. For US West Coast and Asia-Pacific clients we agree fixed overlap hours and run the rest asynchronously."),
-            ("How do you work with our existing team?", "We use your tools: your Git repositories, ticketing, Slack or Teams, and cloud accounts. Consultants join your stand-ups and ceremonies like any team member, with written status updates so nothing depends on being in the same room."),
-        ],
-        "related": ["locations/data-engineering-consultants-uk.html", "locations/data-analytics-consulting-europe.html", "locations/data-engineering-consultants-usa.html", "solutions/informatica-iics-consulting-ireland.html"],
-    },
-    {
         "path": "locations/data-engineering-consultants-uk.html",
+        "footer_name": "United Kingdom",
         "group": "Locations",
         "name": "Data Engineering Consultants UK",
         "title": "Data Engineering & BI Consultants UK | Futuresight Analytics",
@@ -708,6 +686,7 @@ PAGES = [
     },
     {
         "path": "locations/data-analytics-consulting-europe.html",
+        "footer_name": "Europe",
         "group": "Locations",
         "name": "Data & AI Consulting Europe",
         "title": "Data & AI Consulting Europe | Futuresight Analytics",
@@ -732,6 +711,7 @@ PAGES = [
     },
     {
         "path": "locations/data-engineering-consultants-usa.html",
+        "footer_name": "USA & Canada",
         "group": "Locations",
         "name": "Data Engineering Consultants USA & Canada",
         "title": "Data Engineering Consultants for US & Canada | Futuresight",
@@ -753,6 +733,31 @@ PAGES = [
             ("Can you sign our contracts and NDAs?", "Yes. We regularly work under client master services agreements, statements of work and NDAs, and agree payment terms and currency as part of the proposal."),
         ],
         "related": ["locations/remote-data-engineering-consultants.html", "solutions/informatica-iics-consulting-ireland.html", "solutions/snowflake-consulting-ireland.html", "solutions/databricks-consulting-ireland.html"],
+    },
+    {
+        "path": "locations/remote-data-engineering-consultants.html",
+        "footer_name": "Worldwide (remote)",
+        "group": "Locations",
+        "name": "Remote Data Consultants Worldwide",
+        "title": "Remote Data Engineering & AI Consultants | Futuresight",
+        "description": "Hire senior remote data engineers, BI developers and AI consultants for projects or contracts. Snowflake, Informatica, Power BI, Databricks. Worldwide.",
+        "h1": "Remote Data Engineering and AI Consultants, Worldwide",
+        "lead": "Senior data engineers, BI developers and machine learning specialists who join your project remotely, wherever your team is based, on a fixed-scope or contract basis.",
+        "what_q": "Can a remote data consultancy deliver a full data project?",
+        "what_a": "Yes. Data platforms, pipelines, warehouses and dashboards are built on cloud services, so almost all of the work can be done remotely. We agree goals, milestones and communication rhythms up front, work in your repositories and tools, and run regular demos, so you always see progress without needing anyone on site.",
+        "deliver": [
+            "Remote contract data engineers and BI developers",
+            "Fixed-scope data warehouse, pipeline and dashboard builds",
+            "Snowflake, Databricks, Informatica and dbt implementations",
+            "Machine learning and AI prototypes taken to production",
+            "Architecture reviews and cost optimisation",
+            "Documentation and handover to your in-house team",
+        ],
+        "faqs": [
+            ("Which time zones can you cover?", "We work on Irish time (GMT/IST), which overlaps a full day with the UK and Europe, mornings on the US East Coast, and afternoons in the Gulf and India. For US West Coast and Asia-Pacific clients we agree fixed overlap hours and run the rest asynchronously."),
+            ("How do you work with our existing team?", "We use your tools: your Git repositories, ticketing, Slack or Teams, and cloud accounts. Consultants join your stand-ups and ceremonies like any team member, with written status updates so nothing depends on being in the same room."),
+        ],
+        "related": ["locations/data-engineering-consultants-uk.html", "locations/data-analytics-consulting-europe.html", "locations/data-engineering-consultants-usa.html", "solutions/informatica-iics-consulting-ireland.html"],
     },
     {
         "path": "services/generative-ai-llm-consulting.html",
