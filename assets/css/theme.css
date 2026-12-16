@@ -15,9 +15,10 @@
     --ink: #f4f7fb;
     --ink-soft: #a6b0c3;
     --ink-faint: #6b7489;
-    --brand: #3b8cff;
+    --brand: #2254f5;
+    --brand-hover: #3a68f7;
     --brand-2: #22d3ee;
-    --glow: rgba(59, 140, 255, 0.35);
+    --glow: rgba(34, 84, 245, 0.45);
 
     /* remap the old light-theme variables */
     --primary-navy: #f4f7fb;
@@ -26,7 +27,7 @@
     --light-grey: rgba(255, 255, 255, 0.04);
     --medium-grey: rgba(255, 255, 255, 0.1);
     --dark-grey: #c9d1df;
-    --primary-blue: #3b8cff;
+    --primary-blue: #2254f5;
     --accent-teal: #22d3ee;
 
     --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -89,7 +90,7 @@ header {
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset, 0 8px 24px -8px var(--glow);
 }
 .nav-links li:last-child a:after { display: none; }
-.nav-links li:last-child a:hover { background: #5aa0ff; }
+.nav-links li:last-child a:hover { background: var(--brand-hover); color: #fff; }
 .mobile-menu-toggle { color: var(--ink); }
 .scroll-progress { background: linear-gradient(90deg, var(--brand), var(--brand-2)); }
 
@@ -213,12 +214,13 @@ header {
 }
 .btn-primary, .cta-btn, .submit-btn {
     background: var(--brand);
+    background-image: none;
     color: #fff;
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14) inset, 0 12px 32px -10px var(--glow);
 }
 .btn-primary:hover, .submit-btn:hover {
-    background: #5aa0ff;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2) inset, 0 16px 40px -10px rgba(59, 140, 255, 0.55);
+    background: var(--brand-hover);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2) inset, 0 16px 40px -10px rgba(34, 84, 245, 0.6);
 }
 .btn-secondary {
     background: rgba(255, 255, 255, 0.03);
@@ -547,7 +549,81 @@ footer::before {
 .footer-logo-mark { background: #fff; border-radius: 10px; padding: 3px; }
 
 /* ---------------- Floating buttons ---------------- */
-.back-to-top { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line-strong); color: var(--ink); backdrop-filter: blur(8px); }
+.floating-cta { animation: none; gap: 0.7rem; }
+.floating-btn {
+    --c: var(--brand);
+    --c-rgb: 34, 84, 245;
+    position: relative;
+    width: 54px;
+    height: 54px;
+    border-radius: 18px;
+    color: rgb(var(--c-rgb));
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02)),
+        rgba(10, 14, 24, 0.78);
+    border: 1px solid rgba(var(--c-rgb), 0.45);
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+        0 10px 30px -10px rgba(var(--c-rgb), 0.65),
+        0 0 22px -6px rgba(var(--c-rgb), 0.55);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    transition: transform 0.25s cubic-bezier(.2, .8, .2, 1), background 0.25s, color 0.25s, box-shadow 0.25s;
+    font-size: 0;
+}
+.floating-btn svg { width: 24px; height: 24px; filter: drop-shadow(0 0 6px rgba(var(--c-rgb), 0.55)); transition: transform 0.25s; }
+.floating-btn.call { --c-rgb: 59, 130, 246; }
+.floating-btn.whatsapp { --c-rgb: 37, 211, 102; }
+.floating-btn.calendly { --c-rgb: 34, 211, 238; }
+.floating-btn.call, .floating-btn.whatsapp, .floating-btn.calendly { background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02)),
+        rgba(10, 14, 24, 0.78); }
+.floating-btn:hover, .floating-btn:focus-visible {
+    transform: translateY(-2px) scale(1.06);
+    color: #fff;
+    background: rgb(var(--c-rgb));
+    box-shadow: 0 14px 36px -10px rgba(var(--c-rgb), 0.9), 0 0 0 4px rgba(var(--c-rgb), 0.18);
+}
+.floating-btn:hover svg { transform: rotate(-8deg) scale(1.05); filter: none; }
+.floating-btn.whatsapp:hover { background: #25d366; }
+/* hover label */
+.floating-btn::after {
+    content: attr(data-label);
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translate(6px, -50%);
+    white-space: nowrap;
+    font: 600 0.82rem/1 var(--font-sans);
+    letter-spacing: -0.005em;
+    color: var(--ink);
+    padding: 0.55rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(10, 14, 24, 0.92);
+    border: 1px solid var(--line-strong);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+}
+.floating-btn:hover::after, .floating-btn:focus-visible::after { opacity: 1; transform: translate(0, -50%); }
+/* gentle "online" ping on WhatsApp */
+.floating-btn.whatsapp::before {
+    content: "";
+    position: absolute;
+    top: -3px; right: -3px;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: #25d366;
+    border: 2px solid #05070d;
+    animation: fs-pulse 2.4s ease-in-out infinite;
+}
+@media (max-width: 768px) {
+    .floating-btn { width: 48px; height: 48px; border-radius: 16px; }
+    .floating-btn svg { width: 21px; height: 21px; }
+    .floating-btn::after { display: none; }
+}
+@media (hover: none) { .floating-btn::after { display: none; } }
+.back-to-top { background: rgba(10, 14, 24, 0.78); border: 1px solid var(--line-strong); color: var(--ink); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 16px; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8); }
 .back-to-top:hover { background: var(--brand); }
 
 /* ---------------- Landing pages ---------------- */

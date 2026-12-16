@@ -161,8 +161,8 @@ def render(p):
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=20261216">
-    <link rel="stylesheet" href="../assets/css/theme.css?v=20261216">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=20261216c">
+    <link rel="stylesheet" href="../assets/css/theme.css?v=20261216c">
     <style>
         .lp-breadcrumb {{ display: block; padding: 0; background: none; box-shadow: none; position: static; font-size: .9rem; margin-bottom: 1rem; opacity: .85; }}
         .lp-breadcrumb a {{ color: inherit; }}
@@ -283,7 +283,7 @@ def render(p):
         <div class="footer-bottom"><p>&copy; {date.today().year} Futuresight Analytics Limited. All rights reserved.</p></div>
     </footer>
     <button class="back-to-top" aria-label="Back to top">↑</button>
-    <script src="../assets/js/main.js?v=20261216"></script>
+    <script src="../assets/js/main.js?v=20261216c"></script>
 </body>
 </html>
 """
