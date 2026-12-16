@@ -23,11 +23,21 @@ TODAY = date.today().isoformat()
 BY_PATH = {p["path"]: p for p in PAGES}
 GROUP_ORDER = ["Services", "Technology", "Industries", "Locations"]
 
+AREA_SERVED = [
+    {"@type": "Country", "name": "Ireland"},
+    {"@type": "Country", "name": "United Kingdom"},
+    {"@type": "Place", "name": "Europe"},
+    {"@type": "Country", "name": "United States"},
+    {"@type": "Country", "name": "Canada"},
+    {"@type": "Place", "name": "Middle East"},
+    {"@type": "Place", "name": "Worldwide"},
+]
+
 SHARED_FAQS = [
     ("Can I hire Futuresight Analytics on a contract or day-rate basis?",
      "Yes. You can engage us for a fixed-scope project, hire one of our consultants on a contract or day-rate basis, or have us recruit contract and permanent data specialists for your team. Contact us with your scope and start date and we will reply within one working day."),
-    ("Do you work with clients outside Ireland?",
-     "Yes. Futuresight Analytics is registered in Ireland and works with clients across Ireland, the UK and the European Union, and with international teams. Most delivery is remote, with on-site visits for workshops and key milestones."),
+    ("Do you work with international clients?",
+     "Yes. Futuresight Analytics is registered in Ireland and delivers remotely to clients in Ireland, the UK, continental Europe, North America, the Middle East and beyond. Our Irish working day overlaps fully with Europe and with US East Coast mornings, and we travel on site for workshops and key milestones."),
 ]
 
 ENGAGEMENTS = [
@@ -83,11 +93,7 @@ def jsonld(p):
                 "url": f"{SITE}/",
                 "sameAs": ["https://www.linkedin.com/company/105539261/"],
             },
-            "areaServed": [
-                {"@type": "Country", "name": "Ireland"},
-                {"@type": "Place", "name": "European Union"},
-                {"@type": "Country", "name": "United Kingdom"},
-            ],
+            "areaServed": AREA_SERVED,
             "hasOfferCatalog": {
                 "@type": "OfferCatalog",
                 "name": f"{p['name']} deliverables",
@@ -198,7 +204,7 @@ def render(p):
     <section id="overview">
         <h2>{e(p["what_q"])}</h2>
         <p class="lp-answer">{e(p["what_a"])}</p>
-        <p class="lp-answer" style="margin-top:1rem;"><strong>Futuresight Analytics</strong> is an Ireland-based data and AI consultancy and specialist recruiter with 12+ years of enterprise delivery in Snowflake, Informatica, SQL Server, Teradata, Tableau, Power BI and machine learning. Our AI work is led by a PhD-qualified machine learning researcher.</p>
+        <p class="lp-answer" style="margin-top:1rem;"><strong>Futuresight Analytics</strong> is an Ireland-registered data and AI consultancy and specialist recruiter, delivering remotely to clients worldwide, with 12+ years of enterprise delivery in Snowflake, Informatica, SQL Server, Teradata, Tableau, Power BI and machine learning. Our AI work is led by a PhD-qualified machine learning researcher.</p>
     </section>
 
     <section id="what-we-deliver">
@@ -260,7 +266,7 @@ def render(p):
             <div class="footer-section">
                 <img src="../assets/img/futuresight-logo.png" alt="Futuresight Analytics logo" class="footer-logo-mark" width="48" height="48" loading="lazy">
                 <h4>Futuresight Analytics Limited</h4>
-                <p>Data &amp; AI consultancy and recruitment. Registered in Ireland, company no. 698820.</p>
+                <p>Data &amp; AI consultancy and recruitment serving clients worldwide. Registered in Ireland, company no. 698820.</p>
                 <a href="../consultancy/">Consultancy</a>
                 <a href="../recruitment/">Recruitment</a>
                 <a href="mailto:talent@futuresightanalytics.eu">talent@futuresightanalytics.eu</a>
