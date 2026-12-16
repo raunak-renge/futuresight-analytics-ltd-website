@@ -944,3 +944,5 @@ a.card:hover, .card--hover:hover { border-color: rgba(34, 211, 238, 0.4); backgr
 .flow--dag .runlog .sub, .flow--radar .legend .sub { fill: var(--on-dark-2); font: 400 10px var(--mono); }
 .flow--dag .runlog .col-label { fill: var(--on-dark-3); }
 .flow--radar .verdict rect { transition: none; }
+.marquee-track span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.marquee-track .tool-mark { width: 1.15em; height: 1.15em; flex: none; fill: currentColor; }
