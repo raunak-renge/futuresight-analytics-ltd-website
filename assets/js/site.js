@@ -286,7 +286,7 @@
             var vals = p[1], best = 0, worst = -1, gapSize = 0;
             vals.forEach(function (v, i) { if (v > vals[best]) best = i; var g = data.role[i] - v; if (g > gapSize) { gapSize = g; worst = i; } });
             nameEl.textContent = p[0];
-            strong.textContent = 'strongest · ' + data.axes[best];
+            strong.textContent = 'top · ' + data.axes[best];
             gap.textContent = worst < 0 ? 'gap · none against brief' : 'gap · ' + data.axes[worst];
             var ok = p[2] >= 85, vt = verdict.querySelector('text'), vr = verdict.querySelector('rect');
             verdict.classList.toggle('is-review', !ok);
@@ -295,11 +295,11 @@
             vt.setAttribute('x', ok ? 44 : 52);
         }
         function animateTo(p) {
-            var from = cur.slice(), to = p[1], fromN = parseFloat(nEl.textContent) || 0, t0 = null;
-            describe(p);
+            var from = cur.slice(), to = p[1], fromN = parseFloat(nEl.textContent) || 0, t0 = null, said = false;
             function step(ts) {
                 if (!t0) t0 = ts;
-                var k = Math.min(1, (ts - t0) / 900), ease = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+                var k = Math.min(1, (ts - t0) / 550), ease = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+                if (!said && k >= 0.5) { said = true; describe(p); }
                 cur = from.map(function (v, i) { return v + (to[i] - v) * ease; });
                 draw(cur);
                 var m = Math.round(fromN + (p[2] - fromN) * ease);
@@ -315,7 +315,7 @@
             if (!visible || document.hidden) return;
             idx = (idx + 1) % data.profiles.length;
             animateTo(data.profiles[idx]);
-        }, 3800);
+        }, 2200);
     });
 
     /* ---------- Hero data-flow animation ---------- */

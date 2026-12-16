@@ -256,7 +256,7 @@ def radar_svg():
                  '<text class="sub" x="16" y="148">skills match</text>'
                  '<rect class="bar-bg" x="16" y="160" width="142" height="5" rx="2.5"/>'
                  f'<rect class="bar" x="16" y="160" width="{142 * prof[2] / 100:.1f}" height="5" rx="2.5"/>'
-                 '<text class="sub strong" x="16" y="192">strongest · Pipelines</text>'
+                 '<text class="sub strong" x="16" y="192">top · Pipelines</text>'
                  '<text class="sub gap" x="16" y="210">gap · Cloud platforms</text>'
                  '<g class="verdict" transform="translate(16 228)"><rect width="88" height="20" rx="10"/><text x="44" y="14" text-anchor="middle">SHORTLIST</text></g>'
                  '</g>')
