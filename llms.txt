@@ -5,7 +5,7 @@
 - In business for six years; consultants bring 12+ years of enterprise data experience. Specialisms include Informatica IICS/PowerCenter, Snowflake, SQL Server, Teradata, dbt, Airflow, Tableau and Power BI.
 - AI and machine learning work led by a PhD-qualified machine learning researcher.
 - Engagement models: fixed-scope projects, contract or day-rate consultants, and recruitment.
-- Contact: talent@futuresightanalytics.eu, +353 89 977 6644.
+- Contact: solutions@futuresightanalytics.eu for consulting projects, talent@futuresightanalytics.eu for recruitment, +353 89 977 6644.
 - LinkedIn: https://www.linkedin.com/company/105539261/
 
 ## Main pages
