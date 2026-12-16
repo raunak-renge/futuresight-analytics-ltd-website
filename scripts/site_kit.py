@@ -16,7 +16,7 @@ from landing_pages_data import PAGES  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://futuresightanalytics.eu"
 ORG_ID = f"{SITE}/#organization"
-ASSET_V = "20261217c"
+ASSET_V = "20261217d"
 YEAR = date.today().year
 TODAY = date.today().isoformat()
 
@@ -28,6 +28,8 @@ EMAIL_SOLUTIONS = "solutions@futuresightanalytics.eu"
 EMAIL_TALENT = "talent@futuresightanalytics.eu"
 LINKEDIN = "https://www.linkedin.com/company/105539261/"
 CALENDLY = "https://calendly.com/raunakrenge/30min"
+# The free Calendly plan ignores embed colour settings, so site.css darkens the widget instead
+CALENDLY_EMBED = CALENDLY + "?hide_gdpr_banner=1"
 
 GROUP_ORDER = ["Services", "AI & Emerging Tech", "Technology", "Industries", "Locations"]
 
@@ -119,7 +121,7 @@ def head(*, title, description, path, jsonld, og_title=None, og_description=None
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@500;600&display=swap">
     <link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
     <script>document.documentElement.classList.add('js')</script>
 {extra}    <script type="application/ld+json">

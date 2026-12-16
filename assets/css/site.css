@@ -893,3 +893,20 @@ a.card:hover, .card--hover:hover { border-color: rgba(34, 211, 238, 0.4); backgr
 .section--mist .steps li::before { background: var(--mist); }
 .stats--light .stat-value sup { color: var(--cyan-300); }
 ::selection { background: rgba(34, 211, 238, 0.25); }
+
+/* ---------- 28. Tool strip, role chips, Calendly ---------- */
+.marquee { padding: 1.6rem 0; }
+.marquee-track { gap: 3.2rem; animation-duration: 50s; }
+.marquee-track span {
+    font-family: "Inter Tight", var(--font); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.02em;
+    color: #8792a8; opacity: 1; transition: color .25s ease;
+}
+.marquee-track span:hover { color: var(--ink); }
+.chips li.chip--new { color: var(--cyan-300); border-color: rgba(34, 211, 238, 0.35); background: rgba(34, 211, 238, 0.07); }
+.chip-key { font-style: normal; color: var(--cyan-300); margin-left: 0.75rem; letter-spacing: 0.06em; }
+.calendly-box { background: #070e1f; }
+/* Calendly's free plan only renders light, so invert it and tint it navy to match the site */
+.calendly-inline-widget { position: relative; background: #0b1328; }
+.calendly-inline-widget iframe { filter: invert(0.93) hue-rotate(180deg); }
+.calendly-inline-widget::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: #16307a; mix-blend-mode: color; opacity: 0.45; }
+@media (max-width: 720px) { .marquee-track span { font-size: 1.1rem; } }

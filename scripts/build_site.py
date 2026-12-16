@@ -20,7 +20,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from site_kit import (  # noqa: E402
-    ARROW, EMAIL_SOLUTIONS, EMAIL_TALENT, GROUP_ORDER, ORG_ID, PAGES, ROOT, SITE, TODAY, CALENDLY,
+    ARROW, EMAIL_SOLUTIONS, EMAIL_TALENT, GROUP_ORDER, ORG_ID, PAGES, ROOT, SITE, TODAY, CALENDLY, CALENDLY_EMBED,
     breadcrumb_html, breadcrumb_ld, candidate_form, consult_form, contact_points, cta_band, e,
     employer_form, faq_html, footer, head, header, icon, subnav, write,
 )
@@ -806,8 +806,8 @@ def page_consultancy():
         </div>
         <div class="container" id="schedule-call">
             <div class="calendly-box" data-reveal>
-                <div class="calendly-head"><b>Book a 30-minute strategy call</b><span>Choose a time that suits you. Video call, free, no obligation.</span></div>
-                <div class="calendly-inline-widget" data-url="{CALENDLY}"></div>
+                <div class="calendly-head"><b>Book a 30-minute strategy call</b><span>Choose a time that suits you. 30 minutes, free, no obligation.</span></div>
+                <div class="calendly-inline-widget" data-url="{e(CALENDLY_EMBED)}"></div>
             </div>
         </div>
     </section>
@@ -824,18 +824,18 @@ def page_consultancy():
 
 # ---------------------------------------------------------------- recruitment
 ROLES = [
-    ("engineering", "Data Engineer", "Builds and runs pipelines, warehouses and lakehouses.", ["SQL", "Python", "Spark", "Airflow", "dbt", "Kafka"]),
-    ("engineering", "Analytics Engineer", "Models clean, tested data for reporting and analysis.", ["dbt", "SQL", "Snowflake", "BigQuery", "Looker"]),
-    ("engineering", "Snowflake Specialist", "Designs, migrates and tunes Snowflake platforms.", ["Snowflake", "Snowpark", "dbt", "Cortex"]),
-    ("engineering", "Informatica Specialist", "Builds and migrates PowerCenter and IICS integrations.", ["IICS / CDI", "PowerCenter", "CDC", "Data quality"]),
-    ("leadership", "Data Architect", "Owns the target architecture, data models and standards.", ["Snowflake", "Databricks", "Fabric", "Data modelling"]),
-    ("analytics", "BI Developer", "Builds semantic models and dashboards people trust.", ["Power BI", "DAX", "Tableau", "Looker"]),
-    ("analytics", "Analytics Lead / Head of Analytics", "Leads analysts and owns metrics and experimentation.", ["Analytics strategy", "Experimentation", "Stakeholders"]),
-    ("ai", "Data Scientist", "Statistical modelling, experimentation and forecasting.", ["Python", "SQL", "scikit-learn", "Statistics"]),
-    ("ai", "Machine Learning / MLOps Engineer", "Takes models into production and keeps them healthy.", ["PyTorch", "MLflow", "SageMaker", "Kubernetes"]),
-    ("ai", "AI Engineer", "Builds LLM applications, retrieval and agents.", ["LLM APIs", "RAG", "Vector databases", "Evaluation"]),
-    ("ai", "AI Researcher", "Deep learning, NLP, vision or multimodal research.", ["PyTorch", "JAX", "Publications"]),
-    ("leadership", "Head of Data / Data Leadership", "Builds the team, the platform strategy and governance.", ["Strategy", "Governance", "Team building"]),
+    ("engineering", "Data Engineer", "Builds and runs batch and streaming pipelines, warehouses and lakehouses.", ["SQL", "Python", "Spark", "Airflow", "dbt", "Kafka", "*Apache Iceberg", "*Delta Lake", "*Flink"]),
+    ("engineering", "Analytics Engineer", "Models clean, tested data and the metrics layer behind reporting.", ["dbt", "SQL", "Snowflake", "BigQuery", "*dbt Semantic Layer", "*Dagster", "*Data contracts"]),
+    ("engineering", "Snowflake Specialist", "Designs, migrates and tunes Snowflake platforms, including AI workloads.", ["Snowflake", "Snowpark", "dbt", "*Cortex AI", "*Dynamic Tables", "*Iceberg tables"]),
+    ("engineering", "Informatica Specialist", "Builds IDMC integrations and migrates PowerCenter estates to the cloud.", ["IICS / CDI", "PowerCenter", "CDC", "Data quality", "*IDMC migration", "*CLAIRE GPT"]),
+    ("leadership", "Data Architect", "Owns the target architecture, data models and standards.", ["Snowflake", "Databricks", "Data modelling", "*Microsoft Fabric", "*Unity Catalog", "*Open table formats", "*Data mesh"]),
+    ("analytics", "BI Developer", "Builds semantic models and dashboards people trust.", ["Power BI", "DAX", "Tableau", "Looker", "*Fabric Direct Lake", "*Copilot in Power BI"]),
+    ("analytics", "Analytics Lead / Head of Analytics", "Leads analysts and owns metrics and experimentation.", ["Analytics strategy", "Experimentation", "Stakeholders", "*Semantic layers", "*AI-assisted analytics"]),
+    ("ai", "Data Scientist", "Statistical modelling, experimentation and forecasting.", ["Python", "SQL", "scikit-learn", "XGBoost", "*Causal inference", "*Time-series foundation models"]),
+    ("ai", "Machine Learning / MLOps Engineer", "Takes models into production and keeps them healthy.", ["PyTorch", "MLflow", "SageMaker", "Kubernetes", "*Vertex AI", "*Feature stores", "*Model monitoring"]),
+    ("ai", "AI Engineer", "Builds LLM applications, retrieval systems and AI agents.", ["LLM APIs", "RAG", "Vector databases", "*AI agents", "*MCP", "*LangGraph", "*LLM evaluation", "*Guardrails"]),
+    ("ai", "AI Researcher", "Deep learning, NLP, vision or multimodal research.", ["PyTorch", "JAX", "Transformers", "*Fine-tuning (LoRA)", "*Multimodal models", "Publications"]),
+    ("leadership", "Head of Data / Data Leadership", "Builds the team, the platform strategy and governance.", ["Strategy", "Data governance", "Team building", "*AI governance", "*EU AI Act readiness", "*Data products"]),
 ]
 
 MODELS = [
@@ -850,12 +850,12 @@ def roles_html():
     cats = [("all", "All roles"), ("engineering", "Engineering"), ("analytics", "Analytics & BI"), ("ai", "Data science & AI"), ("leadership", "Architecture & leadership")]
     btns = "".join(f'<button class="filter" type="button" data-value="{c}" aria-pressed="{"true" if c == "all" else "false"}">{l}</button>' for c, l in cats)
     rows = "".join(
-        f'<div class="role-row" data-cat="{c}"><h3>{e(r)}</h3><p>{e(d)}</p><ul class="chips">{"".join(f"<li>{e(t)}</li>" for t in tech)}</ul></div>'
+        f'<div class="role-row" data-cat="{c}"><h3>{e(r)}</h3><p>{e(d)}</p><ul class="chips">{"".join(f'<li class="chip--new">{e(t[1:])}</li>' if t.startswith("*") else f"<li>{e(t)}</li>" for t in tech)}</ul></div>'
         for c, r, d, tech in ROLES
     )
     return f"""
         <div class="filters" data-filter="role-table" role="group" aria-label="Filter roles">{btns}<span class="sr-only" aria-live="polite" data-filter-status></span></div>
-        <div class="roles" id="role-table" data-reveal><div class="role-row role-head" aria-hidden="true"><span>Role</span><span>What they do</span><span>Typical technologies</span></div>{rows}</div>"""
+        <div class="roles" id="role-table" data-reveal><div class="role-row role-head" aria-hidden="true"><span>Role</span><span>What they do</span><span>Typical technologies <em class="chip-key">● newer tech</em></span></div>{rows}</div>"""
 
 
 def page_recruitment():
@@ -1235,8 +1235,8 @@ def page_contact():
                 <p class="lead">Free and without obligation. Bring the problem; we will tell you honestly whether and how we can help.</p>
             </div>
             <div class="calendly-box" data-reveal>
-                <div class="calendly-head"><b>Choose a time</b><span>Video call · 30 minutes · Times shown in your time zone</span></div>
-                <div class="calendly-inline-widget" data-url="{CALENDLY}"></div>
+                <div class="calendly-head"><b>Choose a time</b><span>30 minutes · Free · Times shown in your time zone</span></div>
+                <div class="calendly-inline-widget" data-url="{e(CALENDLY_EMBED)}"></div>
             </div>
         </div>
     </section>
