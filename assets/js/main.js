@@ -299,14 +299,8 @@ document.addEventListener('DOMContentLoaded', function() {
 /**
  * Subtle parallax effect on hero section
  */
-window.addEventListener('scroll', function() {
-    const hero = document.querySelector('.hero');
-    if (hero && window.innerWidth > 768) {
-        const scrolled = window.scrollY;
-        hero.style.transform = `translateY(${scrolled * 0.3}px)`;
-        hero.style.opacity = 1 - (scrolled * 0.001);
-    }
-});
+// Removed in the 2027 theme: moving the hero on scroll made it overlap the
+// tool marquee and faded the headline on dark backgrounds.
 
 // ==================== Lazy Loading Images ====================
 
@@ -468,3 +462,13 @@ document.addEventListener('DOMContentLoaded', function() {
         observer.observe(element);
     });
 });
+
+// ==================== Card spotlight (theme.css) ====================
+// Sets --mx/--my so a soft glow follows the pointer across cards.
+document.addEventListener('pointermove', function (e) {
+    const card = e.target.closest && e.target.closest('.service-card, .case-card, .step, .tech-category, .value-item');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}, { passive: true });
