@@ -195,8 +195,8 @@ def render(p):
             <h1>{e(p["h1"])}</h1>
             <h2>{e(p["lead"])}</h2>
             <div class="cta-buttons">
-                <a href="#contact" class="btn btn-primary">Book a Free 30-Minute Call →</a>
-                <a href="../recruitment/" class="btn btn-secondary">Hire a Contractor</a>
+                <a href="#contact" class="btn btn-primary">Book a free 30-minute call</a>
+                <a href="../recruitment/" class="btn btn-secondary">Hire a contractor</a>
             </div>
         </div>
     </div>
@@ -234,7 +234,7 @@ def render(p):
 
     <section id="related">
         <h2>Related Services</h2>
-        <ul class="lp-related">{related}<li><a href="../consultancy/#case-studies">Case studies</a></li></ul>
+        <ul class="lp-related">{related}<li><a href="../consultancy/#case-studies">Selected client work</a></li><li><a href="../consultancy/#projects">Typical projects</a></li></ul>
     </section>
 
     <section id="contact">
@@ -256,7 +256,7 @@ def render(p):
                     <option>Not sure yet</option>
                 </select></div>
             <div class="form-group"><label for="message">Project details *</label><textarea id="message" name="message" required minlength="10" placeholder="Goals, tech stack, timeline and budget range"></textarea></div>
-            <button type="submit" class="submit-btn" id="submit-btn">Send Enquiry →</button>
+            <button type="submit" class="submit-btn" id="submit-btn">Send enquiry</button>
         </form>
     </section>
     </main>
