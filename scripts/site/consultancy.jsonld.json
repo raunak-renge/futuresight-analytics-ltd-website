@@ -241,8 +241,8 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Data Analytics Consulting Dublin",
-              "url": "https://futuresightanalytics.eu/solutions/data-analytics-consulting-dublin.html"
+              "name": "Data & AI Consulting Ireland",
+              "url": "https://futuresightanalytics.eu/locations/data-ai-consulting-ireland.html"
             }
           },
           {
@@ -283,30 +283,6 @@
               "@type": "Service",
               "name": "Technology & SaaS Analytics",
               "url": "https://futuresightanalytics.eu/industries/technology-saas-analytics-ireland.html"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Data Analytics Cork",
-              "url": "https://futuresightanalytics.eu/locations/data-analytics-cork-ireland.html"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Data Consultants Galway",
-              "url": "https://futuresightanalytics.eu/locations/data-consultants-galway-ireland.html"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "BI Consultants Limerick",
-              "url": "https://futuresightanalytics.eu/locations/bi-consultants-limerick-ireland.html"
             }
           },
           {
