@@ -78,7 +78,8 @@ header {
     box-shadow: none;
 }
 .logo, .logo span { color: var(--ink); font-family: var(--font-display); letter-spacing: -0.02em; }
-.logo .logo-mark { border-radius: 10px; background: #fff; padding: 2px; }
+.logo .logo-mark { background: none; padding: 0; border-radius: 0; filter: drop-shadow(0 0 10px rgba(34, 84, 245, 0.35)); transition: filter 0.3s, transform 0.3s; }
+.logo:hover .logo-mark { filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.55)); transform: rotate(-6deg); }
 .nav-links a { color: var(--ink-soft); font-size: 0.92rem; }
 .nav-links a:hover { color: var(--ink); }
 .nav-links a:after { background: linear-gradient(90deg, var(--brand), var(--brand-2)); }
@@ -546,7 +547,7 @@ footer::before {
 .footer-section a, .footer-section p { color: var(--ink-faint); }
 .footer-section a:hover { color: var(--ink); }
 .footer-bottom { color: var(--ink-faint); border-top: 1px solid var(--line); }
-.footer-logo-mark { background: #fff; border-radius: 10px; padding: 3px; }
+.footer-logo-mark { background: none; padding: 0; border-radius: 0; filter: drop-shadow(0 0 10px rgba(34, 84, 245, 0.3)); }
 
 /* ---------------- Floating buttons ---------------- */
 .floating-cta { animation: none; gap: 0.7rem; }
