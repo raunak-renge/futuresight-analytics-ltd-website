@@ -81,6 +81,7 @@ def jsonld(p):
                 "@id": ORG_ID,
                 "name": "Futuresight Analytics Limited",
                 "url": f"{SITE}/",
+                "sameAs": ["https://www.linkedin.com/company/105539261/"],
             },
             "areaServed": [
                 {"@type": "Country", "name": "Ireland"},
@@ -263,6 +264,7 @@ def render(p):
                 <a href="../consultancy/">Consultancy</a>
                 <a href="../recruitment/">Recruitment</a>
                 <a href="mailto:talent@futuresightanalytics.eu">talent@futuresightanalytics.eu</a>
+                <a href="https://www.linkedin.com/company/105539261/" target="_blank" rel="noopener">LinkedIn</a>
                 <a href="tel:+353899776644">+353 89 977 6644</a>
             </div>
             {footer_links()}
