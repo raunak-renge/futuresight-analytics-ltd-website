@@ -205,7 +205,9 @@ function animateCounter(element, target, suffix = '+', duration = 2000) {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    const statNumbers = document.querySelectorAll('.stat-number');
+    // Only animate stats that declare a numeric target. The final value is
+    // already in the HTML, so crawlers and no-JS visitors see real numbers.
+    const statNumbers = document.querySelectorAll('.stat-number[data-count]');
     
     if (statNumbers.length > 0) {
         const statsObserver = new IntersectionObserver((entries) => {

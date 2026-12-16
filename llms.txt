@@ -2,7 +2,7 @@
 
 > Futuresight Analytics Limited is an Ireland-based data and AI consultancy and specialist data recruitment firm (Irish company no. 698820). It delivers data strategy, data warehousing, ETL/ELT, business intelligence (Power BI, Tableau) and machine learning projects, supplies contract data consultants, and recruits contract and permanent data talent for clients in Ireland, the UK, Europe, North America and worldwide, mostly delivered remotely.
 
-- 12+ years of enterprise data delivery; specialisms include Informatica IICS/PowerCenter, Snowflake, SQL Server, Teradata, dbt, Airflow, Tableau and Power BI.
+- In business for six years; consultants bring 12+ years of enterprise data experience. Specialisms include Informatica IICS/PowerCenter, Snowflake, SQL Server, Teradata, dbt, Airflow, Tableau and Power BI.
 - AI and machine learning work led by a PhD-qualified machine learning researcher.
 - Engagement models: fixed-scope projects, contract or day-rate consultants, and recruitment.
 - Contact: talent@futuresightanalytics.eu, +353 89 977 6644.
