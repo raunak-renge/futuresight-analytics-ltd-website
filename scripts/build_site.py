@@ -89,29 +89,45 @@ FLOW_ICONS = {
     "model": '<circle cx="3" cy="7" r="1.7"/><circle cx="11" cy="2.8" r="1.7"/><circle cx="11" cy="11.2" r="1.7"/><path d="M4.6 6.2 9.4 3.6M4.6 7.8l4.8 2.6"/>',
     "spark": '<path d="M7 1v3M7 10v3M1 7h3M10 7h3M3 3l1.8 1.8M9.2 9.2 11 11M11 3 9.2 4.8M4.8 9.2 3 11"/>',
     "app": '<rect x="1" y="1.5" width="12" height="11" rx="2"/><path d="M1 5h12M4 8.5h6"/>',
+    "clock": '<circle cx="7" cy="7" r="5.8"/><path d="M7 3.8V7l2.2 1.6"/>',
+    "check": '<circle cx="7" cy="7" r="5.8"/><path d="m4.4 7.2 1.8 1.8 3.5-3.6"/>',
+    "search": '<circle cx="6" cy="6" r="4.3"/><path d="m9.2 9.2 3.6 3.6"/>',
+    "star": '<path d="M7 1.3 8.7 5l4 .4-3 2.7.9 4-3.6-2.1-3.6 2.1.9-4-3-2.7 4-.4z"/>',
+    "inbox": '<path d="M1 8.5 3 2.5h8l2 6v4H1z"/><path d="M1 8.5h3.5l1 1.5h3l1-1.5H13"/>',
+}
+
+FLOW_HOME = {
+    "title": "How a modern data platform connects",
+    "desc": "Illustration: business systems such as ERP, CRM, documents, event streams and legacy warehouses feed a governed lakehouse and warehouse, which serves BI reporting, machine learning models, generative AI assistants and data products.",
+    "cols": ("Sources", "Platform", "Outcomes"),
+    "sources": [("erp", "ERP & finance", "SAP · ERP", "db"), ("crm", "CRM & apps", "CRM · SaaS", "users"),
+                ("files", "Files & documents", "PDF · CSV", "file"), ("events", "Event streams", "Kafka · CDC", "wave"),
+                ("legacy", "Legacy warehouse", "Teradata · Oracle", "server")],
+    "outs": [("bi", "BI & reporting", "Power BI · Tableau", "chart"), ("ml", "ML models", "Forecasts · risk", "model"),
+             ("genai", "GenAI assistants", "RAG · agents", "spark"), ("apps", "Data products", "APIs · apps", "app")],
+    "core": ("Lakehouse", "& warehouse", ["ingest", "model · test", "govern · serve"], "TESTED"),
+    "caption": "Illustration · hover a system",
 }
 
 
-def flow_svg():
+
+def flow_svg(cfg=None):
+    cfg = cfg or FLOW_HOME
     W = 560
-    sources = [("erp", "ERP & finance", "SAP · ERP", "db"), ("crm", "CRM & apps", "CRM · SaaS", "users"),
-               ("files", "Files & documents", "PDF · CSV", "file"), ("events", "Event streams", "Kafka · CDC", "wave"),
-               ("legacy", "Legacy warehouse", "Teradata · Oracle", "server")]
-    outs = [("bi", "BI & reporting", "Power BI · Tableau", "chart"), ("ml", "ML models", "Forecasts · risk", "model"),
-            ("genai", "GenAI assistants", "RAG · agents", "spark"), ("apps", "Data products", "APIs · apps", "app")]
+    sources, outs = cfg["sources"], cfg["outs"]
     nw, nh = 150, 46
     src_y = [44 + i * 86 for i in range(5)]
     out_y = [78 + i * 98 for i in range(4)]
     cx0, cw, cy0, ch = 222, 116, 164, 168
     ccx, ccy = cx0 + cw / 2, cy0 + ch / 2
     parts = ['<svg viewBox="0 0 %d 470" role="img" aria-labelledby="flowTitle flowDesc">' % W,
-             '<title id="flowTitle">How a modern data platform connects</title>',
-             '<desc id="flowDesc">Illustration: business systems such as ERP, CRM, documents, event streams and legacy warehouses feed a governed lakehouse and warehouse, which serves BI reporting, machine learning models, generative AI assistants and data products.</desc>',
+             f'<title id="flowTitle">{e(cfg["title"])}</title>',
+             f'<desc id="flowDesc">{e(cfg["desc"])}</desc>',
              '<defs><linearGradient id="coreFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16295a"/><stop offset="1" stop-color="#0b1838"/></linearGradient>'
              '<radialGradient id="coreGlow"><stop offset="0" stop-color="rgba(34,84,245,.45)"/><stop offset="1" stop-color="rgba(34,84,245,0)"/></radialGradient></defs>',
-             '<text class="col-label" x="0" y="16">Sources</text>',
-             f'<text class="col-label" x="{ccx}" y="16" text-anchor="middle">Platform</text>',
-             f'<text class="col-label" x="{W}" y="16" text-anchor="end">Outcomes</text>',
+             f'<text class="col-label" x="0" y="16">{e(cfg["cols"][0])}</text>',
+             f'<text class="col-label" x="{ccx}" y="16" text-anchor="middle">{e(cfg["cols"][1])}</text>',
+             f'<text class="col-label" x="{W}" y="16" text-anchor="end">{e(cfg["cols"][2])}</text>',
              f'<circle cx="{ccx}" cy="{ccy}" r="150" fill="url(#coreGlow)"/>']
     for (sid, *_), y in zip(sources, src_y):
         y0 = y + nh / 2
@@ -130,20 +146,127 @@ def flow_svg():
         parts.append(node(sid, 0, y, l, s, ic))
     for (oid, l, s, ic), y in zip(outs, out_y):
         parts.append(node(oid, W - nw, y, l, s, ic))
+    core = cfg["core"]
+    bw = 44 if len(core[3]) <= 6 else round(7 + 6.2 * len(core[3]))
     parts.append(
         f'<g class="node core" data-id="core" transform="translate({cx0} {cy0})">'
         f'<circle class="ring" cx="{cw / 2}" cy="{ch / 2}" r="104"/>'
         f'<rect width="{cw}" height="{ch}" rx="12"/>'
-        f'<text x="{cw / 2}" y="40" text-anchor="middle" style="font-size:13.5px;font-weight:600">Lakehouse</text>'
-        f'<text x="{cw / 2}" y="58" text-anchor="middle" style="font-size:13.5px;font-weight:600">&amp; warehouse</text>'
-        f'<text class="sub" x="{cw / 2}" y="86" text-anchor="middle">ingest</text>'
-        f'<text class="sub" x="{cw / 2}" y="102" text-anchor="middle">model · test</text>'
-        f'<text class="sub" x="{cw / 2}" y="118" text-anchor="middle">govern · serve</text>'
-        f'<g transform="translate({cw / 2 - 22} 134)"><rect width="44" height="16" rx="8" style="fill:rgba(52,211,153,.12);stroke:rgba(52,211,153,.5)"/>'
-        f'<text x="22" y="11.5" text-anchor="middle" style="font:500 9px var(--mono);fill:#6ee7b7">TESTED</text></g></g>')
+        f'<text x="{cw / 2}" y="40" text-anchor="middle" style="font-size:13.5px;font-weight:600">{e(core[0])}</text>'
+        f'<text x="{cw / 2}" y="58" text-anchor="middle" style="font-size:13.5px;font-weight:600">{e(core[1])}</text>'
+        + "".join(f'<text class="sub" x="{cw / 2}" y="{86 + i * 16}" text-anchor="middle">{e(t)}</text>' for i, t in enumerate(core[2]))
+        + f'<g transform="translate({cw / 2 - bw / 2} 134)"><rect width="{bw}" height="16" rx="8" style="fill:rgba(52,211,153,.12);stroke:rgba(52,211,153,.5)"/>'
+        f'<text x="{bw / 2:g}" y="11.5" text-anchor="middle" style="font:500 9px var(--mono);fill:#6ee7b7">{e(core[3])}</text></g></g>')
     parts.append('</svg>')
-    return '<div class="flow" aria-hidden="false">' + "".join(parts) + '<span class="flow-caption">Illustration · hover a system</span></div>'
+    return '<div class="flow" aria-hidden="false">' + "".join(parts) + f'<span class="flow-caption">{e(cfg["caption"])}</span></div>'
 
+
+
+# ---------------------------------------------------------------- hero visuals for consultancy and recruitment
+# Same visual language as the homepage flow (dark nodes, cyan/blue lines, glow, mono sub-labels),
+# but each tells its own story: an orchestrated pipeline run, and a role-vs-candidate skills match.
+
+DAG_NODES = [  # id, title, level, x, y
+    ("erp", "Extract ERP", 0, 0, 36), ("crm", "Extract CRM", 0, 0, 112), ("events", "Stream events", 0, 0, 188), ("files", "Load files", 0, 0, 264),
+    ("stage", "Stage raw data", 1, 144, 74), ("quality", "Quality checks", 1, 144, 226),
+    ("models", "Build models", 2, 290, 150),
+    ("bi", "Refresh BI", 3, 436, 36), ("ml", "Score ML", 3, 436, 112), ("rag", "Update RAG", 3, 436, 188), ("api", "Publish API", 3, 436, 264),
+]
+DAG_EDGES = [("erp", "stage"), ("crm", "stage"), ("events", "quality"), ("files", "quality"), ("stage", "models"), ("quality", "models"),
+             ("models", "bi"), ("models", "ml"), ("models", "rag"), ("models", "api")]
+DAG_LOG = ["data tests passed", "freshness within target", "lineage recorded", "owners notified"]
+
+
+def dag_svg():
+    nw, nh = 124, 42
+    pos = {n[0]: (n[3], n[4]) for n in DAG_NODES}
+    parts = ['<svg viewBox="0 0 560 470" role="img" aria-labelledby="dagTitle dagDesc">',
+             '<title id="dagTitle">An orchestrated data pipeline run</title>',
+             '<desc id="dagDesc">Illustration: a nightly platform run in which extract tasks for ERP, CRM, event streams and files feed staging and quality checks, then model builds, which refresh BI, score machine learning models, update a retrieval index and publish an API. Each task turns from queued to running to success, and the run finishes with tests passed, freshness checked and lineage recorded.</desc>',
+             '<defs><radialGradient id="dagGlow"><stop offset="0" stop-color="rgba(34,84,245,.32)"/><stop offset="1" stop-color="rgba(34,84,245,0)"/></radialGradient></defs>',
+             '<circle cx="352" cy="171" r="170" fill="url(#dagGlow)"/>',
+             '<text class="col-label" x="0" y="14">Nightly platform run</text>',
+             '<text class="col-label run-status" x="560" y="14" text-anchor="end">Run · succeeded</text>']
+    for a, b in DAG_EDGES:
+        (x1, y1), (x2, y2) = pos[a], pos[b]
+        x1, y1, y2 = x1 + nw, y1 + nh / 2, y2 + nh / 2
+        mx = (x1 + x2) / 2
+        parts.append(f'<path class="edge" data-from="{a}" data-to="{b}" d="M{x1} {y1} C {mx} {y1}, {mx} {y2}, {x2} {y2}"/>')
+    parts.append('<g class="packets"></g>')
+    for nid, title, lvl, x, y in DAG_NODES:
+        w = nw if nid != "models" else 124
+        parts.append(f'<g class="node task is-done" data-id="{nid}" data-level="{lvl}" transform="translate({x} {y})">'
+                     f'<rect width="{w}" height="{nh}" rx="8"/><circle class="state" cx="15" cy="{nh / 2}" r="4"/>'
+                     f'<text x="27" y="18">{e(title)}</text><text class="sub status" x="27" y="32">success</text></g>')
+    # run log
+    parts.append('<g class="runlog" transform="translate(0 344)"><rect width="560" height="104" rx="10"/>'
+                 '<text class="col-label" x="16" y="24">Run checks</text>')
+    for i, line in enumerate(DAG_LOG):
+        x, y = 16 + (i % 2) * 272, 52 + (i // 2) * 30
+        parts.append(f'<g class="log is-done" transform="translate({x} {y})"><circle class="state" cx="5" cy="-4" r="4"/><text class="sub" x="18" y="0">{e(line)}</text></g>')
+    parts.append('</g></svg>')
+    return '<div class="flow flow--dag">' + "".join(parts) + '<span class="flow-caption">Illustration · hover a task</span></div>'
+
+
+RADAR_AXES = ["SQL & modelling", "Python", "Cloud platforms", "Pipelines", "Communication", "Delivery"]
+RADAR_ROLE = [0.85, 0.7, 0.75, 0.9, 0.7, 0.8]
+RADAR_PROFILES = [  # illustrative only, shown as "Example profile"
+    ("Example profile A", [0.9, 0.78, 0.72, 0.95, 0.74, 0.86], 92),
+    ("Example profile B", [0.66, 0.92, 0.88, 0.6, 0.58, 0.68], 76),
+    ("Example profile C", [0.82, 0.64, 0.9, 0.86, 0.82, 0.78], 88),
+]
+
+
+def radar_svg():
+    import math
+    cx, cy, R = 196, 236, 116
+    n = len(RADAR_AXES)
+
+    def pt(i, v):
+        a = -math.pi / 2 + i * 2 * math.pi / n
+        return cx + R * v * math.cos(a), cy + R * v * math.sin(a)
+
+    def poly(vals):
+        return " ".join(f"{x:.1f},{y:.1f}" for x, y in (pt(i, v) for i, v in enumerate(vals)))
+    prof = RADAR_PROFILES[0]
+    parts = ['<svg viewBox="0 0 560 470" role="img" aria-labelledby="radarTitle radarDesc">',
+             '<title id="radarTitle">Matching a candidate to a role brief</title>',
+             '<desc id="radarDesc">Illustration with example profiles, not real candidates: a hexagonal skills chart compares a role brief for a senior data engineer with each candidate across SQL and modelling, Python, cloud platforms, pipelines, communication and delivery, alongside a match score and recommendation.</desc>',
+             '<defs><radialGradient id="radarGlow"><stop offset="0" stop-color="rgba(34,84,245,.38)"/><stop offset="1" stop-color="rgba(34,84,245,0)"/></radialGradient></defs>',
+             f'<circle cx="{cx}" cy="{cy}" r="200" fill="url(#radarGlow)"/>',
+             '<text class="col-label" x="0" y="14">Role brief vs candidate</text>']
+    for ring in (0.25, 0.5, 0.75, 1):
+        parts.append(f'<polygon class="grid" points="{poly([ring] * n)}"/>')
+    for i, label in enumerate(RADAR_AXES):
+        x, y = pt(i, 1)
+        parts.append(f'<line class="grid" x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}"/>')
+        lx, ly = pt(i, 1.17)
+        anchor = "middle" if abs(lx - cx) < 10 else ("start" if lx > cx else "end")
+        parts.append(f'<text class="axis" x="{lx:.1f}" y="{ly + 4:.1f}" text-anchor="{anchor}">{e(label)}</text>')
+    parts.append(f'<polygon class="role" points="{poly(RADAR_ROLE)}"/>')
+    parts.append(f'<polygon class="cand" points="{poly(prof[1])}"/>')
+    parts.append('<g class="cand-dots">' + "".join(f'<circle r="3.2" cx="{x:.1f}" cy="{y:.1f}"/>' for x, y in (pt(i, v) for i, v in enumerate(prof[1]))) + '</g>')
+    # side card
+    parts.append('<g class="node card-side" transform="translate(396 92)"><rect width="164" height="268" rx="12"/>'
+                 '<text class="sub" x="16" y="26">Role brief</text>'
+                 '<text x="16" y="46" style="font-size:13.5px;font-weight:600">Senior Data Engineer</text>'
+                 '<line class="grid" x1="16" y1="64" x2="148" y2="64"/>'
+                 f'<text class="sub cand-name" x="16" y="88">{e(prof[0])}</text>'
+                 f'<text class="match" x="16" y="128"><tspan class="match-n">{prof[2]}</tspan><tspan class="match-u" dx="2">%</tspan></text>'
+                 '<text class="sub" x="16" y="148">skills match</text>'
+                 '<rect class="bar-bg" x="16" y="160" width="142" height="5" rx="2.5"/>'
+                 f'<rect class="bar" x="16" y="160" width="{142 * prof[2] / 100:.1f}" height="5" rx="2.5"/>'
+                 '<text class="sub strong" x="16" y="192">strongest · Pipelines</text>'
+                 '<text class="sub gap" x="16" y="210">gap · Cloud platforms</text>'
+                 '<g class="verdict" transform="translate(16 228)"><rect width="88" height="20" rx="10"/><text x="44" y="14" text-anchor="middle">SHORTLIST</text></g>'
+                 '</g>')
+    parts.append('<g class="legend" transform="translate(396 392)"><line class="role" x1="0" y1="0" x2="22" y2="0"/><text class="sub" x="30" y="3.5">role brief</text>'
+                 '<rect class="cand" x="0" y="14" width="22" height="10" rx="2"/><text class="sub" x="30" y="22.5">candidate</text></g>')
+    parts.append('</svg>')
+    import json as _json
+    data = _json.dumps({"axes": RADAR_AXES, "role": RADAR_ROLE, "profiles": RADAR_PROFILES, "cx": cx, "cy": cy, "r": R})
+    return (f"<div class=\"flow flow--radar\" data-radar='{e(data)}'>" + "".join(parts)
+            + '<span class="flow-caption">Illustration · example profiles, not real candidates</span></div>')
 
 # ---------------------------------------------------------------- consultancy services
 SERVICES = [
@@ -654,14 +777,6 @@ def home_form():
 def page_consultancy():
     ld = load_ld("consultancy")
     faqs = faqs_from(ld)
-    glance = f"""
-            <div class="form-card" style="background:rgba(255,255,255,.03);border-color:var(--rule-dark-strong);box-shadow:none;color:var(--on-dark-2)" data-reveal>
-                <span class="eyebrow" style="margin-bottom:.5rem">At a glance</span>
-                <div class="stats" style="margin-top:.5rem;grid-template-columns:1fr 1fr;border-top:0">
-                    {"".join(f'<div class="stat" style="padding:1.2rem 1rem 1.2rem 0;border-left:0;{"padding-left:1.2rem;border-left:1px solid var(--rule-dark);" if i % 2 else ""}{"border-top:1px solid var(--rule-dark);" if i > 1 else ""}"><div class="stat-value" data-count="{n}"><span class="n">{n}</span>{f"<sup>{s}</sup>" if s else ""}</div><span class="stat-label">{e(l)}</span></div>' for i, (n, s, l) in enumerate(STATS))}
-                </div>
-                <ul class="ticks" style="margin-top:1.2rem;color:var(--on-dark-2)"><li>Fixed-scope projects or contract consultants</li><li>Written quote before any work starts</li><li>Documented handover and training</li></ul>
-            </div>"""
     body = f"""
     <main id="main">
     <section class="hero hero--page">
@@ -672,9 +787,11 @@ def page_consultancy():
                 <h1>Data engineering, BI and AI consulting <span class="serif">from senior practitioners</span></h1>
                 <p class="lead">We design, build and fix data platforms on Informatica, Snowflake, SQL Server, Power BI and Tableau, and take machine learning and generative AI from prototype to production. Fixed-scope projects or contract consultants, delivered remotely.</p>
                 <div class="btn-row"><a class="btn btn--primary" href="#schedule-call">Book a strategy call {ARROW}</a><a class="btn btn--ghost" href="#services">Explore our services</a></div>
+                <ul class="hero-note"><li>Fixed-scope projects or contract consultants</li><li>Written quote before any work starts</li><li>Documented handover and training</li></ul>
             </div>
-            {glance}
+            {dag_svg()}
         </div>
+        <div class="container">{stats_html()}</div>
     </section>
     {marquee()}
     {subnav("Consultancy", [("about", "Who we are"), ("services", "Services"), ("architecture", "Architecture"), ("projects", "Projects"), ("how-we-work", "How we work"), ("case-studies", "Client work"), ("tech-stack", "Technology"), ("global", "Regions"), ("faq", "FAQ"), ("contact", "Contact")], ("Book a call", "#schedule-call"))}
@@ -873,11 +990,16 @@ def page_recruitment():
     body = f"""
     <main id="main">
     <section class="hero hero--page">
-        <div class="container">
+        <div class="container hero-grid">
+            <div>
             {breadcrumb_html([("Home", ""), ("Recruitment", "recruitment/")])}
             <span class="status-pill"><i></i>Specialist Data &amp; AI recruitment · Permanent, contract &amp; contract-to-hire</span>
             <h1 style="max-width:22ch">Connecting exceptional <span class="serif">Data &amp; AI talent</span> with ambitious organisations</h1>
             <p class="lead">We recruit data engineers, analytics engineers, architects, BI developers, data scientists and AI engineers, and every candidate is technically assessed by a data practitioner before you meet them.</p>
+            </div>
+            {radar_svg()}
+        </div>
+        <div class="container">
             <div class="paths">
                 <a class="path" href="#employers"><span class="card-icon">{icon("building")}</span><span><span class="path-label">Employers</span><b>Find exceptional Data &amp; AI professionals</b><span>Request a shortlist for a permanent, contract or leadership role.</span></span><span class="go" aria-hidden="true">→</span></a>
                 <a class="path" href="#candidates"><span class="card-icon">{icon("user")}</span><span><span class="path-label">Candidates</span><b>Discover opportunities in Data, Analytics &amp; AI</b><span>Register once and hear about roles that match your experience.</span></span><span class="go" aria-hidden="true">→</span></a>

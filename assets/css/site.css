@@ -910,3 +910,36 @@ a.card:hover, .card--hover:hover { border-color: rgba(34, 211, 238, 0.4); backgr
 .calendly-inline-widget iframe { filter: invert(0.93) hue-rotate(180deg); }
 .calendly-inline-widget::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: #16307a; mix-blend-mode: color; opacity: 0.45; }
 @media (max-width: 720px) { .marquee-track span { font-size: 1.1rem; } }
+
+/* ---------- 29. Hero visuals: pipeline run (consultancy) and skills match (recruitment) ---------- */
+.flow--dag .task .state, .flow--dag .log .state { fill: #4b5875; transition: fill 0.3s; }
+.flow--dag .task.is-running rect { stroke: rgba(34, 211, 238, 0.85); fill: rgba(16, 32, 64, 0.95); }
+.flow--dag .task.is-running .state { fill: var(--cyan); animation: dag-pulse 0.8s ease-in-out infinite; }
+.flow--dag .task.is-done .state, .flow--dag .log.is-done .state { fill: #34d399; }
+.flow--dag .task.is-done .status { fill: #6ee7b7; }
+.flow--dag .task.is-running .status { fill: var(--cyan-300); }
+.flow--dag .edge.is-flowing { stroke: rgba(34, 211, 238, 0.6); }
+.flow--dag .runlog > rect { fill: rgba(10, 20, 40, 0.7); stroke: rgba(255, 255, 255, 0.1); }
+.flow--dag .log { opacity: 0.35; transition: opacity 0.4s; }
+.flow--dag .log.is-done { opacity: 1; }
+.flow--dag .run-status { letter-spacing: 0.08em; }
+.flow--dag .run-status.is-ok { fill: #6ee7b7; }
+@keyframes dag-pulse { 50% { opacity: 0.35; } }
+
+.flow--radar .grid { fill: none; stroke: rgba(255, 255, 255, 0.09); }
+.flow--radar .axis { fill: var(--on-dark-2); font: 500 10.5px var(--font); }
+.flow--radar .role { fill: none; stroke: #8ea8ff; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.flow--radar .cand { fill: rgba(34, 211, 238, 0.16); stroke: var(--cyan); stroke-width: 1.6; filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.35)); }
+.flow--radar .cand-dots circle { fill: var(--cyan); }
+.flow--radar .card-side > rect { fill: rgba(10, 20, 40, 0.85); stroke: rgba(255, 255, 255, 0.14); }
+.flow--radar .match { fill: #fff; font: 600 30px var(--font); letter-spacing: -0.03em; }
+.flow--radar .match-u { font-size: 16px; fill: var(--on-dark-2); }
+.flow--radar .node .bar-bg { fill: rgba(255, 255, 255, 0.08); stroke: none; }
+.flow--radar .node .bar { stroke: none; fill: var(--cyan); }
+.flow--radar .verdict rect { fill: rgba(52, 211, 153, 0.12); stroke: rgba(52, 211, 153, 0.5); }
+.flow--radar .verdict text { font: 500 9px var(--mono); fill: #6ee7b7; letter-spacing: 0.06em; }
+.flow--radar .verdict.is-review rect { fill: rgba(251, 191, 36, 0.1); stroke: rgba(251, 191, 36, 0.5); }
+.flow--radar .verdict.is-review text { fill: #fcd34d; }
+.flow--radar .legend .cand { filter: none; }
+.flow--dag .runlog .sub, .flow--radar .legend .sub { fill: var(--on-dark-2); font: 400 10px var(--mono); }
+.flow--dag .runlog .col-label { fill: var(--on-dark-3); }

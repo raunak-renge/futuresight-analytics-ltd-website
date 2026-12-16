@@ -16,7 +16,7 @@ from landing_pages_data import PAGES  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://futuresightanalytics.eu"
 ORG_ID = f"{SITE}/#organization"
-ASSET_V = "20261217d"
+ASSET_V = "20261217f"
 YEAR = date.today().year
 TODAY = date.today().isoformat()
 

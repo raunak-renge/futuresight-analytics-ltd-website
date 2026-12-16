@@ -206,6 +206,118 @@
         if (cats[0]) show(cats[0].getAttribute('data-key'));
     });
 
+    /* ---------- Consultancy hero: orchestrated pipeline run ---------- */
+    $$('.flow--dag svg').forEach(function (svg) {
+        var tasks = $$('.task', svg), logs = $$('.log', svg), edges = $$('.edge', svg);
+        var status = svg.querySelector('.run-status'), layer = svg.querySelector('.packets');
+        if (reduceMotion) { if (status) status.classList.add('is-ok'); return; }
+        var NS = 'http://www.w3.org/2000/svg', timers = [], packets = [], visible = true;
+        function set(el, state, text) {
+            el.classList.remove('is-queued', 'is-running', 'is-done');
+            el.classList.add('is-' + state);
+            var st = el.querySelector('.status'); if (st && text) st.textContent = text;
+        }
+        function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+        function fire(id) {
+            edges.forEach(function (ed) {
+                if (ed.getAttribute('data-from') !== id) return;
+                ed.classList.add('is-flowing');
+                var c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 2.4); c.setAttribute('class', 'packet');
+                layer.appendChild(c);
+                packets.push({ el: c, path: ed, len: ed.getTotalLength(), t: 0 });
+            });
+        }
+        var last = null;
+        function frame(ts) {
+            var dt = last ? Math.min(64, ts - last) : 16; last = ts;
+            packets = packets.filter(function (p) {
+                p.t += dt / 650;
+                if (p.t >= 1) { p.el.remove(); p.path.classList.remove('is-flowing'); return false; }
+                var pt = p.path.getPointAtLength(p.t * p.len);
+                p.el.setAttribute('cx', pt.x.toFixed(1)); p.el.setAttribute('cy', pt.y.toFixed(1));
+                return true;
+            });
+            requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+        function run() {
+            timers.forEach(clearTimeout); timers = [];
+            if (!visible || document.hidden) { later(run, 1200); return; }
+            tasks.forEach(function (t) { set(t, 'queued', 'queued'); });
+            logs.forEach(function (l) { l.classList.remove('is-done'); });
+            status.textContent = 'Run · in progress'; status.classList.remove('is-ok');
+            var start = 300;
+            [0, 1, 2, 3].forEach(function (lvl) {
+                var group = tasks.filter(function (t) { return t.getAttribute('data-level') === String(lvl); });
+                group.forEach(function (t, i) {
+                    var begin = start + i * 160, dur = 650 + Math.random() * 350;
+                    later(function () { set(t, 'running', 'running…'); }, begin);
+                    later(function () {
+                        set(t, 'done', 'success · ' + (8 + Math.floor(Math.random() * 50)) + 's');
+                        fire(t.getAttribute('data-id'));
+                    }, begin + dur);
+                });
+                start += 160 * (group.length - 1) + 1050 + 650;
+            });
+            logs.forEach(function (l, i) { later(function () { l.classList.add('is-done'); }, start + i * 320); });
+            later(function () { status.textContent = 'Run · succeeded'; status.classList.add('is-ok'); }, start + logs.length * 320);
+            later(run, start + logs.length * 320 + 4200);
+        }
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(svg);
+        }
+        run();
+    });
+
+    /* ---------- Recruitment hero: role brief vs candidate skills ---------- */
+    $$('.flow--radar').forEach(function (box) {
+        var svg = box.querySelector('svg'), data;
+        try { data = JSON.parse(box.getAttribute('data-radar')); } catch (err) { return; }
+        var cand = svg.querySelector('polygon.cand'), dots = $$('.cand-dots circle', svg);
+        var nameEl = svg.querySelector('.cand-name'), nEl = svg.querySelector('.match-n'), bar = svg.querySelector('.bar');
+        var strong = svg.querySelector('.strong'), gap = svg.querySelector('.gap'), verdict = svg.querySelector('.verdict');
+        var n = data.axes.length, cur = data.profiles[0][1].slice(), idx = 0, visible = true;
+        function pt(i, v) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [data.cx + data.r * v * Math.cos(a), data.cy + data.r * v * Math.sin(a)]; }
+        function draw(vals) {
+            cand.setAttribute('points', vals.map(function (v, i) { return pt(i, v).map(function (q) { return q.toFixed(1); }).join(','); }).join(' '));
+            dots.forEach(function (d, i) { var q = pt(i, vals[i]); d.setAttribute('cx', q[0].toFixed(1)); d.setAttribute('cy', q[1].toFixed(1)); });
+        }
+        function describe(p) {
+            var vals = p[1], best = 0, worst = -1, gapSize = 0;
+            vals.forEach(function (v, i) { if (v > vals[best]) best = i; var g = data.role[i] - v; if (g > gapSize) { gapSize = g; worst = i; } });
+            nameEl.textContent = p[0];
+            strong.textContent = 'strongest · ' + data.axes[best];
+            gap.textContent = worst < 0 ? 'gap · none against brief' : 'gap · ' + data.axes[worst];
+            var ok = p[2] >= 85, vt = verdict.querySelector('text'), vr = verdict.querySelector('rect');
+            verdict.classList.toggle('is-review', !ok);
+            vt.textContent = ok ? 'SHORTLIST' : 'REVIEW GAPS';
+            vr.setAttribute('width', ok ? 88 : 104);
+            vt.setAttribute('x', ok ? 44 : 52);
+        }
+        function animateTo(p) {
+            var from = cur.slice(), to = p[1], fromN = parseFloat(nEl.textContent) || 0, t0 = null;
+            describe(p);
+            function step(ts) {
+                if (!t0) t0 = ts;
+                var k = Math.min(1, (ts - t0) / 900), ease = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+                cur = from.map(function (v, i) { return v + (to[i] - v) * ease; });
+                draw(cur);
+                var m = Math.round(fromN + (p[2] - fromN) * ease);
+                nEl.textContent = m; bar.setAttribute('width', (142 * m / 100).toFixed(1));
+                if (k < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+        describe(data.profiles[0]);
+        if (reduceMotion) return;
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(svg);
+        setInterval(function () {
+            if (!visible || document.hidden) return;
+            idx = (idx + 1) % data.profiles.length;
+            animateTo(data.profiles[idx]);
+        }, 3800);
+    });
+
     /* ---------- Hero data-flow animation ---------- */
     $$('.flow svg').forEach(function (svg) {
         var edgesIn = $$('.edge[data-to="core"]', svg);
