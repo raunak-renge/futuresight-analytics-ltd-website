@@ -13,15 +13,16 @@
     --navy-800: #0e1a33;
     --navy-700: #16264a;
 
-    --paper: #ffffff;
-    --mist: #f5f7fb;
-    --mist-2: #edf1f7;
-    --rule: #e3e8f0;
-    --rule-strong: #cfd7e3;
+    /* Dark-only theme: "paper" and "mist" are the two navy section tones */
+    --paper: #070e1f;
+    --mist: #0a1429;
+    --mist-2: #111d38;
+    --rule: rgba(255, 255, 255, 0.08);
+    --rule-strong: rgba(255, 255, 255, 0.16);
 
-    --ink: #0a1222;
-    --ink-2: #39445a;
-    --ink-3: #66718a;
+    --ink: #eef2f9;
+    --ink-2: #a7b1c6;
+    --ink-3: #6f7a93;
 
     --on-dark: #eef2f9;
     --on-dark-2: #a7b1c6;
@@ -31,7 +32,7 @@
 
     --blue: #2254f5;
     --blue-600: #1b44d6;
-    --blue-50: #eef2ff;
+    --blue-50: rgba(34, 84, 245, 0.16);
     --blue-300: #8aa6ff;
     --cyan: #22d3ee;
     --cyan-300: #8be9f7;
@@ -844,3 +845,51 @@ html:not(.js) .form-pane[hidden] { display: block; margin-bottom: 2rem; }
 .section--dark .steps--v li::before { border-color: var(--rule-dark-strong); }
 .candidate-band .form-card h3 { color: var(--ink); }
 .candidate-band .lead { color: var(--on-dark-2); }
+
+
+/* ---------- 27. Dark-only theme adjustments ---------- */
+a { color: var(--blue-300); }
+a:hover { color: var(--cyan-300); }
+.eyebrow { color: var(--cyan-300); }
+.card-icon { color: var(--cyan-300); }
+.ticks li::before, .lp-deliver li::before { border-color: var(--cyan); }
+.project-cat, .division-tag, .hire-models .card h3 small { color: var(--blue-300); }
+.explorer-tab[aria-selected="true"] small { color: var(--cyan-300); }
+.hub-links a:hover, .hub-links a:hover::after, .faq summary:hover, .lp-related a:hover { color: var(--cyan-300); }
+.lp-related a:hover { border-color: var(--cyan); }
+.section--mist { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.section--dark { background: var(--navy-950); }
+.section--dark .steps li::before { background: var(--navy-950); }
+.section--dark .explorer-panel, .section--dark .roles { background: var(--navy-900); }
+.subnav { background: rgba(7, 14, 31, 0.86); }
+.filter[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.filter:hover { border-color: var(--ink-2); }
+.choice input:checked + span { background: rgba(34, 84, 245, 0.2); border-color: var(--blue); color: #fff; }
+.form-msg--ok { background: rgba(22, 163, 74, 0.12); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+.form-msg--err { background: rgba(220, 38, 38, 0.12); color: #fca5a5; border-color: rgba(248, 113, 113, 0.35); }
+.field input, .field select, .field textarea { background: rgba(255, 255, 255, 0.03); }
+.field select option { background: var(--navy-900); color: var(--ink); }
+.field input::placeholder, .field textarea::placeholder { color: #5d6782; }
+.field.is-invalid input, .field.is-invalid textarea, .field.is-invalid select { border-color: #f87171; }
+.field-error { color: #fca5a5; }
+.form-card { background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015)), var(--navy-900); box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.8); }
+.card, .explorer-panel, .roles, .contact-points a, .contact-points div, .stack-tools li, .badge { background: rgba(255, 255, 255, 0.025); }
+a.card:hover, .card--hover:hover { border-color: rgba(34, 211, 238, 0.4); background: rgba(255, 255, 255, 0.04); box-shadow: none; }
+.contact-points a:hover { border-color: rgba(34, 211, 238, 0.4); }
+.panel-foot, .role-head { background: rgba(255, 255, 255, 0.03); }
+.explorer-tab[aria-selected="true"] { background: linear-gradient(90deg, rgba(34, 84, 245, 0.14), transparent); }
+.division--dark { background: var(--navy-950); }
+.divisions { background: var(--navy-900); }
+.kpi-card { background: var(--navy-850); border: 1px solid var(--rule-dark); }
+.candidate-band { border: 1px solid var(--rule-dark); background: var(--navy-950); }
+.candidate-band .form-card { background: var(--navy-900); }
+.stack-orbit .hub { fill: #0e1a33; }
+.stack-orbit .cat circle { fill: var(--navy-850); }
+.calendly-box { background: var(--navy-900); }
+.calendly-head b { color: var(--ink); }
+.form-switch { background: rgba(255, 255, 255, 0.04); }
+.form-switch button[aria-selected="true"] { background: var(--blue); color: #fff; box-shadow: none; }
+.steps li::before { background: var(--paper); color: var(--cyan-300); }
+.section--mist .steps li::before { background: var(--mist); }
+.stats--light .stat-value sup { color: var(--cyan-300); }
+::selection { background: rgba(34, 211, 238, 0.25); }
