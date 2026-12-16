@@ -21,7 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tool_logos import LOGOS, ALIAS as LOGO_ALIAS
 from site_kit import (  # noqa: E402
-    ARROW, EMAIL_SOLUTIONS, EMAIL_TALENT, GROUP_ORDER, ORG_ID, PAGES, ROOT, SITE, TODAY, CALENDLY, CALENDLY_EMBED,
+    ARROW, ASSET_V, EMAIL_SOLUTIONS, EMAIL_TALENT, GROUP_ORDER, ORG_ID, PAGES, ROOT, SITE, TODAY, CALENDLY, CALENDLY_EMBED,
     breadcrumb_html, breadcrumb_ld, candidate_form, consult_form, contact_points, cta_band, e,
     employer_form, faq_html, footer, head, header, icon, subnav, write,
 )
@@ -1112,6 +1112,7 @@ def page_recruitment():
                         <li>We ask before sharing your details with any employer</li>
                         <li>Honest feedback on how your profile reads to hiring managers</li>
                     </ul>
+                    <a class="cv-promo" href="/recruitment/cv-checker/"><span class="card-icon">{icon("file", 20)}</span><span><b>Free ATS CV checker</b><small>Score your CV against a data or AI role in seconds. Your CV is never uploaded.</small></span></a>
                 </div>
                 <div class="form-card"><h3>Register as a candidate</h3><p>Takes about two minutes.</p>{candidate_form("candidate-form", "recruitment/")}</div>
             </div>
@@ -1383,8 +1384,115 @@ def page_contact():
     write("contact/index.html", html)
 
 
+# ---------------------------------------------------------------- CV checker
+CV_FAQS = [
+    ("Is my CV uploaded or stored anywhere?", "No. The checker runs entirely in your browser. Your file is read on your own device and is never sent to us or to anyone else. Close the page and it is gone."),
+    ("What is an ATS?", "An applicant tracking system is the software many employers use to receive applications. It extracts the text from your CV so recruiters can search and filter it, which is why layout, headings and the words you use matter."),
+    ("How accurate is the score?", "It is an indicative score based on checks recruiters and common ATS rely on: readable text, contact details, standard sections, relevant skills, measurable results and length. Every ATS is configured differently, so treat it as a guide, not a guarantee."),
+    ("Which file types work?", "Text-based PDF and Word .docx files up to 5 MB. Scanned PDFs and images contain no readable text, which is itself a common reason CVs fail ATS screening."),
+    ("Can a person review my CV?", "Yes. Data, analytics and AI professionals can email their CV to our recruitment team for free feedback from a practitioner, or register as a candidate."),
+]
+
+
+def page_cv_checker():
+    path = "recruitment/cv-checker/"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebApplication", "@id": f"{SITE}/{path}#app", "url": f"{SITE}/{path}", "name": "Free ATS CV checker for data & AI roles",
+         "description": "Check how an applicant tracking system reads your CV and get an indicative score with tips. Runs in your browser; your CV is never uploaded.",
+         "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": True,
+         "provider": {"@id": ORG_ID}, "inLanguage": "en-IE"},
+        {"@type": "FAQPage", "@id": f"{SITE}/{path}#faq", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in CV_FAQS]},
+        breadcrumb_ld([("Home", ""), ("Recruitment", "recruitment/"), ("CV checker", path)]),
+    ]}
+    roles = [("data-engineer", "Data Engineer"), ("analytics-engineer", "Analytics Engineer"), ("bi-developer", "BI Developer"),
+             ("data-scientist", "Data Scientist"), ("ml-engineer", "ML / AI Engineer")]
+    opts = "".join(f'<option value="{v}">{n}</option>' for v, n in roles)
+    checks = [("file", "ATS readability", "Whether the text can be extracted cleanly, or is lost in images, columns and special characters."),
+              ("mail", "Contact details", "Email, phone and a LinkedIn or GitHub link an ATS can find."),
+              ("list", "Standard sections", "Experience, skills, education and summary headings that systems recognise."),
+              ("code", "Skills match", "The tools a role or job ad asks for, found and missing."),
+              ("chart", "Measurable impact", "Numbers and action verbs that show what you achieved."),
+              ("clock", "Length & structure", "Word count, page count and dates for each role.")]
+    checks_html = "".join(f'<div class="card" data-reveal style="--d:{i * 0.04:.2f}s"><span class="card-icon">{icon(ic)}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>'
+                          for i, (ic, t, d) in enumerate(checks))
+    body = f"""
+    <main id="main">
+    <section class="hero hero--page hero--compact">
+        <div class="container">
+            {breadcrumb_html([("Home", ""), ("Recruitment", "recruitment/"), ("CV checker", path)])}
+            <span class="eyebrow">Free tool for candidates</span>
+            <h1>ATS CV checker for <span class="serif">data &amp; AI roles</span></h1>
+            <p class="lead">See how an applicant tracking system reads your CV. Get an indicative score, the skills you are missing for the role, and practical fixes, in seconds.</p>
+        </div>
+    </section>
+    <section class="section section--tight" id="checker">
+        <div class="container">
+            <div class="cv-tool" data-cv-checker>
+                <div class="form-card cv-input">
+                    <h2 class="cv-h">1. Choose the role</h2>
+                    <div class="field"><label for="cv-role">Role you are applying for</label><select id="cv-role">{opts}</select></div>
+                    <details class="cv-jd-box"><summary>Or paste a job ad for a closer match (optional)</summary>
+                        <div class="field"><label for="cv-jd">Job description</label><textarea id="cv-jd" rows="5" placeholder="Paste the job description here. We compare your CV with the skills it mentions."></textarea></div>
+                    </details>
+                    <h2 class="cv-h">2. Add your CV</h2>
+                    <label class="cv-drop" for="cv-file">
+                        <input id="cv-file" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
+                        <span class="card-icon">{icon("file", 20)}</span>
+                        <b>Choose a file or drag it here</b>
+                        <small>PDF or Word (.docx), up to 5 MB</small>
+                        <span class="cv-file-name" aria-live="polite"></span>
+                    </label>
+                    <p class="cv-status" role="status" aria-live="polite"></p>
+                    <p class="cv-privacy">{icon("lock", 15)} <span>Your CV is read on this device and never uploaded or stored.</span></p>
+                    <noscript><p class="cv-status is-error">The CV checker needs JavaScript. You can also email your CV to <a href="mailto:{EMAIL_TALENT}">{EMAIL_TALENT}</a> for a free review.</p></noscript>
+                </div>
+                <div class="cv-results" hidden tabindex="-1" aria-label="CV check results">
+                    <div class="cv-score">
+                        <div class="cv-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cv-track" cx="60" cy="60" r="52"/><circle class="cv-arc" cx="60" cy="60" r="52"/></svg>
+                            <div class="cv-ring-label"><b class="cv-score-n">0</b><span>/ 100</span></div></div>
+                        <div><span class="eyebrow">Your indicative score</span><p class="cv-band"></p><p class="cv-meta"></p></div>
+                    </div>
+                    <div class="cv-bars"></div>
+                    <h3 class="cv-sub">What to fix first</h3>
+                    <ol class="cv-tips"></ol>
+                    <div class="cv-kw">
+                        <div><h3 class="cv-sub">Skills found</h3><ul class="cv-chips cv-kw-found"></ul></div>
+                        <div><h3 class="cv-sub">Skills not found</h3><ul class="cv-chips cv-kw-missing"></ul></div>
+                    </div>
+                    <div class="cv-cta">
+                        <p><b>Want a practitioner's view?</b> Data and AI professionals can send their CV for free feedback from someone who does the work.</p>
+                        <div class="btn-row"><a class="btn btn--primary" href="mailto:{EMAIL_TALENT}?subject=CV%20review%20request">Email your CV for a review {ARROW}</a><a class="btn btn--ghost" href="/recruitment/#candidates">Register as a candidate</a></div>
+                    </div>
+                    <p class="cv-disclaimer">Indicative only. The score uses common recruiter and ATS checks; each employer's system is configured differently. Not affiliated with any ATS provider.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section section--mist" id="what-we-check">
+        <div class="container">
+            <div class="section-head" data-reveal><span class="eyebrow">How it works</span><h2>Six checks, the way a screening system sees your CV</h2></div>
+            <div class="grid grid-3">{checks_html}</div>
+        </div>
+    </section>
+    <section class="section" id="faq">
+        <div class="container container--narrow">
+            <div class="section-head" data-reveal><span class="eyebrow">FAQ</span><h2>CV checker FAQs</h2></div>
+            {faq_html(CV_FAQS)}
+        </div>
+    </section>
+    {cta_band('Looking for your next <span class="serif">data or AI role?</span>', "Register once and we will get in touch when a permanent or contract role matches your experience.", ("Register as a candidate", "/recruitment/#candidates"), ("Browse roles we recruit", "/recruitment/#roles"))}
+    </main>
+    <script src="/assets/js/cv-checker.js?v={ASSET_V}" defer></script>
+"""
+    html = head(title="Free ATS CV Checker for Data & AI Roles | Futuresight Analytics",
+                description="Free ATS CV checker for data engineers, BI developers, data scientists and AI engineers. Get an indicative score and fixes. Runs in your browser; your CV is never uploaded.",
+                path=path, jsonld=ld) + header("recruitment", ("Request a shortlist", "/recruitment/#hire")) + body + footer(("Send a brief", "/recruitment/#hire", "mail"), emails=(EMAIL_TALENT,))
+    write("recruitment/cv-checker/index.html", html)
+
+
 # ---------------------------------------------------------------- sitemap + main
-MAIN_PATHS = ["", "consultancy/", "recruitment/", "industries/", "case-studies/", "about/", "contact/"]
+MAIN_PATHS = ["", "consultancy/", "recruitment/", "recruitment/cv-checker/", "industries/", "case-studies/", "about/", "contact/"]
 
 
 def sitemap():
@@ -1396,6 +1504,7 @@ def main():
     page_home()
     page_consultancy()
     page_recruitment()
+    page_cv_checker()
     page_industries()
     page_cases()
     page_about()

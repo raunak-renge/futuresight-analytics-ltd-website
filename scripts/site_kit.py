@@ -16,7 +16,7 @@ from landing_pages_data import PAGES  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://futuresightanalytics.eu"
 ORG_ID = f"{SITE}/#organization"
-ASSET_V = "20261217k"
+ASSET_V = "20261217m"
 YEAR = date.today().year
 TODAY = date.today().isoformat()
 
@@ -61,6 +61,9 @@ _ICON_PATHS = {
     "cap": '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v6"/>',
     "briefcase": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
     "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "file": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    "list": '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+    "lock": '<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
     "handshake": '<path d="m11 17 2 2a1.5 1.5 0 0 0 2-2"/><path d="m14 14 2.5 2.5a1.5 1.5 0 0 0 2-2l-3.8-3.8a3 3 0 0 0-4.2 0l-.9.9a1.5 1.5 0 1 1-2-2l2.8-2.8a5 5 0 0 1 6.1-.7l.5.3a2 2 0 0 0 1.4.3L21 6"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1.5 1.5 0 0 0 2-2M3 4h8"/>',
     "star": '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
     "building": '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 21v-4h6v4M8 7h.01M12 7h.01M16 7h.01M8 11h.01M12 11h.01M16 11h.01"/>',
@@ -214,6 +217,7 @@ def footer(third=("Book a call", "/contact/#book", "calendar"), emails=None):
                     <li><a href="/recruitment/#models">Hiring models</a></li>
                     <li><a href="/recruitment/#roles">Roles we recruit</a></li>
                     <li><a href="/recruitment/#candidates">For candidates</a></li>
+                    <li><a href="/recruitment/cv-checker/">CV checker</a></li>
                 </ul></div>
                 <div class="footer-col"><h4>Company</h4><ul>
                     <li><a href="/about/">About us</a></li>
