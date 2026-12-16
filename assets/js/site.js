@@ -298,7 +298,7 @@
             var from = cur.slice(), to = p[1], fromN = parseFloat(nEl.textContent) || 0, t0 = null, said = false;
             function step(ts) {
                 if (!t0) t0 = ts;
-                var k = Math.min(1, (ts - t0) / 550), ease = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+                var k = Math.min(1, (ts - t0) / 380), ease = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
                 if (!said && k >= 0.5) { said = true; describe(p); }
                 cur = from.map(function (v, i) { return v + (to[i] - v) * ease; });
                 draw(cur);
@@ -315,7 +315,7 @@
             if (!visible || document.hidden) return;
             idx = (idx + 1) % data.profiles.length;
             animateTo(data.profiles[idx]);
-        }, 2200);
+        }, 1400);
     });
 
     /* ---------- Hero data-flow animation ---------- */
