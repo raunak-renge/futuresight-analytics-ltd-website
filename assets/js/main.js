@@ -472,3 +472,42 @@ document.addEventListener('pointermove', function (e) {
     card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
     card.style.setProperty('--my', (e.clientY - r.top) + 'px');
 }, { passive: true });
+
+// ==================== Active section in menu (scroll-spy) ====================
+// Underlines the menu link for the section currently on screen.
+document.addEventListener('DOMContentLoaded', function () {
+    const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'))
+        .filter(a => a.getAttribute('href').length > 1 && document.querySelector(a.getAttribute('href')));
+    if (!links.length) return;
+    const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const sections = Array.from(byId.keys()).map(id => document.getElementById(id));
+
+    function setActive(id) {
+        links.forEach(a => {
+            const on = a === byId.get(id);
+            a.classList.toggle('is-active', on);
+            if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+        });
+    }
+
+    function update() {
+        const line = window.innerHeight * 0.35;   // a section is "current" once its top passes 35% of the screen
+        let current = null;
+        for (const s of sections) {
+            if (s.getBoundingClientRect().top <= line) current = s.id;
+        }
+        // at the very bottom of the page, highlight the last section (usually Contact)
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+            current = sections[sections.length - 1].id;
+        }
+        setActive(current);
+    }
+
+    let ticking = false;
+    window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    links.forEach(a => a.addEventListener('click', () => setActive(a.getAttribute('href').slice(1))));
+    update();
+});
