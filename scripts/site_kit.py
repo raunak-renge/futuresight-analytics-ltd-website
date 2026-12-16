@@ -178,7 +178,11 @@ def subnav(label, links, cta=None):
 
 
 # ---------------------------------------------------------------- footer
-def footer(third=("Book a call", "/contact/#book", "calendar")):
+def footer(third=("Book a call", "/contact/#book", "calendar"), emails=None):
+    # emails: which addresses the Contact column shows; consultancy pages pass
+    # (EMAIL_SOLUTIONS,), recruitment (EMAIL_TALENT,), other pages show both.
+    emails = emails or (EMAIL_SOLUTIONS, EMAIL_TALENT)
+    mail_lis = "".join(f'<li><a href="mailto:{m}">{m}</a></li>' for m in emails)
     groups = []
     for g in GROUP_ORDER:
         links = "".join(f'<li><a href="/{p["path"]}">{e(p.get("footer_name", p["name"]))}</a></li>' for p in PAGES if p["group"] == g)
@@ -193,7 +197,7 @@ def footer(third=("Book a call", "/contact/#book", "calendar")):
                     <div class="footer-social">
                         <a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="Futuresight Analytics on LinkedIn">{icon("linkedin", 17)}</a>
                         <a href="{WHATSAPP}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">{icon("whatsapp", 17)}</a>
-                        <a href="mailto:{EMAIL_SOLUTIONS}" aria-label="Email">{icon("mail", 17)}</a>
+                        <a href="mailto:{emails[0]}" aria-label="Email">{icon("mail", 17)}</a>
                     </div>
                 </div>
                 <div class="footer-col"><h4>Consultancy</h4><ul>
@@ -219,8 +223,7 @@ def footer(third=("Book a call", "/contact/#book", "calendar")):
                     <li><a href="/contact/">Contact</a></li>
                 </ul></div>
                 <div class="footer-col"><h4>Contact</h4><ul>
-                    <li><a href="mailto:{EMAIL_SOLUTIONS}">{EMAIL_SOLUTIONS}</a></li>
-                    <li><a href="mailto:{EMAIL_TALENT}">{EMAIL_TALENT}</a></li>
+                    {mail_lis}
                     <li><a href="tel:{PHONE}">{PHONE_DISPLAY}</a></li>
                     <li><a href="{WHATSAPP}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
                 </ul></div>

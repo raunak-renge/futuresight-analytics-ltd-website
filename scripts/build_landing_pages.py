@@ -218,7 +218,7 @@ def render(p):
     </section>
     </main>
 """
-    return head(title=p["title"], description=p["description"], path=p["path"], jsonld=jsonld(p)) + header(active) + body + footer()
+    return head(title=p["title"], description=p["description"], path=p["path"], jsonld=jsonld(p)) + header(active) + body + footer(emails=(EMAIL_SOLUTIONS,))
 
 
 def sitemap():

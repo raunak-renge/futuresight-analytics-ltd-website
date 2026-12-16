@@ -948,7 +948,7 @@ def page_consultancy():
                 path="consultancy/", jsonld=ld,
                 og_title="Futuresight Analytics | Remote Data & AI Consulting Worldwide",
                 og_description="Senior data engineering, BI and machine learning consultants. Informatica, Snowflake, Power BI, Tableau. Fixed-scope projects or contract, delivered remotely.") \
-        + header("consultancy") + body + footer(("Book a call", "#schedule-call", "calendar"))
+        + header("consultancy") + body + footer(("Book a call", "#schedule-call", "calendar"), emails=(EMAIL_SOLUTIONS,))
     write("consultancy/index.html", html)
 
 
@@ -1132,7 +1132,7 @@ def page_recruitment():
                 path="recruitment/", jsonld=ld,
                 og_title="Futuresight Analytics | Data & AI Recruitment",
                 og_description="Hire technically screened data engineers, analytics leaders and AI specialists, or register as a candidate for data and AI roles.") \
-        + header("recruitment", ("Request a shortlist", "/recruitment/#hire")) + body + footer(("Send a brief", "#hire", "mail"))
+        + header("recruitment", ("Request a shortlist", "/recruitment/#hire")) + body + footer(("Send a brief", "#hire", "mail"), emails=(EMAIL_TALENT,))
     write("recruitment/index.html", html)
 
 
