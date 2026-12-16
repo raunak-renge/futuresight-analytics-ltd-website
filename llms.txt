@@ -1,0 +1,56 @@
+# Futuresight Analytics
+
+> Futuresight Analytics Limited is an Ireland-based data and AI consultancy and specialist data recruitment firm (Irish company no. 698820). It delivers data strategy, data warehousing, ETL/ELT, business intelligence (Power BI, Tableau) and machine learning projects, supplies contract data consultants, and recruits contract and permanent data talent for clients in Ireland, the UK and the EU.
+
+- 12+ years of enterprise data delivery; specialisms include Informatica IICS/PowerCenter, Snowflake, SQL Server, Teradata, dbt, Airflow, Tableau and Power BI.
+- AI and machine learning work led by a PhD-qualified machine learning researcher.
+- Engagement models: fixed-scope projects, contract or day-rate consultants, and recruitment.
+- Contact: talent@futuresightanalytics.eu, +353 89 977 6644.
+
+## Main pages
+
+- [Home](https://futuresightanalytics.eu/): overview of consultancy and recruitment
+- [Data & AI Consultancy](https://futuresightanalytics.eu/consultancy/): services, case studies, technology stack, FAQs
+- [Data & AI Recruitment](https://futuresightanalytics.eu/recruitment/): contract and permanent data hiring, FAQs
+
+## Consulting services
+
+- [Data Strategy Consulting](https://futuresightanalytics.eu/services/data-strategy-consulting-ireland.html): Data strategy consultants in Ireland. We build practical data roadmaps, target architectures and governance plans you can deliver. Book a free 30-minute call.
+- [Business Intelligence Consulting](https://futuresightanalytics.eu/services/business-intelligence-consulting-ireland.html): BI consultants in Ireland for Power BI, Tableau and Looker. KPI dashboards, semantic models and automated reporting. Project or contract basis.
+- [Data Warehousing Consulting](https://futuresightanalytics.eu/services/data-warehousing-consulting-ireland.html): Data warehouse consultants in Ireland. Design, build and migrate on Snowflake, Redshift, Synapse, SQL Server and Teradata. Fixed-scope or contract.
+- [ETL / ELT Consulting](https://futuresightanalytics.eu/services/etl-elt-consulting-ireland.html): ETL/ELT consultants in Ireland: Informatica IICS, PowerCenter, dbt, Airflow, Azure Data Factory. Reliable pipelines with CDC and monitoring.
+- [Machine Learning & AI Consulting](https://futuresightanalytics.eu/services/machine-learning-ai-consulting-ireland.html): AI and machine learning consultants in Ireland, led by a PhD researcher. Forecasting, anomaly detection, NLP, computer vision and GenAI taken to production.
+- [Predictive Analytics](https://futuresightanalytics.eu/services/predictive-analytics-ireland.html): Predictive analytics consultants in Ireland. Demand forecasting, churn prediction, risk scoring and predictive maintenance models that run in production.
+- [Cloud Data Migration](https://futuresightanalytics.eu/services/cloud-data-migration-ireland.html): Cloud data migration consultants in Ireland. Move on-premises warehouses and ETL to AWS, Azure, GCP or Snowflake with reconciliation and no lost history.
+- [Data Governance](https://futuresightanalytics.eu/services/data-governance-ireland.html): Data governance consultants in Ireland. Data ownership, quality rules, catalogues, lineage and GDPR-aligned controls sized for your organisation.
+- [Real-Time Analytics](https://futuresightanalytics.eu/services/real-time-analytics-ireland.html): Real-time analytics consultants in Ireland. Streaming pipelines with Kafka, Kinesis and Event Hubs, CDC, live dashboards and alerting.
+
+## Technology platforms
+
+- [Snowflake Consulting](https://futuresightanalytics.eu/solutions/snowflake-consulting-ireland.html): Snowflake consultants in Ireland. Implementation, migration, dbt modelling, security and cost optimisation. Hire for a project or on a contract basis.
+- [Databricks Consulting](https://futuresightanalytics.eu/solutions/databricks-consulting-ireland.html): Databricks consultants in Ireland. Lakehouse architecture, Delta Lake, Spark pipelines, Unity Catalog and MLflow. Project or contract engagements.
+- [Power BI Consulting](https://futuresightanalytics.eu/solutions/power-bi-consulting-ireland.html): Power BI consultants in Ireland. Dashboard development, DAX, data modelling, Fabric, performance tuning and training. Project, contract or day-rate.
+- [Tableau Consulting](https://futuresightanalytics.eu/solutions/tableau-consulting-ireland.html): Tableau consultants in Ireland. Dashboard design, Tableau Server and Cloud set-up, performance tuning and migration. Project or contract basis.
+- [Informatica IICS Consulting](https://futuresightanalytics.eu/solutions/informatica-iics-consulting-ireland.html): Informatica IICS and PowerCenter consultants in Ireland. Migration, CDC, mapping development and performance tuning. Contract and project work.
+- [dbt Consulting](https://futuresightanalytics.eu/solutions/dbt-data-transformation-ireland.html): dbt consultants in Ireland. Analytics engineering, dbt project set-up, testing, documentation and CI/CD on Snowflake, BigQuery, Redshift and Databricks.
+- [Apache Airflow Consulting](https://futuresightanalytics.eu/solutions/apache-airflow-consulting-ireland.html): Apache Airflow consultants in Ireland. DAG design, MWAA, Astronomer and Cloud Composer set-up, monitoring and migration from cron or legacy schedulers.
+- [AWS Redshift Consulting](https://futuresightanalytics.eu/solutions/aws-redshift-consulting-ireland.html): Amazon Redshift consultants in Ireland. Redshift design, migration, Spectrum, performance tuning and cost optimisation on AWS.
+- [Azure Synapse & Fabric Consulting](https://futuresightanalytics.eu/solutions/azure-synapse-consulting-ireland.html): Azure Synapse and Microsoft Fabric consultants in Ireland. Data Factory pipelines, lakehouse, warehouse and Power BI integration on Azure.
+- [Big Data Analytics](https://futuresightanalytics.eu/solutions/big-data-analytics-ireland.html): Big data consultants in Ireland. Data lakes, Spark processing, lakehouse architecture and analytics on billions of records, on AWS, Azure or GCP.
+- [Data Science Consulting](https://futuresightanalytics.eu/solutions/data-science-consulting-ireland.html): Data science consultants in Ireland. Statistical modelling, experimentation, ML and insight projects. Hire a project team or a contract data scientist.
+- [Data Visualisation](https://futuresightanalytics.eu/solutions/data-visualization-ireland.html): Data visualisation consultants in Ireland. Dashboard design, data storytelling and reporting in Power BI, Tableau, Looker and Grafana.
+
+## Industries
+
+- [Financial Services Analytics](https://futuresightanalytics.eu/industries/financial-services-data-analytics-ireland.html): Data analytics for Irish banks, insurers, fund administrators and fintechs. Regulatory reporting, risk analytics, data consolidation and governance.
+- [Healthcare & Life Sciences Analytics](https://futuresightanalytics.eu/industries/healthcare-data-analytics-ireland.html): Data analytics for Irish healthcare, pharma and medtech. GDPR-compliant data platforms, operational dashboards, quality analytics and AI.
+- [Retail & E-commerce Analytics](https://futuresightanalytics.eu/industries/retail-analytics-ireland.html): Retail analytics consultants in Ireland. Sales and margin dashboards, demand forecasting, customer segmentation and e-commerce data integration.
+- [Manufacturing Analytics](https://futuresightanalytics.eu/industries/manufacturing-analytics-ireland.html): Manufacturing analytics consultants in Ireland. OEE dashboards, quality and yield analytics, predictive maintenance and supply chain data.
+- [Technology & SaaS Analytics](https://futuresightanalytics.eu/industries/technology-saas-analytics-ireland.html): Data and analytics for Irish tech and SaaS companies. Product analytics, revenue metrics (ARR, churn, NRR), modern data stack and AI features.
+
+## Locations in Ireland
+
+- [Data Analytics Consulting Dublin](https://futuresightanalytics.eu/solutions/data-analytics-consulting-dublin.html): Data analytics consultants for Dublin businesses. BI, data engineering, warehousing and AI, delivered on-site in Dublin or remotely. Free 30-minute call.
+- [Data Analytics Cork](https://futuresightanalytics.eu/locations/data-analytics-cork-ireland.html): Data analytics and BI consulting for Cork organisations: pharma, tech, food and finance. Remote delivery with on-site visits. Free 30-minute call.
+- [Data Consultants Galway](https://futuresightanalytics.eu/locations/data-consultants-galway-ireland.html): Data and analytics consultants for Galway organisations, including medtech, tech and public sector. Remote delivery with on-site workshops.
+- [BI Consultants Limerick](https://futuresightanalytics.eu/locations/bi-consultants-limerick-ireland.html): Business intelligence consultants for Limerick and the Mid-West. Power BI and Tableau dashboards, data warehousing and reporting automation.

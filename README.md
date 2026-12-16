@@ -12,12 +12,16 @@ futuresight-analytics-ltd-website/
 │   │   └── styles.css      # All stylesheets
 │   └── js/
 │       └── main.js         # JavaScript functionality
-├── sitemap.xml             # Main sitemap index
-├── sitemap_pages.xml       # Core pages sitemap
-├── sitemap_services.xml    # Services sitemap
-├── sitemap_resources.xml   # Resources sitemap
-├── sitemap_misc.xml        # Legal pages sitemap
-├── robots.txt              # Search engine directives
+├── services/ solutions/ industries/ locations/   # 30 SEO landing pages (generated)
+├── scripts/
+│   ├── landing_pages_data.py   # Copy for the landing pages: edit this
+│   └── build_landing_pages.py  # Rebuilds landing pages + sitemap_services.xml
+├── blogs/                  # Short reference articles (noindex, follow)
+├── sitemap.xml             # Sitemap index (pages + services)
+├── sitemap_pages.xml       # Home, consultancy, recruitment
+├── sitemap_services.xml    # Landing pages (generated)
+├── llms.txt                # Summary for AI answer engines
+├── robots.txt              # Search engine + AI crawler directives
 ├── CNAME                   # Custom domain configuration
 └── README.md              # This file
 ```

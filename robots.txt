@@ -1,10 +1,31 @@
-# robots.txt for Futuresight Analytics Limited
+# robots.txt for Futuresight Analytics Limited - https://futuresightanalytics.eu
 
 User-agent: *
 Allow: /
 
-# Sitemap location
-Sitemap: https://raunak-renge.github.io/futuresight-analytics-ltd-website/sitemap.xml
+# AI search and answer engines: allowed, so Futuresight can be cited in AI answers
+User-agent: GPTBot
+Allow: /
 
-# Crawl delay (optional - be respectful to search engines)
-Crawl-delay: 10
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://futuresightanalytics.eu/sitemap.xml
