@@ -1,0 +1,122 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "@id": "https://futuresightanalytics.eu/#organization",
+      "name": "Futuresight Analytics Limited",
+      "alternateName": [
+        "Futuresight Analytics",
+        "Futuresight Analytics Consulting",
+        "Futuresight"
+      ],
+      "url": "https://futuresightanalytics.eu/",
+      "logo": "https://futuresightanalytics.eu/assets/img/futuresight-logo.png",
+      "image": "https://futuresightanalytics.eu/assets/img/futuresight-logo.png",
+      "description": "Futuresight Analytics is an Ireland-based data and AI consultancy and specialist data recruitment firm. It delivers data warehousing, ETL/ELT, business intelligence and machine learning projects, provides contract consultants, and recruits data talent.",
+      "email": "talent@futuresightanalytics.eu",
+      "telephone": "+353899776644",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "Irish CRO company number",
+        "value": "698820"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "IE"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Ireland"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Place",
+          "name": "Europe"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "Canada"
+        },
+        {
+          "@type": "Place",
+          "name": "Middle East"
+        },
+        {
+          "@type": "Place",
+          "name": "Worldwide"
+        }
+      ],
+      "knowsAbout": [
+        "Data warehousing",
+        "ETL and ELT",
+        "Informatica IICS",
+        "Snowflake",
+        "Databricks",
+        "dbt",
+        "Apache Airflow",
+        "Power BI",
+        "Tableau",
+        "Business intelligence",
+        "Machine learning",
+        "Predictive analytics",
+        "Data governance",
+        "Cloud data migration",
+        "Data recruitment"
+      ],
+      "priceRange": "€€€",
+      "sameAs": [
+        "https://www.linkedin.com/company/105539261/"
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "email": "solutions@futuresightanalytics.eu",
+          "telephone": "+353899776644",
+          "areaServed": [
+            "IE",
+            "GB",
+            "EU",
+            "US",
+            "CA",
+            "Worldwide"
+          ],
+          "availableLanguage": [
+            "English"
+          ]
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "recruiting",
+          "email": "talent@futuresightanalytics.eu",
+          "telephone": "+353899776644",
+          "availableLanguage": [
+            "English"
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://futuresightanalytics.eu/#website",
+      "url": "https://futuresightanalytics.eu/",
+      "name": "Futuresight Analytics",
+      "publisher": {
+        "@id": "https://futuresightanalytics.eu/#organization"
+      },
+      "inLanguage": "en-IE"
+    }
+  ]
+}

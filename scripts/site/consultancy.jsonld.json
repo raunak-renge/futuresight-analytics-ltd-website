@@ -1,0 +1,446 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://futuresightanalytics.eu/#organization",
+      "name": "Futuresight Analytics Limited",
+      "alternateName": "Futuresight Analytics Consulting",
+      "url": "https://futuresightanalytics.eu/",
+      "logo": "https://futuresightanalytics.eu/assets/img/futuresight-logo.png",
+      "email": "solutions@futuresightanalytics.eu",
+      "telephone": "+353899776644",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "IE"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Ireland"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Place",
+          "name": "Europe"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "Canada"
+        },
+        {
+          "@type": "Place",
+          "name": "Middle East"
+        },
+        {
+          "@type": "Place",
+          "name": "Worldwide"
+        }
+      ],
+      "availableLanguage": "English",
+      "priceRange": "€€€",
+      "sameAs": [
+        "https://www.linkedin.com/company/105539261/"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Data & AI consulting services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Data Strategy Consulting",
+              "url": "https://futuresightanalytics.eu/services/data-strategy-consulting-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Business Intelligence Consulting",
+              "url": "https://futuresightanalytics.eu/services/business-intelligence-consulting-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Data Warehousing Consulting",
+              "url": "https://futuresightanalytics.eu/services/data-warehousing-consulting-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "ETL / ELT Consulting",
+              "url": "https://futuresightanalytics.eu/services/etl-elt-consulting-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Machine Learning & AI Consulting",
+              "url": "https://futuresightanalytics.eu/services/machine-learning-ai-consulting-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "MLOps & AI Engineering",
+              "url": "https://futuresightanalytics.eu/services/mlops-ai-engineering-consulting.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Generative AI & LLM Consulting",
+              "url": "https://futuresightanalytics.eu/services/generative-ai-llm-consulting.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Predictive Analytics",
+              "url": "https://futuresightanalytics.eu/services/predictive-analytics-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Cloud Data Migration",
+              "url": "https://futuresightanalytics.eu/services/cloud-data-migration-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Data Governance",
+              "url": "https://futuresightanalytics.eu/services/data-governance-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Real-Time Analytics",
+              "url": "https://futuresightanalytics.eu/services/real-time-analytics-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Snowflake Consulting",
+              "url": "https://futuresightanalytics.eu/solutions/snowflake-consulting-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Databricks Consulting",
+              "url": "https://futuresightanalytics.eu/solutions/databricks-consulting-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Power BI Consulting",
+              "url": "https://futuresightanalytics.eu/solutions/power-bi-consulting-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Tableau Consulting",
+              "url": "https://futuresightanalytics.eu/solutions/tableau-consulting-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Informatica IICS Consulting",
+              "url": "https://futuresightanalytics.eu/solutions/informatica-iics-consulting-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "dbt Consulting",
+              "url": "https://futuresightanalytics.eu/solutions/dbt-data-transformation-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Apache Airflow Consulting",
+              "url": "https://futuresightanalytics.eu/solutions/apache-airflow-consulting-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "AWS Redshift Consulting",
+              "url": "https://futuresightanalytics.eu/solutions/aws-redshift-consulting-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Azure Synapse & Fabric Consulting",
+              "url": "https://futuresightanalytics.eu/solutions/azure-synapse-consulting-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Big Data Analytics",
+              "url": "https://futuresightanalytics.eu/solutions/big-data-analytics-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Data Science Consulting",
+              "url": "https://futuresightanalytics.eu/solutions/data-science-consulting-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Data Visualisation",
+              "url": "https://futuresightanalytics.eu/solutions/data-visualization-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Data Analytics Consulting Dublin",
+              "url": "https://futuresightanalytics.eu/solutions/data-analytics-consulting-dublin.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Financial Services Analytics",
+              "url": "https://futuresightanalytics.eu/industries/financial-services-data-analytics-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Healthcare & Life Sciences Analytics",
+              "url": "https://futuresightanalytics.eu/industries/healthcare-data-analytics-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Retail & E-commerce Analytics",
+              "url": "https://futuresightanalytics.eu/industries/retail-analytics-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Manufacturing Analytics",
+              "url": "https://futuresightanalytics.eu/industries/manufacturing-analytics-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Technology & SaaS Analytics",
+              "url": "https://futuresightanalytics.eu/industries/technology-saas-analytics-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Data Analytics Cork",
+              "url": "https://futuresightanalytics.eu/locations/data-analytics-cork-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Data Consultants Galway",
+              "url": "https://futuresightanalytics.eu/locations/data-consultants-galway-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "BI Consultants Limerick",
+              "url": "https://futuresightanalytics.eu/locations/bi-consultants-limerick-ireland.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Remote Data Consultants Worldwide",
+              "url": "https://futuresightanalytics.eu/locations/remote-data-engineering-consultants.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Data Engineering Consultants UK",
+              "url": "https://futuresightanalytics.eu/locations/data-engineering-consultants-uk.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Data & AI Consulting Europe",
+              "url": "https://futuresightanalytics.eu/locations/data-analytics-consulting-europe.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Data Engineering Consultants USA & Canada",
+              "url": "https://futuresightanalytics.eu/locations/data-engineering-consultants-usa.html"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://futuresightanalytics.eu/consultancy/#webpage",
+      "url": "https://futuresightanalytics.eu/consultancy/",
+      "name": "Remote Data & AI Consulting Worldwide | Futuresight",
+      "isPartOf": {
+        "@id": "https://futuresightanalytics.eu/#website"
+      },
+      "about": {
+        "@id": "https://futuresightanalytics.eu/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://futuresightanalytics.eu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Consultancy",
+          "item": "https://futuresightanalytics.eu/consultancy/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When is Futuresight Analytics not the right fit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We are a small, senior team, so we are not the right choice for programmes that need 20 or more people for several years, or for strategy work that nobody intends to build. We are a good fit for defined data engineering, BI and machine learning work where you want experienced people doing the hands-on work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Futuresight Analytics Consulting do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Futuresight Analytics Consulting designs and builds data platforms and analytics for organisations in Ireland, the UK, Europe and North America: data strategy, data warehousing, ETL/ELT pipelines, Power BI and Tableau reporting, data governance and machine learning. We deliver fixed-scope projects or embed senior consultants in your team."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we hire you on a contract or day-rate basis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Besides fixed-price projects, we provide senior data engineers, BI developers and ML specialists on a contract or day-rate basis, usually starting within one to three weeks. Our recruitment team can also source permanent hires."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How quickly can a project start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "After a free 30-minute call we send a written proposal within a few working days. Most projects start within two to three weeks of agreement, and contract consultants can often start sooner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which technologies do you specialise in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Informatica IICS and PowerCenter, Snowflake, AWS Redshift, Azure Synapse and Fabric, Databricks, dbt, Apache Airflow, SQL Server, Teradata, Oracle, Tableau, Power BI, Grafana, Python machine learning with scikit-learn, TensorFlow and PyTorch, and generative AI on Azure OpenAI, Amazon Bedrock and Snowflake Cortex."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are your clients based?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We are registered in Ireland and work with clients worldwide: Ireland, the UK, continental Europe, the United States and Canada, the Middle East and beyond. Delivery is mostly remote, with on-site workshops at key milestones when they add value."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you work with clients outside Europe, for example in the US?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Our Irish working day overlaps with US East Coast mornings, which we use for stand-ups, reviews and workshops, and engineering continues while your team is offline. For Central, West Coast and Asia-Pacific teams we agree fixed overlap hours at the start of the engagement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do contracts and invoicing work for international clients?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We contract as an Irish limited company and are happy to work under your master services agreement, statement of work and NDA. Payment terms and currency are agreed in the proposal, and EU business customers are normally invoiced under the VAT reverse-charge rules."
+          }
+        }
+      ]
+    }
+  ]
+}

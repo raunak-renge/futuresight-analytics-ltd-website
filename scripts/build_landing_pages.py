@@ -107,7 +107,7 @@ def jsonld(p):
             "@type": "BreadcrumbList",
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
-                {"@type": "ListItem", "position": 2, "name": "Consultancy", "item": f"{SITE}/consultancy/"},
+                {"@type": "ListItem", "position": 2, "name": parent(p)[0], "item": f"{SITE}/{parent(p)[1]}"},
                 {"@type": "ListItem", "position": 3, "name": p["name"], "item": url(p["path"])},
             ],
         },
@@ -119,174 +119,106 @@ def jsonld(p):
             ],
         },
     ]
-    return json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
+    return {"@context": "https://schema.org", "@graph": graph}
+
+
+def parent(p):
+    return ("Industries", "industries/") if p["group"] == "Industries" else ("Consultancy", "consultancy/")
 
 
 def render(p):
+    from site_kit import (ARROW, EMAIL_SOLUTIONS, breadcrumb_html, consult_form, contact_points, cta_band,
+                          faq_html, footer, head, header, icon)
     deliver = "".join(f"<li>{e(d)}</li>" for d in p["deliver"])
+    eng_icons = ["doc", "user", "users"]
     engagements = "".join(
-        f'<div class="service-card"><h3>{e(t)}</h3><p>{d}</p></div>' for t, d in ENGAGEMENTS
+        f'<div class="card" data-reveal style="--d:{i * 0.05:.2f}s"><span class="card-icon">{icon(eng_icons[i])}</span><h3>{e(t)}</h3><p>{d}</p></div>'
+        for i, (t, d) in enumerate(ENGAGEMENTS)
     )
-    faqs = "".join(
-        f'<div class="value-item"><h3>{e(q)}</h3><p>{e(a)}</p></div>'
-        for q, a in p["faqs"] + SHARED_FAQS
-    )
-    related = "".join(
-        f'<li><a href="../{r}">{e(BY_PATH[r]["name"])}</a></li>' for r in p["related"]
-    )
-    og_img = f"{SITE}/assets/img/futuresight-logo.png"
-    return f"""<!DOCTYPE html>
-<html lang="en-IE">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{e(p["title"])}</title>
-    <meta name="description" content="{e(p["description"])}">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-    <link rel="canonical" href="{url(p["path"])}">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Futuresight Analytics">
-    <meta property="og:locale" content="en_IE">
-    <meta property="og:url" content="{url(p["path"])}">
-    <meta property="og:title" content="{e(p["title"])}">
-    <meta property="og:description" content="{e(p["description"])}">
-    <meta property="og:image" content="{og_img}">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="{e(p["title"])}">
-    <meta name="twitter:description" content="{e(p["description"])}">
-    <meta name="theme-color" content="#0A2540">
-    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/favicon-180.png">
-    <link rel="icon" type="image/x-icon" href="../assets/img/favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=20261216e">
-    <link rel="stylesheet" href="../assets/css/theme.css?v=20261216e">
-    <style>
-        .lp-breadcrumb {{ display: block; padding: 0; background: none; box-shadow: none; position: static; font-size: .9rem; margin-bottom: 1rem; opacity: .85; }}
-        .lp-breadcrumb a {{ color: inherit; }}
-        .lp-answer {{ max-width: 820px; margin: 0 auto; font-size: 1.15rem; line-height: 1.8; }}
-        .lp-related {{ list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; justify-content: center; }}
-        .lp-faq {{ display: grid; gap: 1.5rem; }}
-        .lp-faq h3 {{ font-size: 1.15rem; margin-bottom: .5rem; }}
-    </style>
-    <script type="application/ld+json">
-{jsonld(p)}
-    </script>
-</head>
-<body id="top">
-    <div class="scroll-progress"></div>
-    <header>
-        <nav class="primary-nav" aria-label="Main navigation">
-            <a class="logo" href="../">
-                <img src="../assets/img/futuresight-logo-dark-128.png" alt="Futuresight Analytics logo" class="logo-mark" width="40" height="40">
-                <span>Futuresight Analytics</span>
-            </a>
-            <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation" onclick="toggleMenu()">☰</button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="../consultancy/">Consultancy</a></li>
-                <li><a href="../consultancy/#expertise">All Services</a></li>
-                <li><a href="../recruitment/">Hire Data Talent</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-    <div class="hero">
-        <div class="hero-content">
-            <nav class="lp-breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="../consultancy/">Consultancy</a> › {e(p["name"])}</nav>
-            <span class="hero-badge"><span class="dot"></span><strong>{e(p["group"])}</strong> · Fixed-scope projects or contract consultants</span>
+    related = "".join(f'<li><a href="/{r}">{e(BY_PATH[r]["name"])}</a></li>' for r in p["related"])
+    related += '<li><a href="/case-studies/">Case studies</a></li><li><a href="/consultancy/#projects">Typical projects</a></li>'
+    crumbs = [("Home", ""), parent(p), (p["name"], p["path"])]
+    active = "industries" if p["group"] == "Industries" else "consultancy"
+    body = f"""
+    <main id="main">
+    <section class="hero hero--page hero--compact">
+        <div class="container">
+            {breadcrumb_html(crumbs)}
+            <span class="status-pill"><i></i>{e(p["group"])} · Fixed-scope projects or contract consultants</span>
             <h1>{e(p["h1"])}</h1>
-            <h2>{e(p["lead"])}</h2>
-            <div class="cta-buttons">
-                <a href="#contact" class="btn btn-primary">Book a free 30-minute call</a>
-                <a href="../recruitment/" class="btn btn-secondary">Hire a contractor</a>
+            <p class="lead">{e(p["lead"])}</p>
+            <div class="btn-row"><a class="btn btn--primary" href="#contact">Book a free 30-minute call {ARROW}</a><a class="btn btn--ghost" href="/recruitment/">Hire a contractor</a></div>
+        </div>
+    </section>
+
+    <section class="section" id="overview">
+        <div class="container split">
+            <div data-reveal>
+                <span class="eyebrow">Overview</span>
+                <h2 style="font-size:clamp(1.6rem,2.8vw,2.3rem)">{e(p["what_q"])}</h2>
+            </div>
+            <div class="prose" data-reveal style="--d:.06s">
+                <p class="lead lp-intro">{e(p["what_a"])}</p>
+                <p><strong>Futuresight Analytics</strong> is an Ireland-registered data and AI consultancy and specialist recruiter, delivering remotely to clients worldwide. We have been in business for six years, and our consultants each bring 12+ years of hands-on experience.</p>
             </div>
         </div>
-    </div>
-
-    <section id="overview">
-        <h2>{e(p["what_q"])}</h2>
-        <p class="lp-answer">{e(p["what_a"])}</p>
-        <p class="lp-answer" style="margin-top:1rem;"><strong>Futuresight Analytics</strong> is an Ireland-registered data and AI consultancy and specialist recruiter, delivering remotely to clients worldwide. We have been in business for six years, and our consultants bring 12+ years of enterprise experience in Snowflake, Informatica, SQL Server, Teradata, Tableau, Power BI and machine learning. Our AI work is led by a PhD-qualified machine learning researcher.</p>
     </section>
 
-    <section id="what-we-deliver">
-        <h2>What Our {e(p["name"])} Service Includes</h2>
-        <div class="services-grid"><div class="service-card" style="grid-column:1/-1;"><ul>{deliver}</ul></div></div>
-    </section>
-
-    <section id="engagement">
-        <h2>How You Can Work With Us</h2>
-        <div class="services-grid">{engagements}</div>
-    </section>
-
-    <section id="process">
-        <h2>How an Engagement Runs</h2>
-        <div class="process-steps">
-            <div class="step"><div class="step-number">1</div><h3>Discover</h3><p>A free 30-minute call, then short workshops to understand your goals, data and constraints.</p></div>
-            <div class="step"><div class="step-number">2</div><h3>Design</h3><p>A written proposal with architecture, scope, timeline and a fixed price or day rate.</p></div>
-            <div class="step"><div class="step-number">3</div><h3>Build</h3><p>Delivery in 2 to 3 week sprints with working increments you can review.</p></div>
-            <div class="step"><div class="step-number">4</div><h3>Hand over</h3><p>Documentation, training and optional ongoing support so your team owns the result.</p></div>
+    <section class="section section--mist" id="what-we-deliver">
+        <div class="container">
+            <div class="section-head" data-reveal><span class="eyebrow">Scope</span><h2>What our {e(p["name"])} service includes</h2></div>
+            <ul class="lp-deliver" data-reveal>{deliver}</ul>
         </div>
     </section>
 
-    <section id="faq">
-        <h2>{e(p["name"])}: Frequently Asked Questions</h2>
-        <div class="lp-faq">{faqs}</div>
+    <section class="section" id="engagement">
+        <div class="container">
+            <div class="section-head" data-reveal><span class="eyebrow">Engagement models</span><h2>How you can work with us</h2></div>
+            <div class="grid grid-3">{engagements}</div>
+        </div>
     </section>
 
-    <section id="related">
-        <h2>Related Services</h2>
-        <ul class="lp-related">{related}<li><a href="../consultancy/#case-studies">Selected client work</a></li><li><a href="../consultancy/#projects">Typical projects</a></li></ul>
+    <section class="section section--dark" id="process">
+        <div class="container">
+            <div class="section-head" data-reveal><span class="eyebrow">Process</span><h2>How an engagement runs</h2></div>
+            <ol class="steps" style="--n:4" data-reveal>
+                <li><h3>Discover</h3><p>A free 30-minute call, then short workshops to understand your goals, data and constraints.</p></li>
+                <li><h3>Design</h3><p>A written proposal with architecture, scope, timeline and a fixed price or day rate.</p></li>
+                <li><h3>Build</h3><p>Delivery in 2 to 3 week sprints with working increments you can review.</p></li>
+                <li><h3>Hand over</h3><p>Documentation, training and optional ongoing support so your team owns the result.</p></li>
+            </ol>
+        </div>
     </section>
 
-    <section id="contact">
-        <h2>Discuss Your {e(p["name"])} Project</h2>
-        <p class="contact-phone">Tell us what you need: a project, a contractor or a permanent hire. Call or WhatsApp <a href="tel:+353899776644">+353 89 977 6644</a>, email <a href="mailto:solutions@futuresightanalytics.eu">solutions@futuresightanalytics.eu</a>, or use the form.</p>
-        <div class="form-success" id="form-success">✓ Thank you! We'll reply within one working day.</div>
-        <div class="form-error" id="form-error">⚠️ Please review the form and try again.</div>
-        <form class="contact-form" id="contact-form" action="https://formspree.io/f/mdkrqyja" method="POST">
-            <input type="hidden" name="segment" value="{e(p["name"])}">
-            <input type="hidden" name="_subject" value="Website enquiry: {e(p["name"])}">
-            <div class="form-group"><label for="name">Your Name *</label><input type="text" id="name" name="name" required minlength="2" autocomplete="name"></div>
-            <div class="form-group"><label for="email">Work Email *</label><input type="email" id="email" name="email" required autocomplete="email"></div>
-            <div class="form-group"><label for="company">Company</label><input type="text" id="company" name="company" autocomplete="organization"></div>
-            <div class="form-group"><label for="engagement">What are you looking for?</label>
-                <select id="engagement" name="engagement">
-                    <option>Fixed-scope project</option>
-                    <option>Contract / day-rate consultant</option>
-                    <option>Permanent or contract hire (recruitment)</option>
-                    <option>Not sure yet</option>
-                </select></div>
-            <div class="form-group"><label for="message">Project details *</label><textarea id="message" name="message" required minlength="10" placeholder="Goals, tech stack, timeline and budget range"></textarea></div>
-            <button type="submit" class="submit-btn" id="submit-btn">Send enquiry</button>
-        </form>
+    <section class="section" id="faq">
+        <div class="container container--narrow">
+            <div class="section-head" data-reveal><span class="eyebrow">FAQ</span><h2>{e(p["name"])}: frequently asked questions</h2></div>
+            {faq_html(p["faqs"] + SHARED_FAQS)}
+        </div>
+    </section>
+
+    <section class="section section--mist section--tight" id="related">
+        <div class="container">
+            <div class="section-head" style="margin-bottom:1.5rem"><span class="eyebrow">Related</span><h2 style="font-size:1.6rem">Related services</h2></div>
+            <ul class="lp-related">{related}</ul>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="container contact-grid">
+            <div data-reveal>
+                <span class="eyebrow">Contact</span>
+                <h2>Discuss your {e(p["name"])} project</h2>
+                <p class="lead" style="margin-top:1rem">Tell us what you need: a project, a contractor or a permanent hire. We reply within one working day.</p>
+                {contact_points(EMAIL_SOLUTIONS)}
+                <p style="margin-top:1.5rem"><a class="link-arrow" href="/contact/#book">Or book a 30-minute strategy call</a></p>
+            </div>
+            <div class="form-card" data-reveal style="--d:.08s"><h3>Start a project</h3><p>Everything you send is confidential.</p>{consult_form("contact-form", p["path"], segment=p["name"], subject="Website enquiry: " + p["name"])}</div>
+        </div>
     </section>
     </main>
-
-    <footer>
-        <div class="footer-content">
-            <div class="footer-section">
-                <img src="../assets/img/futuresight-logo-dark-128.png" alt="Futuresight Analytics logo" class="footer-logo-mark" width="48" height="48" loading="lazy">
-                <h4>Futuresight Analytics Limited</h4>
-                <p>Data &amp; AI consultancy and recruitment serving clients worldwide. Registered in Ireland, company no. 698820.</p>
-                <a href="../consultancy/">Consultancy</a>
-                <a href="../recruitment/">Recruitment</a>
-                <a href="mailto:solutions@futuresightanalytics.eu">solutions@futuresightanalytics.eu</a>
-                <a href="https://www.linkedin.com/company/105539261/" target="_blank" rel="noopener">LinkedIn</a>
-                <a href="tel:+353899776644">+353 89 977 6644</a>
-            </div>
-            {footer_links()}
-        </div>
-        <div class="footer-bottom"><p>&copy; {date.today().year} Futuresight Analytics Limited. All rights reserved.</p></div>
-    </footer>
-    <button class="back-to-top" aria-label="Back to top">↑</button>
-    <script src="../assets/js/main.js?v=20261216e"></script>
-</body>
-</html>
 """
+    return head(title=p["title"], description=p["description"], path=p["path"], jsonld=jsonld(p)) + header(active) + body + footer()
 
 
 def sitemap():

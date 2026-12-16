@@ -1,0 +1,93 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EmploymentAgency",
+      "@id": "https://futuresightanalytics.eu/recruitment/#agency",
+      "sameAs": [
+        "https://www.linkedin.com/company/105539261/"
+      ],
+      "name": "Futuresight Analytics Recruitment",
+      "parentOrganization": {
+        "@id": "https://futuresightanalytics.eu/#organization"
+      },
+      "url": "https://futuresightanalytics.eu/recruitment/",
+      "logo": "https://futuresightanalytics.eu/assets/img/futuresight-logo.png",
+      "email": "talent@futuresightanalytics.eu",
+      "telephone": "+353899776644",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "IE"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Ireland"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Place",
+          "name": "European Union"
+        }
+      ],
+      "description": "Specialist recruitment for contract and permanent data engineering, analytics, BI and AI roles, with candidates screened by senior data practitioners."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://futuresightanalytics.eu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Recruitment",
+          "item": "https://futuresightanalytics.eu/recruitment/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What data roles does Futuresight Analytics recruit for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We recruit data engineers, analytics engineers, BI developers (Power BI, Tableau, Looker), data scientists, machine learning and MLOps engineers, data architects and data leaders such as Heads of Analytics, for contract, contract-to-hire and permanent roles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How fast can you send a shortlist?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For priority roles we aim to send a screened shortlist within 72 hours of a 45-minute role calibration call. Each candidate comes with technical screening notes, availability and rate or salary expectations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who screens the candidates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Candidates are technically screened by senior data practitioners who have delivered enterprise data and AI programmes, not by generalist recruiters. That means fewer interviews for you and a better technical fit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you supply contractors for short-term data projects?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We maintain a bench of vetted contractors for Snowflake, Databricks, Informatica, dbt, Power BI and AI work, and can also deliver the project ourselves through our consultancy team."
+          }
+        }
+      ]
+    }
+  ]
+}

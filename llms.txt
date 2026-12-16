@@ -12,7 +12,11 @@
 
 - [Home](https://futuresightanalytics.eu/): overview of consultancy and recruitment
 - [Data & AI Consultancy](https://futuresightanalytics.eu/consultancy/): services, case studies, technology stack, FAQs
-- [Data & AI Recruitment](https://futuresightanalytics.eu/recruitment/): contract and permanent data hiring, FAQs
+- [Data & AI Recruitment](https://futuresightanalytics.eu/recruitment/): permanent, contract, contract-to-hire and leadership hiring for data and AI roles; employer briefs and candidate registration; FAQs
+- [Industries](https://futuresightanalytics.eu/industries/): financial services, healthcare, retail, manufacturing, technology and media
+- [Case Studies](https://futuresightanalytics.eu/case-studies/): anonymised client work with outcomes
+- [About](https://futuresightanalytics.eu/about/): company facts, people and principles
+- [Contact](https://futuresightanalytics.eu/contact/): project enquiries, recruitment briefs, candidate registration and strategy-call booking
 
 ## Consulting services
 
