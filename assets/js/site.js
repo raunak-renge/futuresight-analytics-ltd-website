@@ -531,10 +531,10 @@
             if (closed) return;
             if (hovering || !floating.classList.contains('is-visible')) { timer = setTimeout(next, 1500); return; }
             idx = (idx + 1) % NUDGES.length;
-            if (reduceMotion) { setMsg(idx); timer = setTimeout(next, 7000); return; }
+            if (reduceMotion) { setMsg(idx); timer = setTimeout(next, 4000); return; }
             nudge.classList.add('is-typing');
             setTimeout(function () { setMsg(idx); nudge.classList.remove('is-typing'); }, 900);
-            timer = setTimeout(next, 7000);
+            timer = setTimeout(next, 4000);
         }
         function open() {
             if (started || closed) return;
@@ -542,7 +542,7 @@
             setMsg(0);
             nudge.classList.add('is-open');
             waBtn.classList.add('has-unread');
-            timer = setTimeout(next, 7000);
+            timer = setTimeout(next, 4000);
         }
         function close() {
             closed = true;
@@ -559,7 +559,7 @@
         nudge.addEventListener('mouseleave', function () { hovering = false; });
         /* Open a few seconds after the contact buttons first appear. */
         var watch = setInterval(function () {
-            if (floating.classList.contains('is-visible')) { clearInterval(watch); setTimeout(open, 2500); }
-        }, 500);
+            if (floating.classList.contains('is-visible')) { clearInterval(watch); setTimeout(open, 1500); }
+        }, 200);
     }
 })();
