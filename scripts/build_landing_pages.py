@@ -159,7 +159,7 @@ def render(p):
             </div>
             <div class="prose" data-reveal style="--d:.06s">
                 <p class="lead lp-intro">{e(p["what_a"])}</p>
-                <p><strong>Futuresight Analytics</strong> is an Ireland-registered data and AI consultancy and specialist recruiter, delivering remotely to clients worldwide. We have been in business for six years, and our consultants each bring 12+ years of hands-on experience.</p>
+                <p><strong>Futuresight Analytics</strong> is an Ireland-registered data and AI consultancy and specialist recruiter, delivering remotely to clients worldwide. We have been in business since 2021, and our consultants each bring 12+ years of hands-on experience.</p>
             </div>
         </div>
     </section>

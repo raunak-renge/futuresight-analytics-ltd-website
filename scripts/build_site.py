@@ -10,7 +10,7 @@ Structured data for the home, consultancy and recruitment pages lives in
 scripts/site/*.jsonld.json; FAQ text on those pages is rendered from the
 FAQPage entries there, so the visible answers always match the schema.
 
-Facts used here are the verified ones: six years in business, consultants
+Facts used here are the verified ones: in business since 2021 (5+ years), consultants
 with 12+ years' experience, 25+ projects, 15+ clients, Irish company
 no. 698820. Do not add client names, testimonials or prices.
 """
@@ -47,7 +47,7 @@ def landing(path):
 
 # ====================================================================== shared content
 STATS = [
-    ("6", "", "Years in business"),
+    ("5", "+", "Years in business"),
     ("12", "+", "Years of hands-on experience per consultant"),
     ("25", "+", "Data and AI projects delivered"),
     ("15", "+", "Clients across Europe, the UK and North America"),
@@ -814,7 +814,7 @@ def page_consultancy():
             <div class="prose" data-reveal>
                 <span class="eyebrow">Who we are</span>
                 <h2 style="margin-bottom:1.5rem">A small senior team. <span class="serif">The people who scope it, build it.</span></h2>
-                <p class="lead">Futuresight Analytics has been delivering data projects for six years. Our consultants each bring more than 12 years of experience building data platforms in financial services, technology, media and other regulated industries.</p>
+                <p class="lead">Futuresight Analytics has been delivering data projects since 2021. Our consultants each bring more than 12 years of experience building data platforms in financial services, technology, media and other regulated industries.</p>
                 <p>Most of that time has gone into the unglamorous parts that decide whether a platform works: source-to-target mappings, incremental loads, data quality checks, performance tuning and reconciliation with finance. Our machine learning work is grounded in published research, and every engagement ends with documentation and training for the people who will own the result.</p>
                 <div class="badge-row" style="margin-top:1.5rem"><span class="badge">Irish company no. 698820</span><span class="badge">Written quote first</span><span class="badge">Work in your repos &amp; cloud</span><span class="badge">Documented handover</span></div>
             </div>
@@ -1256,11 +1256,11 @@ def page_cases():
 def page_about():
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "AboutPage", "@id": f"{SITE}/about/#webpage", "url": f"{SITE}/about/", "name": "About Futuresight Analytics",
-         "description": "Futuresight Analytics Limited is an Irish data and AI consultancy and specialist recruiter, in business for six years, with senior consultants who each bring 12+ years of experience.",
+         "description": "Futuresight Analytics Limited is an Irish data and AI consultancy and specialist recruiter, in business since 2021, with senior consultants who each bring 12+ years of experience.",
          "inLanguage": "en-IE", "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": ORG_ID}, "mainEntity": {"@id": ORG_ID}, "dateModified": TODAY},
         breadcrumb_ld([("Home", ""), ("About", "about/")]),
     ]}
-    facts = [("Legal name", "Futuresight Analytics Limited"), ("Registered", "Ireland, company no. 698820"), ("In business", "Six years"),
+    facts = [("Legal name", "Futuresight Analytics Limited"), ("Registered", "Ireland, company no. 698820"), ("In business", "Since 2021"),
              ("What we do", "Data & AI consultancy and specialist recruitment"), ("Where we work", "Ireland, the UK, Europe, North America and remotely worldwide"),
              ("Consulting enquiries", f'<a href="mailto:{EMAIL_SOLUTIONS}">{EMAIL_SOLUTIONS}</a>'), ("Recruitment", f'<a href="mailto:{EMAIL_TALENT}">{EMAIL_TALENT}</a>')]
     facts_html = "".join(f'<div class="role-row" style="grid-template-columns:minmax(150px,.6fr) 1.4fr;padding:1rem 1.4rem"><h3 style="font-size:.85rem;font-family:var(--mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)">{k}</h3><p style="color:var(--ink)">{v}</p></div>' for k, v in facts)
@@ -1276,7 +1276,7 @@ def page_about():
             {breadcrumb_html([("Home", ""), ("About", "about/")])}
             <span class="eyebrow">About us</span>
             <h1>A senior data &amp; AI team, <span class="serif">registered in Ireland</span></h1>
-            <p class="lead">Futuresight Analytics Limited is a data and AI consultancy and specialist recruitment firm. For six years we have built data platforms, reporting and AI for organisations in Europe, the UK and North America, and helped them hire the people to run them.</p>
+            <p class="lead">Futuresight Analytics Limited is a data and AI consultancy and specialist recruitment firm. Since 2021 we have built data platforms, reporting and AI for organisations in Europe, the UK and North America, and helped them hire the people to run them.</p>
             {stats_html()}
         </div>
     </section>
@@ -1316,7 +1316,7 @@ def page_about():
     </main>
 """
     html = head(title="About Futuresight Analytics | Irish Data & AI Consultancy",
-                description="Futuresight Analytics Limited (Irish company no. 698820): a senior data and AI consultancy and specialist recruiter, in business for six years, serving Europe, the UK and North America.",
+                description="Futuresight Analytics Limited (Irish company no. 698820): a senior data and AI consultancy and specialist recruiter, in business since 2021, serving Europe, the UK and North America.",
                 path="about/", jsonld=ld) + header("about") + body + footer()
     write("about/index.html", html)
 
