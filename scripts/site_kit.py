@@ -16,7 +16,7 @@ from landing_pages_data import PAGES  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://futuresightanalytics.eu"
 ORG_ID = f"{SITE}/#organization"
-ASSET_V = "20261217m"
+ASSET_V = "20261217p"
 YEAR = date.today().year
 TODAY = date.today().isoformat()
 
@@ -241,8 +241,8 @@ def footer(third=("Book a call", "/contact/#book", "calendar"), emails=None):
     </footer>
 
     <div class="floating-cta" aria-label="Quick contact actions">
-        <a href="tel:{PHONE}" class="floating-btn call" aria-label="Call us" data-label="Call us">{icon("phone", 22)}</a>
         <a href="{WHATSAPP}" class="floating-btn whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" data-label="WhatsApp">{icon("whatsapp", 23)}</a>
+        <a href="tel:{PHONE}" class="floating-btn call" aria-label="Call us" data-label="Call us">{icon("phone", 22)}</a>
         <a href="{third[1]}" class="floating-btn calendly" aria-label="{third[0]}" data-label="{third[0]}">{icon(third[2], 22)}</a>
     </div>
     <button class="back-to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>

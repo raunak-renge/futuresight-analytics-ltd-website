@@ -997,3 +997,29 @@ a.card:hover, .card--hover:hover { border-color: rgba(34, 211, 238, 0.4); backgr
 .cv-promo small { color: var(--ink-3); }
 @media (max-width: 900px) { .cv-tool { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .cv-kw { grid-template-columns: 1fr; } .cv-score { flex-direction: column; align-items: flex-start; } }
+
+/* ---------- 31. WhatsApp nudge bubble ---------- */
+.wa-nudge {
+    position: absolute; right: 0; bottom: calc(100% + 14px); width: min(264px, calc(100vw - 2.5rem));
+    border-radius: 18px 18px 8px 18px; background: rgba(7, 14, 31, 0.96); border: 1px solid rgba(37, 211, 102, 0.28);
+    box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.85), 0 0 26px -10px rgba(37, 211, 102, 0.45);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    opacity: 0; transform: translateY(10px) scale(0.97); transform-origin: bottom right; pointer-events: none;
+    transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.wa-nudge.is-open { opacity: 1; transform: none; pointer-events: auto; }
+.wa-nudge-link { display: block; padding: 14px 32px 14px 14px; color: var(--on-dark); text-decoration: none; }
+.wa-nudge-who { display: flex; align-items: center; gap: 0.45rem; font-size: 11px; font-weight: 600; line-height: 1.5; color: var(--on-dark-muted, rgba(226, 232, 240, 0.62)); margin-bottom: 4px; }
+.wa-nudge-who i { width: 6px; height: 6px; border-radius: 50%; background: #25d366; box-shadow: 0 0 8px rgba(37, 211, 102, 0.8); }
+.wa-nudge-msg { display: block; font-size: 14px; font-weight: 500; line-height: 1.375; color: #fff; min-height: 2.8em; transition: opacity 0.25s; }
+.wa-nudge-typing { display: none; gap: 4px; height: 2.8em; align-items: center; }
+.wa-nudge-typing b { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); animation: wa-dot 1s ease-in-out infinite; }
+.wa-nudge-typing b:nth-child(2) { animation-delay: 0.15s; }
+.wa-nudge-typing b:nth-child(3) { animation-delay: 0.3s; }
+@keyframes wa-dot { 0%, 60%, 100% { transform: none; opacity: 0.45; } 30% { transform: translateY(-4px); opacity: 1; } }
+.wa-nudge.is-typing .wa-nudge-msg { display: none; }
+.wa-nudge.is-typing .wa-nudge-typing { display: flex; }
+.wa-nudge-link:hover .wa-nudge-msg { color: #4ade80; }
+.wa-nudge-close { position: absolute; top: 8px; right: 6px; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; cursor: pointer; color: rgba(226, 232, 240, 0.6); background: none; border: 0; }
+.wa-nudge-close:hover, .wa-nudge-close:focus-visible { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.floating-btn.whatsapp.has-unread::before { content: "1"; width: 18px; height: 18px; top: -7px; right: -7px; display: grid; place-items: center; font: 700 0.66rem/1 var(--font); color: #fff; background: #ef4444; border-color: var(--navy-950); animation: none; }

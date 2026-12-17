@@ -484,4 +484,82 @@
         } else loadCal();
         if (location.hash === '#schedule-call') loadCal();
     }
+
+    /* ---------- WhatsApp nudge: short page-specific messages beside the WhatsApp button ---------- */
+    var waBtn = $('.floating-btn.whatsapp');
+    var NUDGE_KEY = 'fs-wa-nudge-closed';
+    var nudgeClosed = false;
+    try { nudgeClosed = sessionStorage.getItem(NUDGE_KEY) === '1'; } catch (e) {}
+    if (floating && waBtn && !nudgeClosed) {
+        var path = location.pathname;
+        var NUDGES = /^\/recruitment/.test(path) ? [
+            ['Hi there 👋 Hiring data or AI talent?', 'Hi Futuresight, I am hiring for a data / AI role.'],
+            ['Need a data engineer, BI developer or data scientist? Tell us the role.', 'Hi Futuresight, I would like to discuss a role I am hiring for.'],
+            ['Need a contractor to start soon? Message us here.', 'Hi Futuresight, I am looking for a data contractor.'],
+            ['Looking for your next data or AI role? Say hello.', 'Hi Futuresight, I am looking for a data / AI role.'],
+            ['Want a second opinion on your CV? Send it over.', 'Hi Futuresight, could you review my CV?']
+        ] : /^\/(consultancy|services|solutions|industries|locations)/.test(path) ? [
+            ['Hi there 👋 Have a data or AI project in mind?', 'Hi Futuresight, I have a data / AI project to discuss.'],
+            ['Want dashboards your team actually trusts?', 'Hi Futuresight, I would like help with our reporting and dashboards.'],
+            ['Moving to Fabric, Databricks or Snowflake? Let’s talk it through.', 'Hi Futuresight, I would like to discuss a data platform project.'],
+            ['Want AI to take repetitive work off your team?', 'Hi Futuresight, I would like to explore an AI use case.'],
+            ['Pipelines breaking or running slow? Tell us what is going on.', 'Hi Futuresight, I need help with our data pipelines.']
+        ] : [
+            ['Hi there 👋 How can we help with your data today?', 'Hi Futuresight, I would like to know more about your services.'],
+            ['Need a data or AI project delivered? Let’s talk.', 'Hi Futuresight, I have a data / AI project to discuss.'],
+            ['Hiring data talent? We can send you a shortlist.', 'Hi Futuresight, I am hiring for a data / AI role.'],
+            ['Looking for a data or AI role? Say hello.', 'Hi Futuresight, I am looking for a data / AI role.'],
+            ['Questions about what we do? Ask us on WhatsApp.', 'Hi Futuresight, I have a question.']
+        ];
+        var base = waBtn.getAttribute('href');
+        var nudge = document.createElement('div');
+        nudge.className = 'wa-nudge';
+        nudge.setAttribute('aria-live', 'polite');
+        nudge.innerHTML = '<a class="wa-nudge-link" target="_blank" rel="noopener noreferrer">' +
+            '<span class="wa-nudge-who"><i aria-hidden="true"></i>Futuresight Analytics</span>' +
+            '<span class="wa-nudge-msg"></span><span class="wa-nudge-typing" aria-hidden="true"><b></b><b></b><b></b></span></a>' +
+            '<button class="wa-nudge-close" type="button" aria-label="Dismiss message">' +
+            '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+        floating.insertBefore(nudge, floating.firstChild);
+        var link = $('.wa-nudge-link', nudge), msg = $('.wa-nudge-msg', nudge);
+        var idx = 0, timer = null, started = false, hovering = false, closed = false;
+        function setMsg(i) {
+            msg.textContent = NUDGES[i][0];
+            link.href = base + (base.indexOf('?') < 0 ? '?' : '&') + 'text=' + encodeURIComponent(NUDGES[i][1]);
+        }
+        function next() {
+            if (closed) return;
+            if (hovering || !floating.classList.contains('is-visible')) { timer = setTimeout(next, 1500); return; }
+            idx = (idx + 1) % NUDGES.length;
+            if (reduceMotion) { setMsg(idx); timer = setTimeout(next, 7000); return; }
+            nudge.classList.add('is-typing');
+            setTimeout(function () { setMsg(idx); nudge.classList.remove('is-typing'); }, 900);
+            timer = setTimeout(next, 7000);
+        }
+        function open() {
+            if (started || closed) return;
+            started = true;
+            setMsg(0);
+            nudge.classList.add('is-open');
+            waBtn.classList.add('has-unread');
+            timer = setTimeout(next, 7000);
+        }
+        function close() {
+            closed = true;
+            clearTimeout(timer);
+            nudge.classList.remove('is-open');
+            waBtn.classList.remove('has-unread');
+            try { sessionStorage.setItem(NUDGE_KEY, '1'); } catch (e) {}
+            setTimeout(function () { nudge.remove(); }, 400);
+        }
+        $('.wa-nudge-close', nudge).addEventListener('click', close);
+        link.addEventListener('click', close);
+        waBtn.addEventListener('click', close);
+        nudge.addEventListener('mouseenter', function () { hovering = true; });
+        nudge.addEventListener('mouseleave', function () { hovering = false; });
+        /* Open a few seconds after the contact buttons first appear. */
+        var watch = setInterval(function () {
+            if (floating.classList.contains('is-visible')) { clearInterval(watch); setTimeout(open, 2500); }
+        }, 500);
+    }
 })();
