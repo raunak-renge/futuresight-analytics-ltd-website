@@ -19,11 +19,6 @@
       "description": "Futuresight Analytics is an Ireland-based data and AI consultancy and specialist data recruitment firm. It delivers data warehousing, ETL/ELT, business intelligence and machine learning projects, provides contract consultants, and recruits data talent.",
       "email": "talent@futuresightanalytics.eu",
       "telephone": "+353899776644",
-      "identifier": {
-        "@type": "PropertyValue",
-        "propertyID": "Irish CRO company number",
-        "value": "698820"
-      },
       "address": {
         "@type": "PostalAddress",
         "addressCountry": "IE"

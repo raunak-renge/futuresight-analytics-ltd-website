@@ -11,8 +11,8 @@ scripts/site/*.jsonld.json; FAQ text on those pages is rendered from the
 FAQPage entries there, so the visible answers always match the schema.
 
 Facts used here are the verified ones: in business since 2021 (5+ years), consultants
-with 12+ years' experience, 25+ projects, 15+ clients, Irish company
-no. 698820. Do not add client names, testimonials or prices.
+with 12+ years' experience, 25+ projects, 15+ clients, Irish company.
+Company number is not shown on the site. Do not add client names, testimonials or prices.
 """
 import json
 import os
@@ -620,7 +620,7 @@ WHY = [
     ("doc", "A written quote before work starts", "Scope, deliverables, timeline and a fixed price or day rate, agreed before anything begins."),
     ("code", "We work in your environment", "Your repositories, your cloud accounts and your tools, so nothing is locked into our systems."),
     ("cap", "Your team can run it afterwards", "Documentation, code walkthroughs and training are part of every engagement, not an extra."),
-    ("building", "An EU-registered company", "Futuresight Analytics Limited is registered in Ireland (company no. 698820), which keeps contracts, GDPR and invoicing simple."),
+    ("building", "An EU-registered company", "Futuresight Analytics Limited is registered in Ireland, which keeps contracts, GDPR and invoicing simple."),
     ("handshake", "Straight about fit", "If we are not the right people for the work, we will say so on the first call and suggest who might be."),
 ]
 
@@ -816,7 +816,7 @@ def page_consultancy():
                 <h2 style="margin-bottom:1.5rem">A small senior team. <span class="serif">The people who scope it, build it.</span></h2>
                 <p class="lead">Futuresight Analytics has been delivering data projects since 2021. Our consultants each bring more than 12 years of experience building data platforms in financial services, technology, media and other regulated industries.</p>
                 <p>Most of that time has gone into the unglamorous parts that decide whether a platform works: source-to-target mappings, incremental loads, data quality checks, performance tuning and reconciliation with finance. Our machine learning work is grounded in published research, and every engagement ends with documentation and training for the people who will own the result.</p>
-                <div class="badge-row" style="margin-top:1.5rem"><span class="badge">Irish company no. 698820</span><span class="badge">Written quote first</span><span class="badge">Work in your repos &amp; cloud</span><span class="badge">Documented handover</span></div>
+                <div class="badge-row" style="margin-top:1.5rem"><span class="badge">Registered in Ireland</span><span class="badge">Written quote first</span><span class="badge">Work in your repos &amp; cloud</span><span class="badge">Documented handover</span></div>
             </div>
             <div class="fit" data-reveal style="--d:.08s">
                 <div class="card"><h3><span style="color:var(--green)">{icon("check", 18)}</span>A good fit if you</h3><ul class="ticks">
@@ -1260,7 +1260,7 @@ def page_about():
          "inLanguage": "en-IE", "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": ORG_ID}, "mainEntity": {"@id": ORG_ID}, "dateModified": TODAY},
         breadcrumb_ld([("Home", ""), ("About", "about/")]),
     ]}
-    facts = [("Legal name", "Futuresight Analytics Limited"), ("Registered", "Ireland, company no. 698820"), ("In business", "Since 2021"),
+    facts = [("Legal name", "Futuresight Analytics Limited"), ("Registered", "Ireland"), ("In business", "Since 2021"),
              ("What we do", "Data & AI consultancy and specialist recruitment"), ("Where we work", "Ireland, the UK, Europe, North America and remotely worldwide"),
              ("Consulting enquiries", f'<a href="mailto:{EMAIL_SOLUTIONS}">{EMAIL_SOLUTIONS}</a>'), ("Recruitment", f'<a href="mailto:{EMAIL_TALENT}">{EMAIL_TALENT}</a>')]
     facts_html = "".join(f'<div class="role-row" style="grid-template-columns:minmax(150px,.6fr) 1.4fr;padding:1rem 1.4rem"><h3 style="font-size:.85rem;font-family:var(--mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)">{k}</h3><p style="color:var(--ink)">{v}</p></div>' for k, v in facts)
@@ -1316,7 +1316,7 @@ def page_about():
     </main>
 """
     html = head(title="About Futuresight Analytics | Irish Data & AI Consultancy",
-                description="Futuresight Analytics Limited (Irish company no. 698820): a senior data and AI consultancy and specialist recruiter, in business since 2021, serving Europe, the UK and North America.",
+                description="Futuresight Analytics Limited, an Irish company: a senior data and AI consultancy and specialist recruiter, in business since 2021, serving Europe, the UK and North America.",
                 path="about/", jsonld=ld) + header("about") + body + footer()
     write("about/index.html", html)
 
@@ -1356,7 +1356,7 @@ def page_contact():
                     <li><a href="mailto:{EMAIL_TALENT}"><span class="card-icon">{icon("users", 18)}</span><span><small>Recruitment &amp; candidates</small><b>{EMAIL_TALENT}</b></span></a></li>
                     <li><a href="https://www.linkedin.com/company/105539261/" target="_blank" rel="noopener"><span class="card-icon">{icon("linkedin", 16)}</span><span><small>LinkedIn</small><b>Futuresight Analytics</b></span></a></li>
                 </ul>
-                <div class="card" style="margin-top:1.5rem;background:var(--mist)"><h3 style="font-size:1rem">Futuresight Analytics Limited</h3><p style="margin:0;font-size:.93rem">Registered in Ireland, company no. 698820. We work remotely with clients in Ireland, the UK, Europe and North America, and travel for workshops and key milestones.</p></div>
+                <div class="card" style="margin-top:1.5rem;background:var(--mist)"><h3 style="font-size:1rem">Futuresight Analytics Limited</h3><p style="margin:0;font-size:.93rem">Registered in Ireland. We work remotely with clients in Ireland, the UK, Europe and North America, and travel for workshops and key milestones.</p></div>
             </div>
             <div class="form-card" data-reveal style="--d:.08s" data-tabs>
                 <div class="form-switch" role="tablist" aria-label="Type of enquiry">{tabs}</div>

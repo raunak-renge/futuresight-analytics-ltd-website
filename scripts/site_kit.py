@@ -234,7 +234,7 @@ def footer(third=("Book a call", "/contact/#book", "calendar"), emails=None):
             </div>
             <div class="footer-more">{"".join(groups)}</div>
             <div class="footer-bottom">
-                <p>&copy; {YEAR} Futuresight Analytics Limited. Registered in Ireland, company no. 698820.</p>
+                <p>&copy; {YEAR} Futuresight Analytics Limited</p>
                 <p>Data engineering · Business intelligence · AI · Recruitment</p>
             </div>
         </div>
