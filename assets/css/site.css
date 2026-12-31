@@ -734,6 +734,15 @@ html:not(.js) .form-pane[hidden] { display: block; margin-bottom: 2rem; }
 .lp-deliver { columns: 2; column-gap: 3rem; list-style: none; }
 .lp-deliver li { break-inside: avoid; position: relative; padding: 0.85rem 0 0.85rem 1.9rem; border-bottom: 1px solid var(--rule); font-size: 0.98rem; color: var(--ink); }
 .lp-deliver li::before { content: ""; position: absolute; left: 0.1rem; top: 1.25em; width: 10px; height: 6px; border-left: 1.6px solid var(--blue); border-bottom: 1.6px solid var(--blue); transform: rotate(-45deg); }
+.grid > .card--wide { grid-column: 1 / -1; }
+.lp-guide + .lp-guide { margin-top: 3.5rem; }
+.lp-guide h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin-bottom: 1rem; }
+.lp-table { margin-top: 1.5rem; overflow-x: auto; border: 1px solid var(--rule-strong); border-radius: 14px; }
+.lp-table table { width: 100%; border-collapse: collapse; font-size: 0.95rem; text-align: left; }
+.lp-table th, .lp-table td { padding: 0.85rem 1.1rem; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.lp-table tbody tr:last-child > * { border-bottom: 0; }
+.lp-table thead th { font-size: 0.82rem; font-weight: 600; }
+.lp-table tbody th { font-weight: 500; color: var(--ink); min-width: 9rem; }
 .lp-related { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; }
 .lp-related a { display: inline-flex; padding: 0.55rem 0.9rem; border: 1px solid var(--rule-strong); border-radius: 999px; font-size: 0.9rem; color: var(--ink); font-weight: 500; transition: all 0.2s; }
 .lp-related a:hover { border-color: var(--blue); color: var(--blue); }
@@ -808,6 +817,9 @@ html:not(.js) .form-pane[hidden] { display: block; margin-bottom: 2rem; }
     .footer-top { grid-template-columns: 1fr 1fr; }
     .footer-more { grid-template-columns: 1fr 1fr; }
     .lp-deliver { columns: 1; }
+    .lp-table table { font-size: 0.88rem; }
+    .lp-table th, .lp-table td { padding: 0.7rem 0.75rem; }
+    .lp-table tbody th { min-width: 0; }
     .marquee-label { display: none; }
     .faq .answer { padding-right: 0; }
     .floating-btn { width: 46px; height: 46px; }

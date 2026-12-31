@@ -1,0 +1,226 @@
+{
+ "": {
+  "hash": "a37fe57c578074f1",
+  "date": "2026-12-31"
+ },
+ "about/": {
+  "hash": "97c949238736b6b1",
+  "date": "2026-12-17"
+ },
+ "case-studies/": {
+  "hash": "22fc4c9598906678",
+  "date": "2026-12-17"
+ },
+ "consultancy/": {
+  "hash": "75a32f27f48c55b4",
+  "date": "2026-12-31"
+ },
+ "contact/": {
+  "hash": "2ea06408d1ab003c",
+  "date": "2026-12-17"
+ },
+ "industries/": {
+  "hash": "c25a7798f66cc3b2",
+  "date": "2026-12-31"
+ },
+ "industries/financial-services-data-analytics-ireland.html": {
+  "hash": "fd33fbb582dfb982",
+  "date": "2026-12-17"
+ },
+ "industries/healthcare-data-analytics-ireland.html": {
+  "hash": "c1e454d15fb15c2c",
+  "date": "2026-12-17"
+ },
+ "industries/manufacturing-analytics-ireland.html": {
+  "hash": "9e31152cea544525",
+  "date": "2026-12-17"
+ },
+ "industries/public-sector-data-analytics-ireland.html": {
+  "hash": "8308564ed9d33937",
+  "date": "2026-12-31"
+ },
+ "industries/retail-analytics-ireland.html": {
+  "hash": "ca9b780c1e169b74",
+  "date": "2026-12-17"
+ },
+ "industries/technology-saas-analytics-ireland.html": {
+  "hash": "05835de1116d649c",
+  "date": "2026-12-17"
+ },
+ "locations/data-ai-consulting-ireland.html": {
+  "hash": "128a3ef7719df3ef",
+  "date": "2026-12-17"
+ },
+ "locations/data-analytics-consulting-europe.html": {
+  "hash": "364f4f46bc2c8930",
+  "date": "2026-12-31"
+ },
+ "locations/data-engineering-consultants-uk.html": {
+  "hash": "57f9695af3d99f8e",
+  "date": "2026-12-17"
+ },
+ "locations/data-engineering-consultants-usa.html": {
+  "hash": "711c3f6df1558f18",
+  "date": "2026-12-17"
+ },
+ "locations/remote-data-engineering-consultants.html": {
+  "hash": "6616d13d7eec3b89",
+  "date": "2026-12-17"
+ },
+ "recruitment/": {
+  "hash": "0398c4dcde3e54c5",
+  "date": "2026-12-31"
+ },
+ "recruitment/ai-machine-learning-recruitment-ireland.html": {
+  "hash": "b70aa7e62c92aa1f",
+  "date": "2026-12-31"
+ },
+ "recruitment/bi-developer-recruitment-ireland.html": {
+  "hash": "538ef67d92aeeef3",
+  "date": "2026-12-31"
+ },
+ "recruitment/contract-data-specialists-ireland.html": {
+  "hash": "727155d176ce348d",
+  "date": "2026-12-31"
+ },
+ "recruitment/cv-checker/": {
+  "hash": "9709bc97afd9a785",
+  "date": "2026-12-17"
+ },
+ "recruitment/data-ai-recruitment-europe.html": {
+  "hash": "7cea173aa5347ead",
+  "date": "2026-12-31"
+ },
+ "recruitment/data-engineer-recruitment-ireland.html": {
+  "hash": "c9f3de1b1b84ee20",
+  "date": "2026-12-31"
+ },
+ "services/ai-agents-consulting.html": {
+  "hash": "cf9afa58814f035e",
+  "date": "2026-12-31"
+ },
+ "services/ai-governance-eu-ai-act.html": {
+  "hash": "1609db8465d19bc9",
+  "date": "2026-12-31"
+ },
+ "services/ai-strategy-readiness-ireland.html": {
+  "hash": "6d1ec1b2569210e7",
+  "date": "2026-12-31"
+ },
+ "services/bi-migration-power-bi-ireland.html": {
+  "hash": "77b2657f95d69fdf",
+  "date": "2026-12-31"
+ },
+ "services/business-intelligence-consulting-ireland.html": {
+  "hash": "f575a63102b0d5ca",
+  "date": "2026-12-17"
+ },
+ "services/cloud-data-migration-ireland.html": {
+  "hash": "c4d8aeeb3558aae9",
+  "date": "2026-12-31"
+ },
+ "services/data-engineering-consulting-ireland.html": {
+  "hash": "26685dcf6852dcf5",
+  "date": "2026-12-31"
+ },
+ "services/data-governance-ireland.html": {
+  "hash": "61c008e309366d23",
+  "date": "2026-12-17"
+ },
+ "services/data-platform-health-check.html": {
+  "hash": "8bc501c4ab27e307",
+  "date": "2026-12-31"
+ },
+ "services/data-quality-consulting-ireland.html": {
+  "hash": "04cc2a67406dd701",
+  "date": "2026-12-31"
+ },
+ "services/data-strategy-consulting-ireland.html": {
+  "hash": "2e84f81e75e3745f",
+  "date": "2026-12-17"
+ },
+ "services/data-warehousing-consulting-ireland.html": {
+  "hash": "9c4352bca51c9421",
+  "date": "2026-12-31"
+ },
+ "services/etl-elt-consulting-ireland.html": {
+  "hash": "4f1f1be7594c974b",
+  "date": "2026-12-17"
+ },
+ "services/generative-ai-llm-consulting.html": {
+  "hash": "9b7410253150fc90",
+  "date": "2026-12-17"
+ },
+ "services/machine-learning-ai-consulting-ireland.html": {
+  "hash": "9096d59c8f314600",
+  "date": "2026-12-17"
+ },
+ "services/mlops-ai-engineering-consulting.html": {
+  "hash": "789a255170d8bac7",
+  "date": "2026-12-17"
+ },
+ "services/predictive-analytics-ireland.html": {
+  "hash": "5f4453c78344f209",
+  "date": "2026-12-17"
+ },
+ "services/real-time-analytics-ireland.html": {
+  "hash": "5b5a9bd19ecce2bc",
+  "date": "2026-12-17"
+ },
+ "solutions/apache-airflow-consulting-ireland.html": {
+  "hash": "6bd267029700bb33",
+  "date": "2026-12-17"
+ },
+ "solutions/aws-redshift-consulting-ireland.html": {
+  "hash": "d6bbdb96bd9fb2d1",
+  "date": "2026-12-17"
+ },
+ "solutions/azure-synapse-consulting-ireland.html": {
+  "hash": "02e2bbc15e71b25a",
+  "date": "2026-12-31"
+ },
+ "solutions/big-data-analytics-ireland.html": {
+  "hash": "2e844ec25d491dd2",
+  "date": "2026-12-17"
+ },
+ "solutions/data-science-consulting-ireland.html": {
+  "hash": "3d9323f2f2c4902c",
+  "date": "2026-12-17"
+ },
+ "solutions/data-visualization-ireland.html": {
+  "hash": "1ad658660c5a129e",
+  "date": "2026-12-17"
+ },
+ "solutions/databricks-consulting-ireland.html": {
+  "hash": "78d72c2563b7ee96",
+  "date": "2026-12-17"
+ },
+ "solutions/dbt-data-transformation-ireland.html": {
+  "hash": "04a04967c1b06135",
+  "date": "2026-12-17"
+ },
+ "solutions/informatica-iics-consulting-ireland.html": {
+  "hash": "30e3cf6ab034c403",
+  "date": "2026-12-17"
+ },
+ "solutions/microsoft-fabric-consulting-ireland.html": {
+  "hash": "a20a703818d7fa58",
+  "date": "2026-12-31"
+ },
+ "solutions/power-bi-consulting-ireland.html": {
+  "hash": "892cf11ca8f86f70",
+  "date": "2026-12-31"
+ },
+ "solutions/snowflake-consulting-ireland.html": {
+  "hash": "ba477d3cf9f7d828",
+  "date": "2026-12-17"
+ },
+ "solutions/sql-server-consulting-ireland.html": {
+  "hash": "cfc5bbd3dc66a21e",
+  "date": "2026-12-31"
+ },
+ "solutions/tableau-consulting-ireland.html": {
+  "hash": "4ed300238c1522e4",
+  "date": "2026-12-17"
+ }
+}

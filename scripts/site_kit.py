@@ -5,8 +5,10 @@ Used by scripts/build_site.py (main pages) and scripts/build_landing_pages.py
 forms and design system stay identical everywhere.
 """
 import html
+import hashlib
 import json
 import os
+import re
 import sys
 from datetime import date
 
@@ -16,7 +18,7 @@ from landing_pages_data import PAGES  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://futuresightanalytics.eu"
 ORG_ID = f"{SITE}/#organization"
-ASSET_V = "20261217r"
+ASSET_V = "20261231a"
 YEAR = date.today().year
 TODAY = date.today().isoformat()
 
@@ -186,6 +188,7 @@ def footer(third=("Book a call", "/contact/#book", "calendar"), emails=None):
     # (EMAIL_SOLUTIONS,), recruitment (EMAIL_TALENT,), other pages show both.
     emails = emails or (EMAIL_SOLUTIONS, EMAIL_TALENT)
     mail_lis = "".join(f'<li><a href="mailto:{m}">{m}</a></li>' for m in emails)
+    recruit_lis = "".join(f'<li><a href="/{p["path"]}">{e(p["name"])}</a></li>' for p in PAGES if p["group"] == "Recruitment")
     groups = []
     for g in GROUP_ORDER:
         links = "".join(f'<li><a href="/{p["path"]}">{e(p.get("footer_name", p["name"]))}</a></li>' for p in PAGES if p["group"] == g)
@@ -216,6 +219,7 @@ def footer(third=("Book a call", "/contact/#book", "calendar"), emails=None):
                     <li><a href="/recruitment/#employers">For employers</a></li>
                     <li><a href="/recruitment/#models">Hiring models</a></li>
                     <li><a href="/recruitment/#roles">Roles we recruit</a></li>
+                    {recruit_lis}
                     <li><a href="/recruitment/#candidates">For candidates</a></li>
                     <li><a href="/recruitment/cv-checker/">CV checker</a></li>
                 </ul></div>
@@ -408,7 +412,53 @@ def breadcrumb_html(items):
     return f'<ol class="breadcrumb">{lis}</ol>'
 
 
+# ---------------------------------------------------------------- lastmod
+# lastmod only moves when a page's own title, description or main content changes, so
+# search engines can trust it. State is kept in scripts/lastmod.json.
+LASTMOD_FILE = os.path.join(ROOT, "scripts", "lastmod.json")
+
+
+def _load_lastmod():
+    if os.path.exists(LASTMOD_FILE):
+        with open(LASTMOD_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+
+def content_hash(content):
+    parts = re.findall(r"<title>.*?</title>|<meta name=\"description\"[^>]*>|<main.*?</main>", content, re.S)
+    text = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", " ".join(parts), flags=re.S)
+    text = re.sub(r"</?(?!meta)[a-z][^>]*>", " ", text)  # ignore markup and layout changes
+    return hashlib.sha256(" ".join(text.split()).encode()).hexdigest()[:16]
+
+
+def stamp(path, content):
+    """Record the page's lastmod and use it for dateModified in the JSON-LD."""
+    key = path[: -len("index.html")] if path.endswith("index.html") else path
+    state = _load_lastmod()
+    digest = content_hash(content)
+    if state.get(key, {}).get("hash") != digest:
+        state[key] = {"hash": digest, "date": TODAY}
+        with open(LASTMOD_FILE, "w", encoding="utf-8") as f:
+            json.dump(dict(sorted(state.items())), f, indent=1)
+            f.write("\n")
+    return re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{state[key]["date"]}"', content)
+
+
+def urlset(paths):
+    state = _load_lastmod()
+    rows = "".join(f"  <url>\n    <loc>{SITE}/{p}</loc>\n    <lastmod>{state[p]['date']}</lastmod>\n  </url>\n" for p in paths)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n'
+
+
+def newest(paths):
+    state = _load_lastmod()
+    return max(state[p]["date"] for p in paths)
+
+
 def write(path, content):
+    if path.endswith(".html"):
+        content = stamp(path, content)
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full) or ROOT, exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:

@@ -418,11 +418,11 @@ PAGES = [
     {
         "path": "solutions/azure-synapse-consulting-ireland.html",
         "group": "Technology",
-        "name": "Azure Synapse & Fabric Consulting",
-        "title": "Azure Synapse & Microsoft Fabric Consultants Ireland",
-        "description": "Azure Synapse and Microsoft Fabric consultants in Ireland. Data Factory pipelines, lakehouse, warehouse and Power BI integration on Azure.",
-        "h1": "Azure Synapse & Microsoft Fabric Consulting in Ireland",
-        "lead": "Microsoft data platforms done properly: Azure Data Factory, Synapse, Fabric lakehouses and warehouses, and Power BI on top.",
+        "name": "Azure Synapse Consulting",
+        "title": "Azure Synapse Consultants Ireland | Synapse to Fabric",
+        "description": "Azure Synapse consultants in Ireland. Dedicated and serverless SQL pools, Data Factory pipelines, tuning, and phased migration from Synapse to Microsoft Fabric.",
+        "h1": "Azure Synapse Consulting in Ireland",
+        "lead": "Get more from the Synapse platform you have today, and plan a measured move to Microsoft Fabric when it makes sense.",
         "what_q": "What is the difference between Azure Synapse and Microsoft Fabric?",
         "what_a": "Azure Synapse Analytics is Microsoft's platform-as-a-service analytics workspace combining SQL pools, Spark and pipelines. Microsoft Fabric is the newer software-as-a-service platform that unifies data engineering, warehousing, real-time analytics and Power BI on one OneLake storage layer, with capacity-based pricing.",
         "deliver": [
@@ -437,7 +437,7 @@ PAGES = [
             ("Should we migrate from Synapse to Fabric?", "Microsoft is directing most new investment to Fabric, so it is worth planning for. Migration effort depends on your use of dedicated SQL pools, Spark and pipelines. We assess workloads and plan a phased move without disrupting reporting."),
             ("Do you work with Microsoft-centric organisations?", "Yes. Many of our clients run SQL Server, Azure and Power BI. We design platforms that fit your Microsoft licensing and the skills your team already has."),
         ],
-        "related": ["solutions/power-bi-consulting-ireland.html", "services/cloud-data-migration-ireland.html", "services/data-warehousing-consulting-ireland.html", "solutions/databricks-consulting-ireland.html"],
+        "related": ["solutions/microsoft-fabric-consulting-ireland.html", "solutions/power-bi-consulting-ireland.html", "services/cloud-data-migration-ireland.html", "services/data-warehousing-consulting-ireland.html"],
     },
     {
         "path": "solutions/big-data-analytics-ireland.html",
@@ -707,7 +707,7 @@ PAGES = [
             ("Do you need to be on site?", "Rarely. Most European engagements run fully remotely, with optional on-site workshops at kick-off or key milestones. Travel within Europe is straightforward from Ireland."),
             ("How is invoicing handled for EU businesses?", "We are an Irish limited company. Business customers in other EU countries are normally invoiced under the EU VAT reverse-charge rules, which keeps cross-border contracting simple."),
         ],
-        "related": ["locations/remote-data-engineering-consultants.html", "services/data-governance-ireland.html", "solutions/databricks-consulting-ireland.html", "locations/data-engineering-consultants-uk.html"],
+        "related": ["recruitment/data-ai-recruitment-europe.html", "services/ai-governance-eu-ai-act.html", "locations/remote-data-engineering-consultants.html", "services/data-governance-ireland.html", "locations/data-engineering-consultants-uk.html"],
     },
     {
         "path": "locations/data-engineering-consultants-usa.html",
@@ -808,3 +808,7 @@ PAGES = [
         "related": ["services/generative-ai-llm-consulting.html", "services/machine-learning-ai-consulting-ireland.html", "solutions/databricks-consulting-ireland.html", "solutions/data-science-consulting-ireland.html"],
     },
 ]
+
+from landing_pages_extra import EXTRA_PAGES  # noqa: E402
+
+PAGES += EXTRA_PAGES

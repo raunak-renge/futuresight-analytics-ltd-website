@@ -47,6 +47,44 @@ ENGAGEMENTS = [
 ]
 
 
+RECRUIT_FAQS = [
+    ("How fast can you send a shortlist?",
+     "For priority roles we aim to send a screened shortlist within 72 hours of a 45-minute role calibration call. Each candidate comes with technical screening notes, availability and rate or salary expectations."),
+    ("Who screens the candidates?",
+     "Senior data practitioners who have delivered enterprise data and AI programmes, not generalist recruiters. You see their written notes before you decide whom to interview."),
+]
+
+RECRUIT_ENGAGEMENTS = [
+    ("Permanent", "Full-time hires for long-term roles. We calibrate the role, search, screen and manage the process through to offer."),
+    ("Contract", "Experienced contractors for defined programmes, deadlines and specialist skills."),
+    ("Contract-to-hire", "Start on a contract and convert to permanent once both sides are sure it is the right fit."),
+]
+
+
+def is_recruit(p):
+    return p["group"] == "Recruitment"
+
+
+def shared_faqs(p):
+    return RECRUIT_FAQS if is_recruit(p) else SHARED_FAQS
+
+
+def sections_html(p):
+    out = []
+    for i, sec in enumerate(p.get("sections", [])):
+        table = ""
+        if len(sec) > 2:
+            head_row, *rows = sec[2]
+            table = ('<div class="lp-table" tabindex="0" role="region" aria-label="' + e(sec[0]) + '"><table><thead><tr>'
+                     + "".join(f'<th scope="col">{e(c)}</th>' for c in head_row) + "</tr></thead><tbody>"
+                     + "".join("<tr>" + "".join(f'<th scope="row">{e(c)}</th>' if j == 0 else f"<td>{e(c)}</td>" for j, c in enumerate(row)) + "</tr>" for row in rows)
+                     + "</tbody></table></div>")
+        out.append(f'<div class="lp-guide" data-reveal><h2>{e(sec[0])}</h2><p>{e(sec[1])}</p>{table}</div>')
+    if not out:
+        return ""
+    return f'<section class="section" id="guide"><div class="container container--narrow">{"".join(out)}</div></section>'
+
+
 def e(s):
     return html.escape(s, quote=True)
 
@@ -66,7 +104,7 @@ def footer_links():
 
 
 def jsonld(p):
-    faqs = p["faqs"] + SHARED_FAQS
+    faqs = p["faqs"] + shared_faqs(p)
     graph = [
         {
             "@type": "WebPage",
@@ -123,31 +161,58 @@ def jsonld(p):
 
 
 def parent(p):
+    if is_recruit(p):
+        return ("Recruitment", "recruitment/")
     return ("Industries", "industries/") if p["group"] == "Industries" else ("Consultancy", "consultancy/")
 
 
 def render(p):
-    from site_kit import (ARROW, EMAIL_SOLUTIONS, breadcrumb_html, consult_form, contact_points, cta_band,
-                          faq_html, footer, head, header, icon)
+    from site_kit import (ARROW, EMAIL_SOLUTIONS, EMAIL_TALENT, breadcrumb_html, consult_form, contact_points, cta_band,
+                          employer_form, faq_html, footer, head, header, icon)
+    rec = is_recruit(p)
+    if rec:
+        pill = "Data &amp; AI recruitment · Permanent, contract &amp; contract-to-hire"
+        btns = f'<a class="btn btn--primary" href="#contact">Request a shortlist {ARROW}</a><a class="btn btn--ghost" href="/recruitment/#candidates">Register as a candidate</a>'
+        process = [("Calibrate", "A 45-minute call to agree what the person needs to deliver, your stack and seniority."),
+                   ("Search", "Our network, referrals and targeted search for people with the specific experience you need."),
+                   ("Screen", "Practitioner interviews and exercises, with a written scorecard for each candidate."),
+                   ("Hire", "We manage interviews, feedback and the offer, and keep both sides informed.")]
+        contact_h2 = "Request a talent shortlist"
+        contact_p = "Tell us about the role. We reply within one working day."
+        email, more = EMAIL_TALENT, '<a class="link-arrow" href="/recruitment/">See how our recruitment service works</a>'
+        form_card = f'<h3>Hiring brief</h3><p>The more detail you share, the better the shortlist.</p>{employer_form("employer-form", p["path"])}'
+    else:
+        pill = f'{e(p["group"])} · Fixed-scope projects or contract consultants'
+        btns = f'<a class="btn btn--primary" href="#contact">Book a free 30-minute call {ARROW}</a><a class="btn btn--ghost" href="/recruitment/">Hire a contractor</a>'
+        process = [("Discover", "A free 30-minute call, then short workshops to understand your goals, data and constraints."),
+                   ("Design", "A written proposal with architecture, scope, timeline and a fixed price or day rate."),
+                   ("Build", "Delivery in 2 to 3 week sprints with working increments you can review."),
+                   ("Hand over", "Documentation, training and optional ongoing support so your team owns the result.")]
+        contact_h2 = f'Discuss your {e(p["name"])} project'
+        contact_p = "Tell us what you need: a project, a contractor or a permanent hire. We reply within one working day."
+        email, more = EMAIL_SOLUTIONS, '<a class="link-arrow" href="/contact/#book">Or book a 30-minute strategy call</a>'
+        form_card = f'<h3>Start a project</h3><p>Everything you send is confidential.</p>{consult_form("contact-form", p["path"], segment=p["name"], subject="Website enquiry: " + p["name"])}'
+    steps = "".join(f"<li><h3>{t}</h3><p>{d}</p></li>" for t, d in process)
     deliver = "".join(f"<li>{e(d)}</li>" for d in p["deliver"])
     eng_icons = ["doc", "user", "users"]
     engagements = "".join(
         f'<div class="card" data-reveal style="--d:{i * 0.05:.2f}s"><span class="card-icon">{icon(eng_icons[i])}</span><h3>{e(t)}</h3><p>{d}</p></div>'
-        for i, (t, d) in enumerate(ENGAGEMENTS)
+        for i, (t, d) in enumerate(RECRUIT_ENGAGEMENTS if rec else ENGAGEMENTS)
     )
     related = "".join(f'<li><a href="/{r}">{e(BY_PATH[r]["name"])}</a></li>' for r in p["related"])
-    related += '<li><a href="/case-studies/">Case studies</a></li><li><a href="/consultancy/#projects">Typical projects</a></li>'
+    if not rec:
+        related += '<li><a href="/case-studies/">Case studies</a></li><li><a href="/consultancy/#projects">Typical projects</a></li>'
     crumbs = [("Home", ""), parent(p), (p["name"], p["path"])]
-    active = "industries" if p["group"] == "Industries" else "consultancy"
+    active = "recruitment" if rec else "industries" if p["group"] == "Industries" else "consultancy"
     body = f"""
     <main id="main">
     <section class="hero hero--page hero--compact">
         <div class="container">
             {breadcrumb_html(crumbs)}
-            <span class="status-pill"><i></i>{e(p["group"])} · Fixed-scope projects or contract consultants</span>
+            <span class="status-pill"><i></i>{pill}</span>
             <h1>{e(p["h1"])}</h1>
             <p class="lead">{e(p["lead"])}</p>
-            <div class="btn-row"><a class="btn btn--primary" href="#contact">Book a free 30-minute call {ARROW}</a><a class="btn btn--ghost" href="/recruitment/">Hire a contractor</a></div>
+            <div class="btn-row">{btns}</div>
         </div>
     </section>
 
@@ -171,6 +236,8 @@ def render(p):
         </div>
     </section>
 
+    {sections_html(p)}
+
     <section class="section" id="engagement">
         <div class="container">
             <div class="section-head" data-reveal><span class="eyebrow">Engagement models</span><h2>How you can work with us</h2></div>
@@ -181,19 +248,14 @@ def render(p):
     <section class="section section--dark" id="process">
         <div class="container">
             <div class="section-head" data-reveal><span class="eyebrow">Process</span><h2>How an engagement runs</h2></div>
-            <ol class="steps" style="--n:4" data-reveal>
-                <li><h3>Discover</h3><p>A free 30-minute call, then short workshops to understand your goals, data and constraints.</p></li>
-                <li><h3>Design</h3><p>A written proposal with architecture, scope, timeline and a fixed price or day rate.</p></li>
-                <li><h3>Build</h3><p>Delivery in 2 to 3 week sprints with working increments you can review.</p></li>
-                <li><h3>Hand over</h3><p>Documentation, training and optional ongoing support so your team owns the result.</p></li>
-            </ol>
+            <ol class="steps" style="--n:4" data-reveal>{steps}</ol>
         </div>
     </section>
 
     <section class="section" id="faq">
         <div class="container container--narrow">
             <div class="section-head" data-reveal><span class="eyebrow">FAQ</span><h2>{e(p["name"])}: frequently asked questions</h2></div>
-            {faq_html(p["faqs"] + SHARED_FAQS)}
+            {faq_html(p["faqs"] + shared_faqs(p))}
         </div>
     </section>
 
@@ -208,33 +270,44 @@ def render(p):
         <div class="container contact-grid">
             <div data-reveal>
                 <span class="eyebrow">Contact</span>
-                <h2>Discuss your {e(p["name"])} project</h2>
-                <p class="lead" style="margin-top:1rem">Tell us what you need: a project, a contractor or a permanent hire. We reply within one working day.</p>
-                {contact_points(EMAIL_SOLUTIONS)}
-                <p style="margin-top:1.5rem"><a class="link-arrow" href="/contact/#book">Or book a 30-minute strategy call</a></p>
+                <h2>{contact_h2}</h2>
+                <p class="lead" style="margin-top:1rem">{contact_p}</p>
+                {contact_points(email)}
+                <p style="margin-top:1.5rem">{more}</p>
             </div>
-            <div class="form-card" data-reveal style="--d:.08s"><h3>Start a project</h3><p>Everything you send is confidential.</p>{consult_form("contact-form", p["path"], segment=p["name"], subject="Website enquiry: " + p["name"])}</div>
+            <div class="form-card" data-reveal style="--d:.08s">{form_card}</div>
         </div>
     </section>
     </main>
 """
-    return head(title=p["title"], description=p["description"], path=p["path"], jsonld=jsonld(p)) + header(active) + body + footer(emails=(EMAIL_SOLUTIONS,))
+    return head(title=p["title"], description=p["description"], path=p["path"], jsonld=jsonld(p)) + (
+        header(active, ("Request a shortlist", "#contact")) + body + footer(("Send a brief", "#contact", "mail"), emails=(EMAIL_TALENT,))
+        if rec else header(active) + body + footer(emails=(EMAIL_SOLUTIONS,)))
 
 
-def sitemap():
-    rows = "".join(
-        f"  <url>\n    <loc>{url(p['path'])}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>\n" for p in PAGES
-    )
-    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n'
+def llms_txt():
+    """Plain-text summary for AI assistants, generated so it cannot drift from the site."""
+    with open(os.path.join(ROOT, "scripts", "site", "llms_intro.md"), encoding="utf-8") as f:
+        out = [f.read().rstrip(), ""]
+    for g in GROUP_ORDER[:3] + ["Recruitment"] + GROUP_ORDER[3:]:
+        out += [f"## {g}", ""]
+        out += [f'- [{p["name"]}]({url(p["path"])}): {p["description"]}' for p in PAGES if p["group"] == g]
+        out.append("")
+    return "\n".join(out)
 
 
 def main():
+    from site_kit import newest, urlset, write
     for p in PAGES:
-        with open(os.path.join(ROOT, p["path"]), "w", encoding="utf-8") as f:
-            f.write(render(p))
-    with open(os.path.join(ROOT, "sitemap_services.xml"), "w", encoding="utf-8") as f:
-        f.write(sitemap())
-    print(f"Built {len(PAGES)} landing pages and sitemap_services.xml")
+        write(p["path"], render(p))
+    paths = [p["path"] for p in PAGES]
+    write("sitemap_services.xml", urlset(paths))
+    from build_site import MAIN_PATHS
+    rows = "".join(f"  <sitemap>\n    <loc>{SITE}/{f}</loc>\n    <lastmod>{newest(ps)}</lastmod>\n  </sitemap>\n"
+                   for f, ps in (("sitemap_pages.xml", MAIN_PATHS), ("sitemap_services.xml", paths)))
+    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</sitemapindex>\n')
+    write("llms.txt", llms_txt())
+    print(f"Built {len(PAGES)} landing pages, sitemap_services.xml, sitemap.xml and llms.txt")
 
 
 if __name__ == "__main__":

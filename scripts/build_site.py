@@ -21,7 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tool_logos import LOGOS, ALIAS as LOGO_ALIAS
 from site_kit import (  # noqa: E402
-    ARROW, ASSET_V, EMAIL_SOLUTIONS, EMAIL_TALENT, GROUP_ORDER, ORG_ID, PAGES, ROOT, SITE, TODAY, CALENDLY, CALENDLY_EMBED,
+    ARROW, ASSET_V, urlset, EMAIL_SOLUTIONS, EMAIL_TALENT, GROUP_ORDER, ORG_ID, PAGES, ROOT, SITE, TODAY, CALENDLY, CALENDLY_EMBED,
     breadcrumb_html, breadcrumb_ld, candidate_form, consult_form, contact_points, cta_band, e,
     employer_form, faq_html, footer, head, header, icon, subnav, write,
 )
@@ -292,7 +292,7 @@ SERVICES = [
         "tech": ["Snowflake", "Databricks", "Microsoft Fabric", "Azure Synapse", "Amazon Redshift", "SQL Server", "Apache Iceberg", "Delta Lake"],
         "value": "Investment decisions made with the costs, risks and priorities visible before money is spent, and a plan your own team can follow.",
         "outcomes": ["Current-state assessment and target architecture", "Dimensional models and source-to-target mappings", "Prioritised roadmap with effort estimates", "Ownership, definitions and access rules"],
-        "links": ["services/data-strategy-consulting-ireland.html", "services/data-warehousing-consulting-ireland.html"],
+        "links": ["services/data-strategy-consulting-ireland.html", "services/data-warehousing-consulting-ireland.html", "services/data-platform-health-check.html"],
     },
     {
         "id": "service-etl", "short": "Data engineering & integration", "icon": "pipeline",
@@ -303,7 +303,7 @@ SERVICES = [
         "tech": ["Informatica IICS", "PowerCenter", "dbt", "Apache Airflow", "Azure Data Factory", "AWS Glue", "Fivetran", "Kafka", "Debezium"],
         "value": "Data that arrives on time, loads that recover on their own, and far fewer late-night support calls.",
         "outcomes": ["Shorter batch windows", "Same-day or near-real-time data", "Version-controlled, documented pipelines", "Monitoring and alerting on every load"],
-        "links": ["services/etl-elt-consulting-ireland.html", "solutions/informatica-iics-consulting-ireland.html", "solutions/dbt-data-transformation-ireland.html", "services/real-time-analytics-ireland.html"],
+        "links": ["services/data-engineering-consulting-ireland.html", "services/etl-elt-consulting-ireland.html", "solutions/informatica-iics-consulting-ireland.html", "solutions/dbt-data-transformation-ireland.html", "services/real-time-analytics-ireland.html"],
     },
     {
         "id": "service-bi", "short": "BI & analytics", "icon": "chart",
@@ -314,7 +314,7 @@ SERVICES = [
         "tech": ["Power BI", "Tableau", "Looker", "Grafana", "dbt Semantic Layer", "Microsoft Fabric"],
         "value": "One number for each metric, in every report, so meetings are spent on decisions instead of reconciling figures.",
         "outcomes": ["Executive and operational dashboards", "A smaller, consolidated report estate", "Automated finance and regulatory reporting", "A shared metric glossary"],
-        "links": ["services/business-intelligence-consulting-ireland.html", "solutions/power-bi-consulting-ireland.html", "solutions/tableau-consulting-ireland.html"],
+        "links": ["services/business-intelligence-consulting-ireland.html", "solutions/power-bi-consulting-ireland.html", "solutions/tableau-consulting-ireland.html", "services/bi-migration-power-bi-ireland.html"],
     },
     {
         "id": "service-ml", "short": "AI & machine learning", "icon": "brain",
@@ -336,7 +336,7 @@ SERVICES = [
         "tech": ["Azure OpenAI", "Amazon Bedrock", "Snowflake Cortex", "Databricks Mosaic AI", "LangChain", "LlamaIndex", "pgvector", "Model Context Protocol"],
         "value": "Hours of manual reading, copying and routing removed, with accuracy you have measured rather than assumed.",
         "outcomes": ["Document assistant with citations", "Automated document extraction and routing", "Evaluation suite and guardrails", "Usage and cost monitoring"],
-        "links": ["services/generative-ai-llm-consulting.html", "services/mlops-ai-engineering-consulting.html"],
+        "links": ["services/generative-ai-llm-consulting.html", "services/ai-agents-consulting.html", "services/ai-strategy-readiness-ireland.html"],
     },
     {
         "id": "service-optimization", "short": "Governance & quality", "icon": "shield",
@@ -347,7 +347,7 @@ SERVICES = [
         "tech": ["dbt tests", "Great Expectations", "Elementary", "OpenLineage", "Unity Catalog", "Microsoft Purview"],
         "value": "Problems caught before they reach a dashboard, and a predictable platform cost.",
         "outcomes": ["Data quality test suite with alerts", "Lineage and a usable data catalogue", "Data contracts with source teams", "Cost review with a savings plan"],
-        "links": ["services/data-governance-ireland.html", "solutions/snowflake-consulting-ireland.html"],
+        "links": ["services/data-governance-ireland.html", "services/data-quality-consulting-ireland.html", "services/ai-governance-eu-ai-act.html"],
     },
     {
         "id": "service-modernisation", "short": "Technology modernisation", "icon": "refresh",
@@ -358,7 +358,7 @@ SERVICES = [
         "tech": ["Snowflake", "Databricks", "Microsoft Fabric", "Informatica IICS", "dbt", "Terraform", "AWS", "Azure"],
         "value": "A modern platform without stopping the business, and a clear date for switching the old one off.",
         "outcomes": ["Migration inventory and wave plan", "Automated reconciliation testing", "Parallel run and cutover", "Decommissioning plan for legacy systems"],
-        "links": ["services/cloud-data-migration-ireland.html", "solutions/databricks-consulting-ireland.html", "solutions/azure-synapse-consulting-ireland.html"],
+        "links": ["services/cloud-data-migration-ireland.html", "solutions/microsoft-fabric-consulting-ireland.html", "solutions/sql-server-consulting-ireland.html"],
     },
 ]
 
@@ -638,6 +638,7 @@ INDUSTRY_EXTRA = {
     "industries/retail-analytics-ireland.html": ("chart", "Retailers and e-commerce brands."),
     "industries/manufacturing-analytics-ireland.html": ("layers", "Manufacturers and industrial operations."),
     "industries/technology-saas-analytics-ireland.html": ("code", "Software companies and scale-ups."),
+    "industries/public-sector-data-analytics-ireland.html": ("users", "Public bodies, local authorities and education."),
 }
 
 
@@ -679,7 +680,7 @@ def page_home():
     inds = "".join(
         f'<a class="card" href="/{p["path"]}" data-reveal style="--d:{(i % 3) * 0.05:.2f}s"><span class="card-icon">{icon(INDUSTRY_EXTRA[p["path"]][0])}</span><h3>{e(p["name"])}</h3><p>{e(INDUSTRY_EXTRA[p["path"]][1])}</p><span class="link-arrow">Learn more</span></a>'
         for i, p in enumerate(x for x in PAGES if x["group"] == "Industries")
-    ) + f'<a class="card" href="/case-studies/#case-media" data-reveal style="--d:.1s"><span class="card-icon">{icon("spark")}</span><h3>Media &amp; Entertainment</h3><p>Broadcasters, publishers and streaming platforms.</p><span class="link-arrow">See our media work</span></a>'
+    ) + f'<a class="card card--wide" href="/case-studies/#case-media" data-reveal style="--d:.1s"><span class="card-icon">{icon("spark")}</span><h3>Media &amp; Entertainment</h3><p>Broadcasters, publishers and streaming platforms.</p><span class="link-arrow">See our media work</span></a>'
 
     body = f"""
     <main id="main">
@@ -995,6 +996,7 @@ def page_recruitment():
         f'<div class="card" data-reveal style="--d:{i * 0.05:.2f}s"><h3>{e(t)} <small>{e(tag)}</small></h3><p>{e(d)}</p><p class="best"><strong>Best for:</strong> {e(b)}</p></div>'
         for i, (t, tag, d, b) in enumerate(MODELS)
     )
+    hiring_guides = "".join(f'<li><a href="/{p["path"]}">{e(p["name"])}</a></li>' for p in PAGES if p["group"] == "Recruitment")
     score = [("SQL & data modelling", 90), ("Pipeline engineering", 80), ("Cloud platforms", 80), ("Communication", 90)]
     scorecard = "".join(
         f'<div class="kpi-row"><div class="kpi-head"><span>{e(n)}</span><b>{v / 20:.1f} / 5</b></div><div class="kpi-bar after"><i style="--v:{v}%"></i></div></div>'
@@ -1050,6 +1052,8 @@ def page_recruitment():
                 <p class="lead">Data and AI roles only, from individual contributors to leadership. Filter by family to see the roles and the technologies we assess.</p>
             </div>
             {roles_html()}
+            <h3 style="margin:2.5rem 0 1rem">Hiring guides</h3>
+            <ul class="lp-related">{hiring_guides}</ul>
         </div>
     </section>
 
@@ -1148,7 +1152,7 @@ def page_industries():
                 <a class="link-arrow" href="/{p["path"]}">{e(p["name"])} in detail</a>
             </article>"""
         for i, p in enumerate(inds)
-    ) + f"""<article class="card" data-reveal style="--d:.06s">
+    ) + f"""<article class="card card--wide" data-reveal style="--d:.06s">
                 <span class="card-icon">{icon("spark")}</span>
                 <h3>Media &amp; Entertainment</h3><p>Content intelligence for broadcasters, publishers and streaming platforms, drawing on our research in audio, video and multimodal AI.</p>
                 <ul class="ticks" style="margin-bottom:1.2rem"><li>Automated content tagging from audio and video</li><li>Key-moment detection and richer metadata</li><li>Better inputs for search and recommendations</li></ul>
@@ -1496,8 +1500,7 @@ MAIN_PATHS = ["", "consultancy/", "recruitment/", "recruitment/cv-checker/", "in
 
 
 def sitemap():
-    rows = "".join(f"  <url>\n    <loc>{SITE}/{p}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>\n" for p in MAIN_PATHS)
-    write("sitemap_pages.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n')
+    write("sitemap_pages.xml", urlset(MAIN_PATHS))
 
 
 def main():
